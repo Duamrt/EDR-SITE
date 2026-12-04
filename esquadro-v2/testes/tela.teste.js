@@ -15,6 +15,7 @@ async function rodar(pg, { tolerancia, espelhar = false, fotos }) {
   await preencher(pg, { afRua: '3,00', afLat: '1,50', refDescricao: 'piquete de teste', refEsp2: '2,374', refEsp1: '15,500', tolerancia });
   await pg.click('#comecar');
   const titulos = [], semNivel = [];
+  let naoEmende = '';
   const leit = { rua0: 3.0, rua1: 3.0, lat0: 1.5, a: 11.12, b: 7.16, c: 13.2257, ref2: 2.374, ref1: espelhar ? 13.174 : 15.5 };
   for (let i = 0; i < 12; i++) {
     const h1 = await pg.textContent('h1');
@@ -22,6 +23,7 @@ async function rodar(pg, { tolerancia, espelhar = false, fotos }) {
     if (fotos && i < 5) await pg.screenshot({ path: `${fotos}/passo-${i + 1}.png`, fullPage: true });
     if (/Resultado|Duas conferências/.test(h1)) break;
     if (!(await pg.$('[data-nivel]'))) semNivel.push(h1);
+    if (/intermediários/.test(h1)) naoEmende = (await pg.textContent('#nao-emende')) || '';
     if (await pg.$('#l0')) {
       const ordem = ['rua0', 'rua1', 'lat0', 'a', 'b', 'c', 'ref2', 'ref1'];
       const n = Number((await pg.textContent('.passo')).match(/Medida (\d+)/)[1]);
@@ -30,7 +32,7 @@ async function rodar(pg, { tolerancia, espelhar = false, fotos }) {
     }
     await pg.click('#seguir');
   }
-  return { titulos, semNivel };
+  return { titulos, semNivel, naoEmende };
 }
 
 (async () => {
@@ -47,6 +49,7 @@ async function rodar(pg, { tolerancia, espelhar = false, fotos }) {
   ok(r.titulos.length === 12, '12 telas na sequência (cadastro já feito)', r.titulos.join(' | '));
   ok(/afastamento da rua perto do 2-F/.test(r.titulos[0]) && /Ponto 9-F/.test(r.titulos[3]) && /2-B/.test(r.titulos[4]) && /Eixos intermediários/.test(r.titulos[10]), 'ordem: linha F, 2-F, 9-F, 2-B, conferências, intermediários, resultado');
   ok(r.semNivel.length === 0, 'toda ordem de medida/marcação lembra a trena nivelada', r.semNivel.join(' | '));
+  ok(/Meça sempre a partir do 2-F\. Não emende\./.test(r.naoEmende), 'intermediários: aviso em destaque "Meça sempre a partir do 2-F. Não emende."', r.naoEmende);
   ok(erros.length === 0, 'sem erro de script', erros.join(' | '));
 
   console.log('\nT3 — dois blocos separados');

@@ -454,7 +454,7 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border
       ${campo('refDescricao', 'Qual é a referência')}
       <div class="duas">${campo('refEsp2', 'Distância de projeto até o ponto do fundo (m)', dec)}${campo('refEsp1', 'Distância de projeto até o canto do outro lado (m)', dec)}</div>
       <h2>Limites</h2>
-      ${campo('tolerancia', 'Tolerância (cm)', dec, 'Decisão da Elyda. Vazio = o app mostra as diferenças, mas não aprova nada.')}
+      ${campo('tolerancia', 'Tolerância (cm)', dec, 'Decisão da Elyda. Vazio = o app mostra as diferenças, mas não aprova nada. Sugestão para o piloto: 1,5 cm (a confirmar pela Elyda).')}
       ${campo('limite', 'Diferença máxima entre duas leituras da mesma trena (mm)', dec, 'Provisório: 5 mm, a calibrar no piloto.')}
       <p class="erro" id="erro"></p>
       <button class="botao" id="comecar" type="button">Começar</button>`;
@@ -520,7 +520,9 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border
     const o = L.ordens(pr);
     const tab = (lista, linha) => `<table><tr><th>Eixo</th><th>Do ${pr.P0}, acumulado</th></tr>${lista.map((e) => `<tr><td><b>${e.nome}</b>${e.fecho ? ' <span class="nota">(conferência: cai no ponto já marcado)</span>' : ''}</td><td class="n">${m3(e.acumulada)}</td></tr>`).join('')}</table>`;
     tela.innerHTML = `${cabeca(ps, p)}${NIVEL}
-      <p class="ordem">Prenda a ponta da trena no <b>${pr.P0}</b> e marque cada eixo pela cota <b>acumulada</b>, sem soltar a ponta. Não emende trena de eixo em eixo: o erro se soma.</p>
+      <div class="aviso parar" id="nao-emende" style="font-size:20px">Meça sempre a partir do ${pr.P0}. Não emende.</div>
+      <p class="ordem">Prenda a ponta da trena no <b>${pr.P0}</b> e não solte. Marque cada eixo pela distância da tabela, que já é contada desde o ${pr.P0}.</p>
+      <p class="nota">Medir de eixo em eixo, emendando a trena, soma o erro: no teste chegou a 1,6 cm no último eixo.</p>
       <div class="cartao"><h2>Sobre a linha ${pr.rua} (rumo ao ${pr.P1})</h2>${tab(o.linhaRua)}</div>
       <div class="cartao"><h2>Sobre a linha ${pr.lat} (rumo ao ${pr.P2})</h2>${tab(o.linhaLateral)}</div>
       <p class="nota">Se a última cota não cair no ponto já marcado, pare e confira antes de seguir.</p>
