@@ -1,0 +1,253 @@
+/* EDR Esquadro v2 — motor de cálculo do modo "Marcar do zero".
+ *
+ * Método (escopo aprovado em 04/12/2026):
+ *  1. Linha F esticada pelo afastamento da rua (medido perto do 2-F e do 9-F).
+ *  2. 2-F pelo afastamento da lateral.
+ *  3. 9-F a 11,120 m do 2-F sobre a linha F, no sentido que se afasta da lateral.
+ *  4. 2-B pelo cruzamento de duas trenas: lado (7,160 do 2-F) e diagonal (13,226 do 9-F),
+ *     do lado de dentro (longe da rua).
+ *  5. Conferência de ESQUADRO: medir de novo os 3 lados do triângulo 2-F / 9-F / 2-B.
+ *  6. Conferência de POSIÇÃO: afastamentos da rua e da lateral + dois pontos, um em cada
+ *     braço do L (2-B e 9-F), medidos de uma referência independente do gabarito.
+ *  As duas conferências são separadas: casa espelhada fecha o esquadro e só a posição pega.
+ *
+ * Regras:
+ *  - Sem tolerância cadastrada nada sai OK (a tolerância é decisão da Elyda).
+ *  - Campo vazio = "não informado". Nenhum valor padrão de projeto.
+ *  - Cálculo com valores exatos; a tela arredonda para milímetro.
+ *
+ * Sistema local: origem no 2-F, x sobre a linha F no sentido do 9-F (longe da lateral),
+ * y para dentro da casa (longe da rua). Unidades: metros.
+ */
+(function expor(raiz, fabrica) {
+  const api = fabrica();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (raiz) raiz.EDRLocacao = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function fabrica() {
+  'use strict';
+
+  const OK = 'OK', FORA = 'FORA', NAO = 'NÃO CONFERIDO', PARAR = 'PARAR';
+  // Limite entre duas leituras da mesma trena: PROVISÓRIO, a calibrar no piloto.
+  const LIMITE_RELEITURA_PADRAO = 0.005;
+
+  const dist = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+
+  function numero(v) {
+    if (v === null || v === undefined) return null;
+    if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+    const t = String(v).trim().replace(/\s/g, '').replace(',', '.');
+    if (!t) return null;
+    const n = Number(t);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function lerCotas(texto) {
+    return String(texto || '').trim().split(/[\s;|/]+/).filter(Boolean).map(numero);
+  }
+  function lerNomes(texto) {
+    return String(texto || '').trim().split(/[\s,;|/]+/).filter(Boolean).map((n) => n.toUpperCase());
+  }
+
+  function montarEixos(nomes, cotas, rotulo) {
+    if (nomes.length < 2) throw new Error(`Informe pelo menos dois eixos ${rotulo}.`);
+    if (new Set(nomes).size !== nomes.length) throw new Error(`Há eixo ${rotulo} com nome repetido.`);
+    if (cotas.length !== nomes.length - 1) {
+      throw new Error(`Eixos ${rotulo}: são ${nomes.length} eixos, então precisam de ${nomes.length - 1} cotas (há ${cotas.length}).`);
+    }
+    if (cotas.some((c) => c === null || c <= 0)) throw new Error(`Eixos ${rotulo}: toda cota precisa ser um número maior que zero.`);
+    const pos = {};
+    let acc = 0;
+    nomes.forEach((n, i) => { pos[n] = acc; if (i < cotas.length) acc += cotas[i]; });
+    return { nomes, pos };
+  }
+
+  function achar(eixos, nome, rotulo) {
+    const n = String(nome || '').trim().toUpperCase();
+    if (!n) throw new Error(`Escolha o eixo ${rotulo}.`);
+    if (!(n in eixos.pos)) throw new Error(`O eixo ${n} (${rotulo}) não está na lista.`);
+    return n;
+  }
+
+  // Intermediários entre dois eixos fixos, com a cota ACUMULADA a partir do eixo da origem.
+  function intermediarios(eixos, origem, fim) {
+    const p0 = eixos.pos[origem], p1 = eixos.pos[fim];
+    const sentido = Math.sign(p1 - p0);
+    const lista = eixos.nomes
+      .filter((n) => n !== origem && (eixos.pos[n] - p0) * sentido > 0 && (eixos.pos[n] - p1) * sentido <= 0)
+      .map((n) => ({ nome: n, acumulada: Math.abs(eixos.pos[n] - p0) }))
+      .sort((x, y) => x.acumulada - y.acumulada);
+    let ant = 0;
+    lista.forEach((e) => { e.parcial = e.acumulada - ant; ant = e.acumulada; e.fecho = e.nome === fim; });
+    return lista;
+  }
+
+  /*
+   * p = { nomesV, cotasV, nomesH, cotasH,
+   *       eixoLateral (2), eixoOposto (9), eixoRua (F), eixoFundo (B),
+   *       afRua (m, rua -> linha F), afLat (m, lateral -> 2-F) }
+   * Os eixos podem ser números ou letras: o que importa é que lateral/oposto sejam de uma
+   * família e rua/fundo da outra.
+   */
+  function montarProjeto(p) {
+    const V = montarEixos(lerNomes(p.nomesV), lerCotas(p.cotasV), 'numerados');
+    const H = montarEixos(lerNomes(p.nomesH), lerCotas(p.cotasH), 'com letras');
+    const lat = achar(V, p.eixoLateral, 'da lateral');
+    const opo = achar(V, p.eixoOposto, 'do outro lado');
+    const rua = achar(H, p.eixoRua, 'da rua');
+    const fun = achar(H, p.eixoFundo, 'do fundo');
+    if (lat === opo) throw new Error('O eixo da lateral e o do outro lado precisam ser diferentes.');
+    if (rua === fun) throw new Error('O eixo da rua e o do fundo precisam ser diferentes.');
+    const a = Math.abs(V.pos[opo] - V.pos[lat]);
+    const b = Math.abs(H.pos[fun] - H.pos[rua]);
+    const afRua = numero(p.afRua), afLat = numero(p.afLat);
+    return {
+      lat, opo, rua, fun, a, b,
+      diagonal: Math.hypot(a, b),
+      P0: `${lat}-${rua}`, P1: `${opo}-${rua}`, P2: `${lat}-${fun}`,
+      afRua: afRua !== null && afRua >= 0 ? afRua : null,
+      afLat: afLat !== null && afLat >= 0 ? afLat : null,
+      linhaRua: intermediarios(V, lat, opo),
+      linhaLateral: intermediarios(H, rua, fun),
+    };
+  }
+
+  // Duas leituras da mesma trena (soltar e esticar de novo). Terceira se divergirem.
+  function conciliar(leituras, limite) {
+    const lim = Number.isFinite(limite) && limite > 0 ? limite : LIMITE_RELEITURA_PADRAO;
+    const v = leituras.map(numero);
+    if (v.length < 2 || v[0] === null || v[1] === null) return { estado: 'faltando' };
+    if (v.some((x) => x !== null && x <= 0)) return { estado: 'invalida' };
+    if (Math.abs(v[0] - v[1]) <= lim) return { estado: 'ok', valor: (v[0] + v[1]) / 2 };
+    if (v.length < 3 || v[2] === null) return { estado: 'terceira', diferenca: Math.abs(v[0] - v[1]) };
+    const pares = [[0, 2], [1, 2]].filter(([i, j]) => Math.abs(v[i] - v[j]) <= lim);
+    if (pares.length) {
+      const [i, j] = pares.sort((x, y) => Math.abs(v[x[0]] - v[x[1]]) - Math.abs(v[y[0]] - v[y[1]]))[0];
+      return { estado: 'ok', valor: (v[i] + v[j]) / 2, descartada: 1 - i };
+    }
+    return { estado: 'parar' };
+  }
+
+  // Cruzamento de duas trenas: centro c1 raio r1, centro c2 raio r2. Devolve as duas soluções.
+  function cruzamentos(c1, r1, c2, r2) {
+    const d = dist(c1, c2);
+    if (!(d > 0) || r1 + r2 < d || Math.abs(r1 - r2) > d) return [];
+    const x = (d * d + r1 * r1 - r2 * r2) / (2 * d);
+    const h = Math.sqrt(Math.max(0, r1 * r1 - x * x));
+    const ux = (c2.x - c1.x) / d, uy = (c2.y - c1.y) / d;
+    const bx = c1.x + ux * x, by = c1.y + uy * x;
+    return [{ x: bx - uy * h, y: by + ux * h }, { x: bx + uy * h, y: by - ux * h }];
+  }
+
+  // 2-B: escolhe só a solução do lado de dentro (longe da rua, y > 0 no sistema local).
+  function cruzarDentro(p0, r0, p1, r1) {
+    const s = cruzamentos(p0, r0, p1, r1);
+    if (!s.length) return null;
+    // "dentro" = do lado esquerdo de P0->P1 (a linha F vai do 2-F para o 9-F, a casa fica à esquerda)
+    const lado = (q) => (p1.x - p0.x) * (q.y - p0.y) - (p1.y - p0.y) * (q.x - p0.x);
+    return s.find((q) => lado(q) > 0) || null;
+  }
+
+  // Ordens de marcação (valores exatos; a tela arredonda).
+  function ordens(pr) {
+    return {
+      p1: { de: pr.P0, distancia: pr.a },
+      p2: { lado: { de: pr.P0, distancia: pr.b }, diagonal: { de: pr.P1, distancia: pr.diagonal } },
+      linhaRua: pr.linhaRua.map((e) => ({ ...e, de: pr.P0 })),
+      linhaLateral: pr.linhaLateral.map((e) => ({ ...e, de: pr.P0 })),
+    };
+  }
+
+  function tol(cfg) {
+    const t = numero(cfg && cfg.tolerancia);
+    return t !== null && t > 0 ? t : null;
+  }
+
+  function avaliar(dif, t) {
+    if (dif === null) return NAO;
+    if (t === null) return NAO;
+    return Math.abs(dif) <= t + 1e-12 ? OK : FORA;
+  }
+
+  function juntar(itens) {
+    if (itens.some((i) => i.status === FORA)) return FORA;
+    if (itens.length && itens.every((i) => i.status === OK)) return OK;
+    return NAO;
+  }
+
+  /*
+   * Conferência de esquadro. med = { a: P0-P1, b: P0-P2, c: P1-P2 } re-medidos.
+   * Ângulo no 2-F pela lei dos cossenos; desvio expresso em cm na ponta de cada braço.
+   * desvio > 0: o 2-B está abrindo para o lado da lateral (ângulo maior que 90°).
+   */
+  function conferirEsquadro(pr, med, cfg) {
+    const t = tol(cfg);
+    const a = numero(med.a), b = numero(med.b), c = numero(med.c);
+    const nomes = { a: `${pr.P0} → ${pr.P1}`, b: `${pr.P0} → ${pr.P2}`, c: `${pr.P1} → ${pr.P2}` };
+    if ([a, b, c].some((v) => v === null)) {
+      return { status: NAO, motivo: 'Falta medir algum lado do triângulo.', itens: [] };
+    }
+    if ([a, b, c].some((v) => v <= 0)) return { status: PARAR, motivo: 'Há medida zero ou negativa.', itens: [] };
+    const lados = [['a', a], ['b', b], ['c', c]].sort((x, y) => y[1] - x[1]);
+    const [maior, m1, m2] = lados;
+    if (m1[1] + m2[1] <= maior[1] + 1e-9) {
+      return {
+        status: PARAR,
+        motivo: `As trenas ${nomes[m1[0]]} (${m1[1].toFixed(3)}) e ${nomes[m2[0]]} (${m2[1].toFixed(3)}) somadas dão ${(m1[1] + m2[1]).toFixed(3)} m, e não passam de ${nomes[maior[0]]} (${maior[1].toFixed(3)}). Essas medidas não formam triângulo.`,
+        par: [nomes[m1[0]], nomes[m2[0]]],
+        itens: [],
+      };
+    }
+    const cos = (a * a + b * b - c * c) / (2 * a * b);
+    const ang = Math.acos(Math.max(-1, Math.min(1, cos)));
+    const desvRad = ang - Math.PI / 2;
+    const desvio2B = b * Math.tan(desvRad); // deslocamento do 2-B ao longo da linha F
+    const desvio9F = a * Math.tan(desvRad);
+    const itens = [
+      { id: 'angulo', nome: `Esquadro no ${pr.P0} (desvio no ${pr.P2})`, dif: desvio2B, status: avaliar(desvio2B, t) },
+      { id: 'a', nome: `Lado ${nomes.a}`, dif: a - pr.a, status: avaliar(a - pr.a, t) },
+      { id: 'b', nome: `Lado ${nomes.b}`, dif: b - pr.b, status: avaliar(b - pr.b, t) },
+    ];
+    return {
+      status: juntar(itens),
+      anguloGraus: (ang * 180) / Math.PI,
+      desvio2B, desvio9F,
+      diagonalEsperada: Math.hypot(a, b),
+      semTolerancia: t === null,
+      itens,
+    };
+  }
+
+  /*
+   * Conferência de posição.
+   * med = { rua0 (rua→F perto do 2-F), rua1 (rua→F perto do 9-F), lat0 (lateral→2-F),
+   *         ref2 (referência→2-B), ref1 (referência→9-F) }
+   * ref = { descricao, esp2 (projeto: referência→2-B), esp1 (projeto: referência→9-F) }
+   */
+  function conferirPosicao(pr, med, ref, cfg) {
+    const t = tol(cfg);
+    const r0 = numero(med.rua0), r1 = numero(med.rua1), l0 = numero(med.lat0);
+    const m2 = numero(med.ref2), m1 = numero(med.ref1);
+    const e2 = numero(ref && ref.esp2), e1 = numero(ref && ref.esp1);
+    const dif = (m, e) => (m === null || e === null ? null : m - e);
+    const item = (id, nome, d, falta) => ({ id, nome, dif: d, status: avaliar(d, t), falta: d === null ? falta : '' });
+    const itens = [
+      item('rua0', `Rua → linha ${pr.rua} perto do ${pr.P0}`, dif(r0, pr.afRua), pr.afRua === null ? 'afastamento da rua não informado' : 'não medido'),
+      item('rua1', `Rua → linha ${pr.rua} perto do ${pr.P1}`, dif(r1, pr.afRua), pr.afRua === null ? 'afastamento da rua não informado' : 'não medido'),
+      item('giro', `Linha ${pr.rua} paralela à rua (diferença entre as duas pontas)`, r0 !== null && r1 !== null ? r1 - r0 : null, 'falta medir as duas pontas'),
+      item('lat0', `Lateral → ${pr.P0}`, dif(l0, pr.afLat), pr.afLat === null ? 'afastamento da lateral não informado' : 'não medido'),
+      item('ref2', `Referência independente → ${pr.P2}`, dif(m2, e2), e2 === null ? 'distância de projeto não informada' : 'não medido'),
+      item('ref1', `Referência independente → ${pr.P1} (outro braço do L)`, dif(m1, e1), e1 === null ? 'distância de projeto não informada' : 'não medido'),
+    ];
+    return { status: juntar(itens), semTolerancia: t === null, referencia: (ref && ref.descricao) || '', itens };
+  }
+
+  function veredito(esq, pos) {
+    return { podeSeguir: esq.status === OK && pos.status === OK };
+  }
+
+  return {
+    OK, FORA, NAO, PARAR, LIMITE_RELEITURA_PADRAO,
+    numero, lerCotas, lerNomes, montarProjeto, conciliar, cruzamentos, cruzarDentro, ordens,
+    conferirEsquadro, conferirPosicao, veredito,
+  };
+});

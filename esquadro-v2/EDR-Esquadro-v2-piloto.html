@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#004704">
+<meta name="robots" content="noindex">
+<meta name="versao" content="2.0.0-piloto">
+<title>EDR Esquadro v2 — piloto</title>
+<style>
+:root{--verde:#004704;--verde-claro:#e6f0e6;--tinta:#121514;--cinza:#5c615e;--linha:#dde2de;--papel:#f5f7f5;--mexer:#d9480f;--mexer-claro:#fff1ea;--parar:#b3261e;--parar-claro:#fdeceb;--eixo:#d32f2f}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:#fff;-webkit-text-size-adjust:100%}
+header{background:var(--verde);color:#fff;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header b{font-size:17px;flex:1}header small{display:block;font-weight:400;opacity:.85;font-size:13px}
+.selo{font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.voltar{width:42px;height:42px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:22px}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:26px;line-height:1.1;margin:4px 0 10px;letter-spacing:-.02em}
+h2{font-size:17px;margin:18px 0 8px}
+p{margin:0 0 10px}.nota{color:var(--cinza);font-size:14px}
+.passo{font-size:13px;font-weight:700;color:var(--verde);text-transform:uppercase;letter-spacing:.04em}
+.nivel{display:flex;gap:10px;align-items:center;background:#fff8d6;border:1px solid #e7cf5a;border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:600}
+.nivel svg{flex:none;width:34px;height:20px}
+.ordem{font-size:19px;font-weight:600;margin:10px 0}
+.valor{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.valor small{font-size:18px;font-weight:600}
+.cartao{border:1px solid var(--linha);border-radius:14px;padding:14px;margin:12px 0;background:#fff}
+.cartao.cinza{background:var(--papel)}
+label.campo{display:block;margin:10px 0}label.campo span{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input,select{font:inherit;width:100%;padding:12px;border:1.5px solid #b9c0bb;border-radius:10px;background:#fff}
+input:focus{outline:3px solid #9cc79c;border-color:var(--verde)}
+input.grande{font-size:26px;font-weight:700;padding:10px 12px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.botao{display:block;width:100%;border:0;border-radius:12px;background:var(--verde);color:#fff;font:inherit;font-weight:700;font-size:18px;padding:15px;margin:14px 0 0;text-align:center;text-decoration:none;cursor:pointer}
+.botao.discreto{background:var(--verde-claro);color:var(--verde)}
+.botao:disabled{opacity:.45}
+.aviso{border-radius:12px;padding:12px;margin:10px 0;font-weight:600}
+.aviso.parar{background:var(--parar-claro);color:var(--parar);border:1px solid #f0b8b4}
+.aviso.mexer{background:var(--mexer-claro);color:#9a3209;border:1px solid #f6c3a8}
+.aviso.ok{background:var(--verde-claro);color:var(--verde)}
+.bloco{border:2px solid var(--linha);border-radius:16px;padding:14px;margin:14px 0}
+.bloco h2{margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pilula{font-size:13px;font-weight:800;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.s-OK{background:var(--verde);color:#fff}.s-FORA{background:var(--parar);color:#fff}.s-NAO{background:#e4e6e4;color:#333}
+.bloco.s-OKb{border-color:var(--verde)}.bloco.s-FORAb{border-color:var(--parar)}
+.item{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--linha);padding:8px 0;font-size:15px}
+.item b{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{padding:8px 6px;border-bottom:1px solid var(--linha);text-align:left}th{font-size:13px;color:var(--cinza)}
+td.n{font-weight:800;font-size:20px;text-align:right;font-variant-numeric:tabular-nums}
+svg.desenho{width:100%;height:auto;display:block;background:var(--papel);border-radius:14px}
+.final{font-size:22px;font-weight:800;text-align:center;border-radius:14px;padding:16px;margin:16px 0}
+.final.ok{background:var(--verde);color:#fff}.final.nao{background:var(--parar-claro);color:var(--parar)}
+textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--linha);padding:10px}
+.erro{color:var(--parar);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <button class="voltar" id="voltar" type="button" aria-label="Voltar" hidden>‹</button>
+  <b>EDR Esquadro v2<small id="obra">Marcar do zero</small></b>
+  <span class="selo">Piloto — não validado</span>
+</header>
+<main id="tela" aria-live="polite"></main>
+<script>
+/* EDR Esquadro v2 — motor de cálculo do modo "Marcar do zero".
+ *
+ * Método (escopo aprovado em 04/12/2026):
+ *  1. Linha F esticada pelo afastamento da rua (medido perto do 2-F e do 9-F).
+ *  2. 2-F pelo afastamento da lateral.
+ *  3. 9-F a 11,120 m do 2-F sobre a linha F, no sentido que se afasta da lateral.
+ *  4. 2-B pelo cruzamento de duas trenas: lado (7,160 do 2-F) e diagonal (13,226 do 9-F),
+ *     do lado de dentro (longe da rua).
+ *  5. Conferência de ESQUADRO: medir de novo os 3 lados do triângulo 2-F / 9-F / 2-B.
+ *  6. Conferência de POSIÇÃO: afastamentos da rua e da lateral + dois pontos, um em cada
+ *     braço do L (2-B e 9-F), medidos de uma referência independente do gabarito.
+ *  As duas conferências são separadas: casa espelhada fecha o esquadro e só a posição pega.
+ *
+ * Regras:
+ *  - Sem tolerância cadastrada nada sai OK (a tolerância é decisão da Elyda).
+ *  - Campo vazio = "não informado". Nenhum valor padrão de projeto.
+ *  - Cálculo com valores exatos; a tela arredonda para milímetro.
+ *
+ * Sistema local: origem no 2-F, x sobre a linha F no sentido do 9-F (longe da lateral),
+ * y para dentro da casa (longe da rua). Unidades: metros.
+ */
+(function expor(raiz, fabrica) {
+  const api = fabrica();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (raiz) raiz.EDRLocacao = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function fabrica() {
+  'use strict';
+
+  const OK = 'OK', FORA = 'FORA', NAO = 'NÃO CONFERIDO', PARAR = 'PARAR';
+  // Limite entre duas leituras da mesma trena: PROVISÓRIO, a calibrar no piloto.
+  const LIMITE_RELEITURA_PADRAO = 0.005;
+
+  const dist = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+
+  function numero(v) {
+    if (v === null || v === undefined) return null;
+    if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+    const t = String(v).trim().replace(/\s/g, '').replace(',', '.');
+    if (!t) return null;
+    const n = Number(t);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function lerCotas(texto) {
+    return String(texto || '').trim().split(/[\s;|/]+/).filter(Boolean).map(numero);
+  }
+  function lerNomes(texto) {
+    return String(texto || '').trim().split(/[\s,;|/]+/).filter(Boolean).map((n) => n.toUpperCase());
+  }
+
+  function montarEixos(nomes, cotas, rotulo) {
+    if (nomes.length < 2) throw new Error(`Informe pelo menos dois eixos ${rotulo}.`);
+    if (new Set(nomes).size !== nomes.length) throw new Error(`Há eixo ${rotulo} com nome repetido.`);
+    if (cotas.length !== nomes.length - 1) {
+      throw new Error(`Eixos ${rotulo}: são ${nomes.length} eixos, então precisam de ${nomes.length - 1} cotas (há ${cotas.length}).`);
+    }
+    if (cotas.some((c) => c === null || c <= 0)) throw new Error(`Eixos ${rotulo}: toda cota precisa ser um número maior que zero.`);
+    const pos = {};
+    let acc = 0;
+    nomes.forEach((n, i) => { pos[n] = acc; if (i < cotas.length) acc += cotas[i]; });
+    return { nomes, pos };
+  }
+
+  function achar(eixos, nome, rotulo) {
+    const n = String(nome || '').trim().toUpperCase();
+    if (!n) throw new Error(`Escolha o eixo ${rotulo}.`);
+    if (!(n in eixos.pos)) throw new Error(`O eixo ${n} (${rotulo}) não está na lista.`);
+    return n;
+  }
+
+  // Intermediários entre dois eixos fixos, com a cota ACUMULADA a partir do eixo da origem.
+  function intermediarios(eixos, origem, fim) {
+    const p0 = eixos.pos[origem], p1 = eixos.pos[fim];
+    const sentido = Math.sign(p1 - p0);
+    const lista = eixos.nomes
+      .filter((n) => n !== origem && (eixos.pos[n] - p0) * sentido > 0 && (eixos.pos[n] - p1) * sentido <= 0)
+      .map((n) => ({ nome: n, acumulada: Math.abs(eixos.pos[n] - p0) }))
+      .sort((x, y) => x.acumulada - y.acumulada);
+    let ant = 0;
+    lista.forEach((e) => { e.parcial = e.acumulada - ant; ant = e.acumulada; e.fecho = e.nome === fim; });
+    return lista;
+  }
+
+  /*
+   * p = { nomesV, cotasV, nomesH, cotasH,
+   *       eixoLateral (2), eixoOposto (9), eixoRua (F), eixoFundo (B),
+   *       afRua (m, rua -> linha F), afLat (m, lateral -> 2-F) }
+   * Os eixos podem ser números ou letras: o que importa é que lateral/oposto sejam de uma
+   * família e rua/fundo da outra.
+   */
+  function montarProjeto(p) {
+    const V = montarEixos(lerNomes(p.nomesV), lerCotas(p.cotasV), 'numerados');
+    const H = montarEixos(lerNomes(p.nomesH), lerCotas(p.cotasH), 'com letras');
+    const lat = achar(V, p.eixoLateral, 'da lateral');
+    const opo = achar(V, p.eixoOposto, 'do outro lado');
+    const rua = achar(H, p.eixoRua, 'da rua');
+    const fun = achar(H, p.eixoFundo, 'do fundo');
+    if (lat === opo) throw new Error('O eixo da lateral e o do outro lado precisam ser diferentes.');
+    if (rua === fun) throw new Error('O eixo da rua e o do fundo precisam ser diferentes.');
+    const a = Math.abs(V.pos[opo] - V.pos[lat]);
+    const b = Math.abs(H.pos[fun] - H.pos[rua]);
+    const afRua = numero(p.afRua), afLat = numero(p.afLat);
+    return {
+      lat, opo, rua, fun, a, b,
+      diagonal: Math.hypot(a, b),
+      P0: `${lat}-${rua}`, P1: `${opo}-${rua}`, P2: `${lat}-${fun}`,
+      afRua: afRua !== null && afRua >= 0 ? afRua : null,
+      afLat: afLat !== null && afLat >= 0 ? afLat : null,
+      linhaRua: intermediarios(V, lat, opo),
+      linhaLateral: intermediarios(H, rua, fun),
+    };
+  }
+
+  // Duas leituras da mesma trena (soltar e esticar de novo). Terceira se divergirem.
+  function conciliar(leituras, limite) {
+    const lim = Number.isFinite(limite) && limite > 0 ? limite : LIMITE_RELEITURA_PADRAO;
+    const v = leituras.map(numero);
+    if (v.length < 2 || v[0] === null || v[1] === null) return { estado: 'faltando' };
+    if (v.some((x) => x !== null && x <= 0)) return { estado: 'invalida' };
+    if (Math.abs(v[0] - v[1]) <= lim) return { estado: 'ok', valor: (v[0] + v[1]) / 2 };
+    if (v.length < 3 || v[2] === null) return { estado: 'terceira', diferenca: Math.abs(v[0] - v[1]) };
+    const pares = [[0, 2], [1, 2]].filter(([i, j]) => Math.abs(v[i] - v[j]) <= lim);
+    if (pares.length) {
+      const [i, j] = pares.sort((x, y) => Math.abs(v[x[0]] - v[x[1]]) - Math.abs(v[y[0]] - v[y[1]]))[0];
+      return { estado: 'ok', valor: (v[i] + v[j]) / 2, descartada: 1 - i };
+    }
+    return { estado: 'parar' };
+  }
+
+  // Cruzamento de duas trenas: centro c1 raio r1, centro c2 raio r2. Devolve as duas soluções.
+  function cruzamentos(c1, r1, c2, r2) {
+    const d = dist(c1, c2);
+    if (!(d > 0) || r1 + r2 < d || Math.abs(r1 - r2) > d) return [];
+    const x = (d * d + r1 * r1 - r2 * r2) / (2 * d);
+    const h = Math.sqrt(Math.max(0, r1 * r1 - x * x));
+    const ux = (c2.x - c1.x) / d, uy = (c2.y - c1.y) / d;
+    const bx = c1.x + ux * x, by = c1.y + uy * x;
+    return [{ x: bx - uy * h, y: by + ux * h }, { x: bx + uy * h, y: by - ux * h }];
+  }
+
+  // 2-B: escolhe só a solução do lado de dentro (longe da rua, y > 0 no sistema local).
+  function cruzarDentro(p0, r0, p1, r1) {
+    const s = cruzamentos(p0, r0, p1, r1);
+    if (!s.length) return null;
+    // "dentro" = do lado esquerdo de P0->P1 (a linha F vai do 2-F para o 9-F, a casa fica à esquerda)
+    const lado = (q) => (p1.x - p0.x) * (q.y - p0.y) - (p1.y - p0.y) * (q.x - p0.x);
+    return s.find((q) => lado(q) > 0) || null;
+  }
+
+  // Ordens de marcação (valores exatos; a tela arredonda).
+  function ordens(pr) {
+    return {
+      p1: { de: pr.P0, distancia: pr.a },
+      p2: { lado: { de: pr.P0, distancia: pr.b }, diagonal: { de: pr.P1, distancia: pr.diagonal } },
+      linhaRua: pr.linhaRua.map((e) => ({ ...e, de: pr.P0 })),
+      linhaLateral: pr.linhaLateral.map((e) => ({ ...e, de: pr.P0 })),
+    };
+  }
+
+  function tol(cfg) {
+    const t = numero(cfg && cfg.tolerancia);
+    return t !== null && t > 0 ? t : null;
+  }
+
+  function avaliar(dif, t) {
+    if (dif === null) return NAO;
+    if (t === null) return NAO;
+    return Math.abs(dif) <= t + 1e-12 ? OK : FORA;
+  }
+
+  function juntar(itens) {
+    if (itens.some((i) => i.status === FORA)) return FORA;
+    if (itens.length && itens.every((i) => i.status === OK)) return OK;
+    return NAO;
+  }
+
+  /*
+   * Conferência de esquadro. med = { a: P0-P1, b: P0-P2, c: P1-P2 } re-medidos.
+   * Ângulo no 2-F pela lei dos cossenos; desvio expresso em cm na ponta de cada braço.
+   * desvio > 0: o 2-B está abrindo para o lado da lateral (ângulo maior que 90°).
+   */
+  function conferirEsquadro(pr, med, cfg) {
+    const t = tol(cfg);
+    const a = numero(med.a), b = numero(med.b), c = numero(med.c);
+    const nomes = { a: `${pr.P0} → ${pr.P1}`, b: `${pr.P0} → ${pr.P2}`, c: `${pr.P1} → ${pr.P2}` };
+    if ([a, b, c].some((v) => v === null)) {
+      return { status: NAO, motivo: 'Falta medir algum lado do triângulo.', itens: [] };
+    }
+    if ([a, b, c].some((v) => v <= 0)) return { status: PARAR, motivo: 'Há medida zero ou negativa.', itens: [] };
+    const lados = [['a', a], ['b', b], ['c', c]].sort((x, y) => y[1] - x[1]);
+    const [maior, m1, m2] = lados;
+    if (m1[1] + m2[1] <= maior[1] + 1e-9) {
+      return {
+        status: PARAR,
+        motivo: `As trenas ${nomes[m1[0]]} (${m1[1].toFixed(3)}) e ${nomes[m2[0]]} (${m2[1].toFixed(3)}) somadas dão ${(m1[1] + m2[1]).toFixed(3)} m, e não passam de ${nomes[maior[0]]} (${maior[1].toFixed(3)}). Essas medidas não formam triângulo.`,
+        par: [nomes[m1[0]], nomes[m2[0]]],
+        itens: [],
+      };
+    }
+    const cos = (a * a + b * b - c * c) / (2 * a * b);
+    const ang = Math.acos(Math.max(-1, Math.min(1, cos)));
+    const desvRad = ang - Math.PI / 2;
+    const desvio2B = b * Math.tan(desvRad); // deslocamento do 2-B ao longo da linha F
+    const desvio9F = a * Math.tan(desvRad);
+    const itens = [
+      { id: 'angulo', nome: `Esquadro no ${pr.P0} (desvio no ${pr.P2})`, dif: desvio2B, status: avaliar(desvio2B, t) },
+      { id: 'a', nome: `Lado ${nomes.a}`, dif: a - pr.a, status: avaliar(a - pr.a, t) },
+      { id: 'b', nome: `Lado ${nomes.b}`, dif: b - pr.b, status: avaliar(b - pr.b, t) },
+    ];
+    return {
+      status: juntar(itens),
+      anguloGraus: (ang * 180) / Math.PI,
+      desvio2B, desvio9F,
+      diagonalEsperada: Math.hypot(a, b),
+      semTolerancia: t === null,
+      itens,
+    };
+  }
+
+  /*
+   * Conferência de posição.
+   * med = { rua0 (rua→F perto do 2-F), rua1 (rua→F perto do 9-F), lat0 (lateral→2-F),
+   *         ref2 (referência→2-B), ref1 (referência→9-F) }
+   * ref = { descricao, esp2 (projeto: referência→2-B), esp1 (projeto: referência→9-F) }
+   */
+  function conferirPosicao(pr, med, ref, cfg) {
+    const t = tol(cfg);
+    const r0 = numero(med.rua0), r1 = numero(med.rua1), l0 = numero(med.lat0);
+    const m2 = numero(med.ref2), m1 = numero(med.ref1);
+    const e2 = numero(ref && ref.esp2), e1 = numero(ref && ref.esp1);
+    const dif = (m, e) => (m === null || e === null ? null : m - e);
+    const item = (id, nome, d, falta) => ({ id, nome, dif: d, status: avaliar(d, t), falta: d === null ? falta : '' });
+    const itens = [
+      item('rua0', `Rua → linha ${pr.rua} perto do ${pr.P0}`, dif(r0, pr.afRua), pr.afRua === null ? 'afastamento da rua não informado' : 'não medido'),
+      item('rua1', `Rua → linha ${pr.rua} perto do ${pr.P1}`, dif(r1, pr.afRua), pr.afRua === null ? 'afastamento da rua não informado' : 'não medido'),
+      item('giro', `Linha ${pr.rua} paralela à rua (diferença entre as duas pontas)`, r0 !== null && r1 !== null ? r1 - r0 : null, 'falta medir as duas pontas'),
+      item('lat0', `Lateral → ${pr.P0}`, dif(l0, pr.afLat), pr.afLat === null ? 'afastamento da lateral não informado' : 'não medido'),
+      item('ref2', `Referência independente → ${pr.P2}`, dif(m2, e2), e2 === null ? 'distância de projeto não informada' : 'não medido'),
+      item('ref1', `Referência independente → ${pr.P1} (outro braço do L)`, dif(m1, e1), e1 === null ? 'distância de projeto não informada' : 'não medido'),
+    ];
+    return { status: juntar(itens), semTolerancia: t === null, referencia: (ref && ref.descricao) || '', itens };
+  }
+
+  function veredito(esq, pos) {
+    return { podeSeguir: esq.status === OK && pos.status === OK };
+  }
+
+  return {
+    OK, FORA, NAO, PARAR, LIMITE_RELEITURA_PADRAO,
+    numero, lerCotas, lerNomes, montarProjeto, conciliar, cruzamentos, cruzarDentro, ordens,
+    conferirEsquadro, conferirPosicao, veredito,
+  };
+});
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const L = window.EDRLocacao;
+  const $ = (s) => document.querySelector(s);
+  const tela = $('#tela');
+  const CHAVE = 'edr-esquadro-v2-piloto';
+
+  const TREINO = {
+    nome: 'Treino — gabarito Arthur 11,12 × 7,16 (tamanho real)',
+    nomesV: '1 2 3 4 5 6 7 8 9 10', cotasV: '1,50 0,52 3,34 1,55 1,27 0,96 2,06 1,42 6,05',
+    nomesH: 'A B C D E F', cotasH: '7,74 3,12 1,22 1,40 1,42',
+    eixoLateral: '2', eixoOposto: '9', eixoRua: 'F', eixoFundo: 'B',
+    afRua: '', afLat: '', tolerancia: '', limite: '5', refDescricao: '', refEsp2: '', refEsp1: '',
+  };
+  const VAZIO = { nome: '', nomesV: '', cotasV: '', nomesH: '', cotasH: '', eixoLateral: '', eixoOposto: '', eixoRua: '', eixoFundo: '', afRua: '', afLat: '', tolerancia: '', limite: '5', refDescricao: '', refEsp2: '', refEsp1: '' };
+
+  let E = carregar() || { tela: 'inicio', dados: null, passo: 0, leituras: {} };
+
+  function carregar() { try { return JSON.parse(localStorage.getItem(CHAVE)); } catch (_) { return null; } }
+  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(E)); } catch (_) { /* sem armazenamento: segue só na memória */ } }
+
+  const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fmt = (v, c) => v.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
+  const m3 = (v) => fmt(v, 3) + ' m';
+  const cmS = (v) => (v >= 0.0005 ? '+' : v <= -0.0005 ? '−' : '±') + fmt(Math.abs(v) * 100, 1) + ' cm';
+  const ni = (v) => (v === null || v === undefined ? '<i>não informado</i>' : m3(v));
+
+  function projeto() { return L.montarProjeto(E.dados); }
+  function cfg() { const t = L.numero(E.dados.tolerancia); return { tolerancia: t !== null && t > 0 ? t / 100 : null }; }
+  function limite() { const l = L.numero(E.dados.limite); return l !== null && l > 0 ? l / 1000 : L.LIMITE_RELEITURA_PADRAO; }
+
+  const NIVEL = '<div class="nivel" data-nivel><svg viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="5" width="32" height="10" rx="3" fill="none" stroke="#7a6400" stroke-width="2"/><ellipse cx="17" cy="10" rx="4" ry="2.6" fill="#7a6400"/></svg><span>Trena esticada e <b>nivelada</b> (na horizontal), sem barriga. Nunca meça seguindo o chão.</span></div>';
+
+  function passos(pr) {
+    return [
+      { id: 'rua0', tipo: 'medir', titulo: `Linha ${pr.rua} — afastamento da rua perto do ${pr.P0}`, ordem: `Meça da rua até a linha ${pr.rua}, em esquadro com a rua, perto de onde vai ficar o ${pr.P0}.`, esp: pr.afRua, trecho: 'rua0' },
+      { id: 'rua1', tipo: 'medir', titulo: `Linha ${pr.rua} — afastamento da rua perto do ${pr.P1}`, ordem: `Agora meça da rua até a linha ${pr.rua} perto de onde vai ficar o ${pr.P1}.`, esp: pr.afRua, trecho: 'rua1' },
+      { id: 'lat0', tipo: 'medir', titulo: `Ponto ${pr.P0} — afastamento da lateral`, ordem: `Meça da lateral até o ${pr.P0}, em esquadro com a lateral. Marque o ${pr.P0} na linha ${pr.rua}.`, esp: pr.afLat, trecho: 'lat0' },
+      { id: 'm1', tipo: 'marcar', titulo: `Ponto ${pr.P1}`, trecho: 'a',
+        ordem: `Do ${pr.P0}, estique <b>${m3(pr.a)}</b> sobre a linha ${pr.rua}, <b>no sentido que se afasta da lateral</b>. Marque o ${pr.P1}.`,
+        alerta: `Se a trena for na direção da lateral, a casa sai espelhada. O esquadro fecha do mesmo jeito; só a conferência de posição pega.` },
+      { id: 'm2', tipo: 'marcar', titulo: `Ponto ${pr.P2} — cruzar duas trenas`, trecho: 'bc',
+        ordem: `Trena 1: do ${pr.P0}, <b>${m3(pr.b)}</b>.<br>Trena 2: do ${pr.P1}, <b>${m3(pr.diagonal)}</b>.<br>Onde as duas se encontram, <b>do lado de dentro</b> (longe da rua), marque o ${pr.P2}.`,
+        alerta: 'As duas trenas também se cruzam do lado da rua. Esse ponto está errado.' },
+      { id: 'a', tipo: 'medir', bloco: 'esq', titulo: `Conferência de esquadro 1 de 3`, ordem: `Meça de novo do ${pr.P0} ao ${pr.P1}.`, esp: pr.a, trecho: 'a' },
+      { id: 'b', tipo: 'medir', bloco: 'esq', titulo: `Conferência de esquadro 2 de 3`, ordem: `Meça do ${pr.P0} ao ${pr.P2}.`, esp: pr.b, trecho: 'b' },
+      { id: 'c', tipo: 'medir', bloco: 'esq', titulo: `Conferência de esquadro 3 de 3`, ordem: `Meça do ${pr.P1} ao ${pr.P2} (diagonal).`, esp: pr.diagonal, trecho: 'c' },
+      { id: 'ref2', tipo: 'medir', bloco: 'pos', titulo: `Conferência de posição 1 de 2`, ordem: `Da referência independente (${esc(E.dados.refDescricao) || 'não informada'}) até o ${pr.P2}.`, esp: L.numero(E.dados.refEsp2), trecho: 'ref2' },
+      { id: 'ref1', tipo: 'medir', bloco: 'pos', titulo: `Conferência de posição 2 de 2 — outro braço do L`, ordem: `Da mesma referência até o ${pr.P1}.`, esp: L.numero(E.dados.refEsp1), trecho: 'ref1' },
+      { id: 'inter', tipo: 'inter', titulo: 'Eixos intermediários' },
+      { id: 'resultado', tipo: 'resultado', titulo: 'Resultado' },
+    ];
+  }
+  const nMedidas = (ps) => ps.filter((p) => p.tipo === 'medir').length;
+
+  function valores() {
+    const v = {};
+    Object.keys(E.leituras || {}).forEach((k) => { const c = L.conciliar(E.leituras[k], limite()); if (c.estado === 'ok') v[k] = c.valor; });
+    return v;
+  }
+
+  /* ---------- desenho do L ---------- */
+  function desenho(pr, trecho) {
+    const W = 340, H = 240, ox = 70, oy = 190, sx = 230 / pr.a, sy = 140 / pr.b;
+    const X = (x) => ox + x * sx, Y = (y) => oy - y * sy;
+    const P0 = [X(0), Y(0)], P1 = [X(pr.a), Y(0)], P2 = [X(0), Y(pr.b)];
+    const linha = (a, b, cor, larg, tr = '') => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${cor}" stroke-width="${larg}" ${tr}/>`;
+    const acesa = (id) => trecho === id || (trecho === 'bc' && (id === 'b' || id === 'c'));
+    const cor = (id) => (acesa(id) ? '#d9480f' : '#004704');
+    const larg = (id) => (acesa(id) ? 5 : 2.5);
+    let s = `<svg class="desenho" viewBox="0 0 ${W} ${H}" role="img" aria-label="Desenho do L">`;
+    s += linha([10, 225], [330, 225], '#5c615e', 2, 'stroke-dasharray="6 4"') + `<text x="300" y="220" font-size="12" fill="#5c615e">RUA</text>`;
+    s += linha([22, 10], [22, 225], '#5c615e', 2, 'stroke-dasharray="6 4"') + `<text x="27" y="20" font-size="12" fill="#5c615e">LATERAL</text>`;
+    s += linha(P0, P1, cor('a'), larg('a')) + linha(P0, P2, cor('b'), larg('b')) + linha(P1, P2, cor('c'), larg('c'), 'stroke-dasharray="7 5"');
+    if (acesa('rua0')) s += linha([P0[0] + 8, 225], [P0[0] + 8, P0[1]], '#d9480f', 5);
+    if (acesa('rua1')) s += linha([P1[0] - 8, 225], [P1[0] - 8, P1[1]], '#d9480f', 5);
+    if (acesa('lat0')) s += linha([22, P0[1] - 8], [P0[0], P0[1] - 8], '#d9480f', 5);
+    if (acesa('ref2') || acesa('ref1')) {
+      const R = [300, 30];
+      s += `<circle cx="${R[0]}" cy="${R[1]}" r="6" fill="#121514"/><text x="${R[0] - 70}" y="${R[1] - 10}" font-size="12">referência</text>`;
+      s += linha(R, acesa('ref2') ? P2 : P1, '#d9480f', 4, 'stroke-dasharray="3 4"');
+    }
+    if (trecho === 'a') s += `<path d="M${X(pr.a * 0.55)} ${oy - 18} l26 0 l-8 -6 m8 6 l-8 6" stroke="#d9480f" stroke-width="3" fill="none"/><text x="${X(pr.a * 0.3)}" y="${oy - 24}" font-size="12" fill="#9a3209">longe da lateral</text>`;
+    [[P0, pr.P0, 0, 18], [P1, pr.P1, -12, 18], [P2, pr.P2, 6, -8]].forEach(([p, n, dx, dy]) => {
+      s += `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#fff" stroke="#121514" stroke-width="2.5"/><text x="${p[0] + dx}" y="${p[1] + dy}" font-size="14" font-weight="800">${n}</text>`;
+    });
+    return s + '</svg>';
+  }
+
+  /* ---------- telas ---------- */
+  function render() {
+    $('#voltar').hidden = E.tela === 'inicio';
+    $('#obra').textContent = (E.dados && E.dados.nome) || 'Marcar do zero';
+    if (E.tela === 'inicio') return telaInicio();
+    if (E.tela === 'cadastro') return telaCadastro();
+    const pr = projeto(), ps = passos(pr), p = ps[E.passo];
+    if (p.tipo === 'medir') return telaMedir(pr, ps, p);
+    if (p.tipo === 'marcar') return telaMarcar(pr, ps, p);
+    if (p.tipo === 'inter') return telaInter(pr, ps, p);
+    return telaResultado(pr);
+  }
+
+  function telaInicio() {
+    tela.innerHTML = `
+      <h1>Marcar a casa do zero</h1>
+      <div class="aviso mexer">Versão piloto, em teste. Use só no gabarito de treino até a validação.</div>
+      <p class="nota">O app separa duas perguntas: <b>Fechou o esquadro?</b> e <b>A casa está no lugar?</b> Só diz “pode seguir” quando as duas estão OK.</p>
+      <button class="botao" id="treino" type="button">Treino — gabarito Arthur (11,12 × 7,16)</button>
+      <button class="botao discreto" id="nova" type="button">Nova obra (cadastro vazio)</button>
+      ${E.dados ? '<button class="botao discreto" id="continuar" type="button">Continuar a última</button>' : ''}`;
+    $('#treino').onclick = () => { E = { tela: 'cadastro', dados: { ...TREINO }, passo: 0, leituras: {} }; salvar(); render(); };
+    $('#nova').onclick = () => { E = { tela: 'cadastro', dados: { ...VAZIO }, passo: 0, leituras: {} }; salvar(); render(); };
+    if ($('#continuar')) $('#continuar').onclick = () => { E.tela = E.passo > 0 || Object.keys(E.leituras || {}).length ? 'passos' : 'cadastro'; salvar(); render(); };
+  }
+
+  function campo(id, rotulo, extra = '', nota = '') {
+    return `<label class="campo"><span>${rotulo}</span><input id="${id}" value="${esc(E.dados[id])}" autocomplete="off" ${extra}>${nota ? `<small class="nota">${nota}</small>` : ''}</label>`;
+  }
+  function telaCadastro() {
+    const dec = 'inputmode="decimal"';
+    tela.innerHTML = `
+      <div class="passo">Cadastro</div><h1>Dados do projeto</h1>
+      <p class="nota">Nenhum campo tem valor pronto. O que ficar vazio aparece como “não informado” e a conferência correspondente não aprova.</p>
+      ${campo('nome', 'Nome da obra')}
+      <h2>Eixos numerados</h2>${campo('nomesV', 'Nomes, em ordem')}${campo('cotasV', 'Cotas entre eixos (m)', dec)}
+      <h2>Eixos com letras</h2>${campo('nomesH', 'Nomes, em ordem')}${campo('cotasH', 'Cotas entre eixos (m)', dec)}
+      <h2>Como a casa fica no terreno</h2>
+      <div class="duas">${campo('eixoRua', 'Eixo da rua')}${campo('eixoFundo', 'Eixo do fundo')}${campo('eixoLateral', 'Eixo da lateral')}${campo('eixoOposto', 'Eixo do outro lado')}</div>
+      ${campo('afRua', 'Afastamento de projeto: rua → linha do eixo da rua (m)', dec)}
+      ${campo('afLat', 'Afastamento de projeto: lateral → canto (m)', dec)}
+      <h2>Referência independente (conferência de posição)</h2>
+      <p class="nota">Um ponto do terreno que não faz parte do gabarito (piquete, marco, canto de divisa). Mede-se dele até um ponto de cada braço do L.</p>
+      ${campo('refDescricao', 'Qual é a referência')}
+      <div class="duas">${campo('refEsp2', 'Distância de projeto até o ponto do fundo (m)', dec)}${campo('refEsp1', 'Distância de projeto até o canto do outro lado (m)', dec)}</div>
+      <h2>Limites</h2>
+      ${campo('tolerancia', 'Tolerância (cm)', dec, 'Decisão da Elyda. Vazio = o app mostra as diferenças, mas não aprova nada.')}
+      ${campo('limite', 'Diferença máxima entre duas leituras da mesma trena (mm)', dec, 'Provisório: 5 mm, a calibrar no piloto.')}
+      <p class="erro" id="erro"></p>
+      <button class="botao" id="comecar" type="button">Começar</button>`;
+    $('#comecar').onclick = () => {
+      Object.keys(VAZIO).forEach((k) => { const el = $('#' + k); if (el) E.dados[k] = el.value.trim(); });
+      try { projeto(); } catch (e) { $('#erro').textContent = e.message; return; }
+      E.tela = 'passos'; E.passo = 0; salvar(); render(); window.scrollTo(0, 0);
+    };
+  }
+
+  function cabeca(ps, p) {
+    const med = ps.filter((x) => x.tipo === 'medir');
+    const i = med.indexOf(p);
+    return `<div class="passo">${i >= 0 ? `Medida ${i + 1} de ${nMedidas(ps)}` : `Passo ${ps.indexOf(p) + 1} de ${ps.length}`}</div><h1>${p.titulo}</h1>`;
+  }
+
+  function telaMedir(pr, ps, p) {
+    const lt = E.leituras[p.id] || ['', '', ''];
+    const c = L.conciliar(lt, limite());
+    const precisa3 = c.estado === 'terceira' || (c.estado !== 'ok' && lt[2]) || c.estado === 'parar';
+    tela.innerHTML = `${cabeca(ps, p)}${desenho(pr, p.trecho)}
+      ${NIVEL}
+      <p class="ordem">${p.ordem}</p>
+      <p class="nota">Projeto: ${ni(p.esp)}</p>
+      <div class="duas">
+        <label class="campo"><span>Leitura 1 (m)</span><input class="grande" id="l0" inputmode="decimal" value="${esc(lt[0])}" autocomplete="off"></label>
+        <label class="campo"><span>Leitura 2 (m)</span><input class="grande" id="l1" inputmode="decimal" value="${esc(lt[1])}" autocomplete="off"></label>
+      </div>
+      <p class="nota">Leitura 2: solte a trena, estique e nivele de novo, e leia outra vez.</p>
+      <div id="terceira" ${precisa3 ? '' : 'hidden'}>
+        <div class="aviso mexer">As duas leituras diferem mais de ${fmt(limite() * 1000, 0)} mm. Estique e nivele de novo e faça a 3ª leitura.</div>
+        <label class="campo"><span>Leitura 3 (m)</span><input class="grande" id="l2" inputmode="decimal" value="${esc(lt[2])}" autocomplete="off"></label>
+      </div>
+      <div id="msg"></div>
+      <button class="botao" id="seguir" type="button">Registrar</button>`;
+    $('#seguir').onclick = () => {
+      const v = [$('#l0').value, $('#l1').value, $('#l2') ? $('#l2').value : ''];
+      E.leituras[p.id] = v; salvar();
+      const r = L.conciliar(v, limite());
+      if (r.estado === 'ok') {
+        if (p.id === 'c') {
+          const val = valores();
+          const esq = L.conferirEsquadro(pr, { a: val.a, b: val.b, c: val.c }, cfg());
+          if (esq.status === L.PARAR) { $('#msg').innerHTML = `<div class="aviso parar">PARE. ${esc(esq.motivo)} Reconfira essas duas trenas.</div>`; return; }
+        }
+        avancar(); return;
+      }
+      if (r.estado === 'terceira') { render(); $('#l2').focus(); return; }
+      if (r.estado === 'parar') { $('#msg').innerHTML = '<div class="aviso parar">PARE. As três leituras não batem. Confira a ponta da trena, o nível e se ela está esticada. Apague e meça de novo.</div>'; return; }
+      $('#msg').innerHTML = '<div class="aviso parar">Preencha as duas leituras com números maiores que zero.</div>';
+    };
+  }
+
+  function telaMarcar(pr, ps, p) {
+    tela.innerHTML = `${cabeca(ps, p)}${desenho(pr, p.trecho)}${NIVEL}
+      <p class="ordem">${p.ordem}</p>
+      ${p.alerta ? `<div class="aviso mexer">${p.alerta}</div>` : ''}
+      <button class="botao" id="seguir" type="button">Marquei</button>`;
+    $('#seguir').onclick = avancar;
+  }
+
+  function telaInter(pr, ps, p) {
+    const o = L.ordens(pr);
+    const tab = (lista, linha) => `<table><tr><th>Eixo</th><th>Do ${pr.P0}, acumulado</th></tr>${lista.map((e) => `<tr><td><b>${e.nome}</b>${e.fecho ? ' <span class="nota">(conferência: cai no ponto já marcado)</span>' : ''}</td><td class="n">${m3(e.acumulada)}</td></tr>`).join('')}</table>`;
+    tela.innerHTML = `${cabeca(ps, p)}${NIVEL}
+      <p class="ordem">Prenda a ponta da trena no <b>${pr.P0}</b> e marque cada eixo pela cota <b>acumulada</b>, sem soltar a ponta. Não emende trena de eixo em eixo: o erro se soma.</p>
+      <div class="cartao"><h2>Sobre a linha ${pr.rua} (rumo ao ${pr.P1})</h2>${tab(o.linhaRua)}</div>
+      <div class="cartao"><h2>Sobre a linha ${pr.lat} (rumo ao ${pr.P2})</h2>${tab(o.linhaLateral)}</div>
+      <p class="nota">Se a última cota não cair no ponto já marcado, pare e confira antes de seguir.</p>
+      <button class="botao" id="seguir" type="button">Marquei todos</button>`;
+    $('#seguir').onclick = avancar;
+  }
+
+  function blocoHTML(titulo, r) {
+    const cls = r.status === L.OK ? 'OK' : r.status === L.FORA ? 'FORA' : 'NAO';
+    const itens = r.itens.map((i) => `<div class="item"><span>${esc(i.nome)}</span><b>${i.dif === null ? `<i>${esc(i.falta)}</i>` : cmS(i.dif)} · ${i.status === L.OK ? 'OK' : i.status === L.FORA ? 'FORA' : '—'}</b></div>`).join('');
+    return `<section class="bloco s-${cls}b" data-bloco><h2>${titulo}<span class="pilula s-${cls}">${r.status}</span></h2>
+      ${r.motivo ? `<div class="aviso ${r.status === L.PARAR ? 'parar' : 'mexer'}">${esc(r.motivo)}</div>` : ''}
+      ${r.semTolerancia ? '<div class="aviso mexer">Tolerância não definida (decisão da Elyda). Os números aparecem, mas nada é aprovado.</div>' : ''}
+      ${itens}</section>`;
+  }
+
+  function conferencias(pr) {
+    const v = valores();
+    const esq = L.conferirEsquadro(pr, { a: v.a, b: v.b, c: v.c }, cfg());
+    const pos = L.conferirPosicao(pr, { rua0: v.rua0, rua1: v.rua1, lat0: v.lat0, ref2: v.ref2, ref1: v.ref1 },
+      { descricao: E.dados.refDescricao, esp2: E.dados.refEsp2, esp1: E.dados.refEsp1 }, cfg());
+    return { esq, pos, ver: L.veredito(esq, pos), v };
+  }
+
+  function resumo(pr, r) {
+    const linha = (i) => `- ${i.nome}: ${i.dif === null ? i.falta : cmS(i.dif)} ${i.status === L.OK ? 'OK' : i.status === L.FORA ? 'FORA' : ''}`.trim();
+    const t = cfg().tolerancia;
+    return [
+      `EDR Esquadro v2 (piloto) — ${E.dados.nome || 'obra não informada'}`,
+      `Tolerância: ${t ? fmt(t * 100, 1) + ' cm' : 'não definida (decisão da Elyda)'} | Releitura: ${fmt(limite() * 1000, 0)} mm (provisório)`,
+      `Referência independente: ${E.dados.refDescricao || 'não informado'}`,
+      '',
+      `FECHOU O ESQUADRO? ${r.esq.status}`, ...(r.esq.motivo ? [r.esq.motivo] : []), ...r.esq.itens.map(linha),
+      '',
+      `A CASA ESTÁ NO LUGAR? ${r.pos.status}`, ...r.pos.itens.map(linha),
+      '',
+      r.ver.podeSeguir ? 'PODE SEGUIR.' : 'NÃO SIGA ainda.',
+    ].join('\n');
+  }
+
+  function telaResultado(pr) {
+    const r = conferencias(pr);
+    const txt = resumo(pr, r);
+    tela.innerHTML = `<div class="passo">Resultado</div><h1>Duas conferências separadas</h1>
+      ${blocoHTML('Fechou o esquadro?', r.esq)}
+      ${blocoHTML('A casa está no lugar?', r.pos)}
+      <div class="final ${r.ver.podeSeguir ? 'ok' : 'nao'}" id="final">${r.ver.podeSeguir ? 'Pode seguir' : 'Não siga ainda'}</div>
+      <h2>Resumo</h2><textarea id="txt" readonly>${esc(txt)}</textarea>
+      <button class="botao" id="copiar" type="button">Copiar resumo</button>
+      <a class="botao discreto" id="zap" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+      <button class="botao discreto" id="reiniciar" type="button">Nova marcação</button>`;
+    $('#copiar').onclick = async () => {
+      try { await navigator.clipboard.writeText(txt); $('#copiar').textContent = 'Copiado'; }
+      catch (_) { const t = $('#txt'); t.select(); document.execCommand('copy'); $('#copiar').textContent = 'Copiado'; }
+    };
+    $('#reiniciar').onclick = () => { E = { tela: 'inicio', dados: E.dados, passo: 0, leituras: {} }; salvar(); render(); };
+  }
+
+  function avancar() { E.passo += 1; salvar(); render(); window.scrollTo(0, 0); }
+
+  $('#voltar').onclick = () => {
+    if (E.tela === 'passos' && E.passo > 0) E.passo -= 1;
+    else if (E.tela === 'passos') E.tela = 'cadastro';
+    else E.tela = 'inicio';
+    salvar(); render();
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
