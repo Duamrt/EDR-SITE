@@ -177,6 +177,7 @@
     const aberta = E.configAberta || !r;
     const obras = ler(K_OBRAS, {});
     tela.innerHTML = `
+      <div id="aviso-revisao" role="alert" style="background:#b3261e;color:#fff;border-radius:14px;padding:14px 16px;margin:0 0 16px;font-weight:700;font-size:18px;line-height:1.35">EM REVISÃO — NÃO USAR.<br><span style="font-weight:500;font-size:15px">Esta versão está sendo refeita. Não marque obra com ela. Fale com a EDR antes de locar qualquer casa.</span></div>
       <div class="palco">
         <div class="quadro">${r ? `<div class="desenho" id="d-obra" role="img" aria-label="Prancha de locação com a casa"></div><p class="legenda">Linha verde grossa = linha fixa, já conferida no lote. Os eixos em vermelho são os da prancha.</p>` : `<div class="desenho"></div>`}</div>
         <div class="comando">
