@@ -55,6 +55,15 @@ async function rodar(pg, { tolerancia, espelhar = false, fotos }) {
   console.log('\nT3 — dois blocos separados');
   ok((await pg.$$('[data-bloco]')).length === 2, 'dois blocos de conferência');
   ok((await pg.textContent('#final')).includes('Pode seguir'), 'casa certa com tolerância: pode seguir');
+
+  console.log('\nCronometragem');
+  const tempo = await pg.textContent('#tempo');
+  ok(/Início\s*\d{2}:\d{2}:\d{2}/.test(tempo) && /Fim\s*\d{2}:\d{2}:\d{2}/.test(tempo) && /Duração\s*\d+ min/.test(tempo), 'resultado mostra hora de início, fim e duração', tempo.replace(/\s+/g, ' ').slice(0, 120));
+  const resTempo = await pg.inputValue('#txt');
+  ok(/TEMPO: início \d{2}:\d{2}:\d{2} \| fim \d{2}:\d{2}:\d{2} \| duração/.test(resTempo) && (resTempo.match(/→/g) || []).length >= 11, 'resumo traz o tempo total e o de cada passo');
+  const fimAntes = (await pg.textContent('#tempo')).match(/Fim\s*(\S+)/)[1];
+  await pg.waitForTimeout(1100); await pg.reload();
+  ok((await pg.textContent('#tempo')).match(/Fim\s*(\S+)/)[1] === fimAntes, 'reabrir o resultado não muda a hora de fim');
   if (fotos) await pg.screenshot({ path: `${fotos}/resultado-ok.png`, fullPage: true });
 
   console.log('\nT2 — rede desligada: reabre e calcula');

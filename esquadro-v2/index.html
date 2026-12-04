@@ -206,7 +206,9 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border
     $('#comecar').onclick = () => {
       Object.keys(VAZIO).forEach((k) => { const el = $('#' + k); if (el) E.dados[k] = el.value.trim(); });
       try { projeto(); } catch (e) { $('#erro').textContent = e.message; return; }
-      E.tela = 'passos'; E.passo = 0; salvar(); render(); window.scrollTo(0, 0);
+      E.tela = 'passos'; E.passo = 0;
+      if (!E.tempos || !E.tempos.inicio) E.tempos = { inicio: Date.now(), passos: {}, fim: null };
+      salvar(); render(); window.scrollTo(0, 0);
     };
   }
 
@@ -305,7 +307,24 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border
       `A CASA ESTÁ NO LUGAR? ${r.pos.status}`, ...r.pos.itens.map(linha),
       '',
       r.ver.podeSeguir ? 'PODE SEGUIR.' : 'NÃO SIGA ainda.',
+      ...textoTempo(pr),
     ].join('\n');
+  }
+
+  function textoTempo(pr) {
+    const t = tempos(pr);
+    if (!t) return ['', 'TEMPO: não registrado'];
+    return ['', `TEMPO: início ${hora(t.inicio)} | fim ${t.fim ? hora(t.fim) : 'não registrado'} | duração ${t.total !== null ? dur(t.total) : 'não registrado'}`,
+      ...t.lista.map((x) => `- ${x.titulo}: ${hora(x.inicio)} → ${hora(x.fim)} (${dur(x.fim - x.inicio)})`)];
+  }
+  function cartaoTempo(pr) {
+    const t = tempos(pr);
+    if (!t) return '<div class="cartao cinza" id="tempo"><h2>Tempo</h2><p class="nota">Não registrado.</p></div>';
+    return `<div class="cartao cinza" id="tempo"><h2>Tempo da marcação</h2>
+      <div class="item"><span>Início</span><b>${hora(t.inicio)}</b></div>
+      <div class="item"><span>Fim</span><b>${t.fim ? hora(t.fim) : '—'}</b></div>
+      <div class="item"><span>Duração</span><b>${t.total !== null ? dur(t.total) : '—'}</b></div>
+      <details><summary class="nota">Tempo de cada passo</summary>${t.lista.map((x) => `<div class="item"><span>${esc(x.titulo)}<br><small class="nota">${hora(x.inicio)} → ${hora(x.fim)}</small></span><b>${dur(x.fim - x.inicio)}</b></div>`).join('')}</details></div>`;
   }
 
   function telaResultado(pr) {
@@ -315,6 +334,7 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border
       ${blocoHTML('Fechou o esquadro?', r.esq)}
       ${blocoHTML('A casa está no lugar?', r.pos)}
       <div class="final ${r.ver.podeSeguir ? 'ok' : 'nao'}" id="final">${r.ver.podeSeguir ? 'Pode seguir' : 'Não siga ainda'}</div>
+      ${cartaoTempo(pr)}
       <h2>Resumo</h2><textarea id="txt" readonly>${esc(txt)}</textarea>
       <button class="botao" id="copiar" type="button">Copiar resumo</button>
       <a class="botao discreto" id="zap" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Enviar no WhatsApp</a>
@@ -326,7 +346,25 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border
     $('#reiniciar').onclick = () => { E = { tela: 'inicio', dados: E.dados, passo: 0, leituras: {} }; salvar(); render(); };
   }
 
-  function avancar() { E.passo += 1; salvar(); render(); window.scrollTo(0, 0); }
+  function avancar() {
+    const ps = passos(projeto()), p = ps[E.passo];
+    E.tempos = E.tempos || { inicio: Date.now(), passos: {}, fim: null };
+    if (p) E.tempos.passos[p.id] = Date.now();
+    E.passo += 1;
+    if (ps[E.passo] && ps[E.passo].tipo === 'resultado' && !E.tempos.fim) E.tempos.fim = Date.now();
+    salvar(); render(); window.scrollTo(0, 0);
+  }
+
+  /* ---------- cronometragem (piloto: comparar com o método tradicional) ---------- */
+  const hora = (t) => new Date(t).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const dur = (ms) => { const s = Math.max(0, Math.round(ms / 1000)), m = Math.floor(s / 60); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min ${String(s % 60).padStart(2, '0')} s`; };
+  function tempos(pr) {
+    const t = E.tempos;
+    if (!t || !t.inicio) return null;
+    let ant = t.inicio;
+    const lista = passos(pr).filter((p) => t.passos[p.id]).map((p) => { const fim = t.passos[p.id]; const r = { titulo: p.titulo, inicio: ant, fim }; ant = fim; return r; });
+    return { inicio: t.inicio, fim: t.fim, total: t.fim ? t.fim - t.inicio : null, lista };
+  }
 
   $('#voltar').onclick = () => {
     if (E.tela === 'passos' && E.passo > 0) E.passo -= 1;
