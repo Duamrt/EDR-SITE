@@ -53,6 +53,10 @@ svg.desenho{width:100%;height:auto;display:block;background:var(--papel);border-
 .final.ok{background:var(--verde);color:#fff}.final.nao{background:var(--parar-claro);color:var(--parar)}
 textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--linha);padding:10px}
 .erro{color:var(--parar);font-weight:600}
+ol.passos-num{list-style:none;counter-reset:n;padding:0;margin:12px 0}
+ol.passos-num li{counter-increment:n;position:relative;padding:12px 0 12px 52px;border-bottom:1px solid var(--linha);font-size:18px;line-height:1.35}
+ol.passos-num li::before{content:counter(n);position:absolute;left:0;top:10px;width:38px;height:38px;border-radius:50%;background:var(--verde);color:#fff;font-weight:800;display:grid;place-items:center;font-size:19px}
+b.num{font-size:22px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -462,7 +466,7 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border
         const dir = frasesDirecao(pr, ln.vertical ? { x: v, y: 0 } : { x: 0, y: v });
         return { sarrafo: sNome, desloc: v, frase: `Prego no ${quem}: mover ${dir.join('')}.` };
       };
-      return { eixo: ln.eixo, P, Q, pregos: [prego(ln.sP, dP, dQ), prego(ln.sQ, dQ, dP)] };
+      return { eixo: ln.eixo, P, Q, vertical: ln.vertical, pregos: [prego(ln.sP, dP, dQ), prego(ln.sQ, dQ, dP)] };
     }).filter(Boolean);
 
     const algumMexer = cantos.some((k) => k.mexer);
@@ -619,46 +623,159 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border
     $('#regua-lateral').onclick = escolher('lateral');
   }
 
+  /* ---------- correção guiada: visão geral → um canto por tela → uma linha por tela → medir de novo ---------- */
+  const cmTxt = (m) => fmt(Math.abs(m) * 100, 1) + ' cm';
+  const SVGW = 320, SVGH = 230;
+  const seta = (x1, y1, x2, y2, cor = '#d9480f', w = 4) => {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    return `<path d="M${x1} ${y1} L${x2} ${y2} M${x2} ${y2} l${9 * Math.cos(a + 2.6)} ${9 * Math.sin(a + 2.6)} M${x2} ${y2} l${9 * Math.cos(a - 2.6)} ${9 * Math.sin(a - 2.6)}" stroke="${cor}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  };
+  // Rumos fixos da obra nas bordas do desenho (rua embaixo, lateral à esquerda, como no desenho da casa).
+  const rumos = (pr) => `<g font-size="12" fill="#5c615e" font-weight="600">
+      <text x="${SVGW / 2}" y="16" text-anchor="middle">↑ rumo ao fundo</text><text x="${SVGW / 2}" y="${SVGH - 6}" text-anchor="middle">↓ rumo à rua</text>
+      <text x="6" y="${SVGH / 2}" >← lateral</text><text x="${SVGW - 6}" y="${SVGH / 2}" text-anchor="end">rumo ao ${esc(pr.opo)} →</text></g>`;
+
+  // Detalhe do canto: ponto antigo, ponto novo e as duas trenas que o acham.
+  function desenhoCanto(pr, k) {
+    const C = L.cantosDaCasa(pr), novo = C[k.nome];
+    const cx = SVGW / 2, cy = SVGH / 2 + 6;
+    const n = Math.hypot(k.d.x, k.d.y) || 1, ox = cx - (k.d.x / n) * 58, oy = cy + (k.d.y / n) * 58; // antigo, exagerado
+    let s = `<svg class="desenho" viewBox="0 0 ${SVGW} ${SVGH}" role="img" aria-label="Detalhe do canto ${esc(k.nome)}">${rumos(pr)}`;
+    [[k.remarcar.lado, 1], [k.remarcar.diag, 2]].forEach(([t, nTrena]) => {
+      const r = C[t.de], vx = r.x - novo.x, vy = r.y - novo.y, m = Math.hypot(vx, vy);
+      const ux = vx / m, uy = -vy / m, ex = cx + ux * 82, ey = cy + uy * 82;
+      s += `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="#f2b705" stroke-width="5" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+      const tx = cx + ux * 50 - uy * 14 * (ux >= 0 ? -1 : 1), ty = cy + uy * 50 + ux * 14 * (ux >= 0 ? -1 : 1) + 4;
+      s += `<text x="${tx}" y="${ty}" text-anchor="${ux >= 0 ? 'start' : 'end'}" font-size="13" font-weight="800" fill="#7a5a00">trena ${nTrena} (do ${esc(t.de)})</text>`;
+    });
+    s += `<circle cx="${ox}" cy="${oy}" r="7" fill="#fff" stroke="#8a8f8c" stroke-width="2.5" stroke-dasharray="3 2"/><text x="${ox}" y="${oy + 24}" font-size="12" text-anchor="middle" fill="#5c615e">antigo</text>`;
+    s += seta(ox, oy, cx - ((cx - ox) / 58) * 11, cy - ((cy - oy) / 58) * 11);
+    s += `<text x="${(ox + cx) / 2 - 6}" y="${(oy + cy) / 2 - 12}" font-size="14" font-weight="800" fill="#d9480f" text-anchor="end">${cmTxt(k.tamanho)}</text>`;
+    s += `<circle cx="${cx}" cy="${cy}" r="9" fill="#004704" stroke="#fff" stroke-width="2.5"/><text x="${cx + 12}" y="${cy - 14}" font-size="14" font-weight="800">${esc(k.nome)} novo</text>`;
+    return s + '<text x="6" y="34" font-size="11" fill="#8a8f8c">desenho fora de escala</text></svg>';
+  }
+
+  // Linha de sarrafo a sarrafo: linha antiga (cinza), linha nova (laranja) e quanto anda cada prego.
+  function desenhoLinha(pr, r, l) {
+    const C = L.cantosDaCasa(pr);
+    const mov = (nome) => { const k = r.cantos.find((x) => x.nome === nome && x.mexer); return k ? (l.vertical ? k.d.x : k.d.y) : 0; };
+    const ends = [l.P, l.Q].map((nome, i) => ({ nome, pos: l.vertical ? C[nome].y : C[nome].x, mv: mov(nome), prego: l.pregos[i] }))
+      .sort((a, b) => a.pos - b.pos);
+    const maxv = Math.max(...ends.map((e) => Math.abs(e.mv)), ...l.pregos.map((p) => Math.abs(p.desloc || 0)), 1e-6);
+    const px = (v) => (Math.abs(v) < 0.0005 ? 0 : Math.sign(v) * Math.max(12, (Math.abs(v) / maxv) * 34));
+    let s = `<svg class="desenho" viewBox="0 0 ${SVGW} ${SVGH}" role="img" aria-label="Linha ${esc(l.eixo)}">${rumos(pr)}`;
+    // sistema do desenho: a linha corre de A (sarrafo de baixo/esquerda) para B (de cima/direita)
+    const V = l.vertical;
+    const pt = (along, perp) => (V ? [SVGW / 2 + perp, SVGH - 50 - along] : [60 + along, SVGH / 2 + 6 - perp]);
+    const comp = V ? SVGH - 100 : SVGW - 120;
+    const pos = { s0: 0, c0: comp * 0.2, c1: comp * 0.8, s1: comp };
+    const sar = (along) => { const [x, y] = pt(along, 0); return V ? `<rect x="${x - 70}" y="${y - 7}" width="140" height="14" rx="3" fill="#c99a5b" stroke="#8a6333"/>` : `<rect x="${x - 7}" y="${y - 70}" width="14" height="140" rx="3" fill="#c99a5b" stroke="#8a6333"/>`; };
+    s += sar(pos.s0) + sar(pos.s1);
+    const nailOld = [0, 0], nailNew = [px(ends[0].prego.desloc || 0), px(ends[1].prego.desloc || 0)];
+    const ln = (a, b, cor, w, extra = '') => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${cor}" stroke-width="${w}" ${extra}/>`;
+    s += ln(pt(pos.s0, nailOld[0]), pt(pos.s1, nailOld[1]), '#8a8f8c', 2, 'stroke-dasharray="6 4"');
+    s += ln(pt(pos.s0, nailNew[0]), pt(pos.s1, nailNew[1]), '#d9480f', 3.5);
+    [[pos.s0, 0], [pos.s1, 1]].forEach(([al, i]) => {
+      const a = pt(al, nailOld[i]), b = pt(al, nailNew[i]);
+      s += `<circle cx="${a[0]}" cy="${a[1]}" r="4" fill="#8a8f8c"/><circle cx="${b[0]}" cy="${b[1]}" r="5.5" fill="#121514"/>`;
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 6) s += seta(a[0], a[1], b[0], b[1], '#121514', 2.5);
+      const dpg = ends[i].prego.desloc;
+      if (dpg !== null && dpg !== undefined && Math.abs(dpg) >= 0.0005) s += `<text x="${V ? b[0] + (dpg > 0 ? 12 : -12) : b[0] + 14}" y="${V ? b[1] + (al === 0 ? 24 : -12) : b[1] + 4}" text-anchor="${V ? (dpg > 0 ? 'start' : 'end') : 'start'}" font-size="13" font-weight="800">prego ${cmTxt(dpg)}</text>`;
+    });
+    [[pos.c0, 0], [pos.c1, 1]].forEach(([al, i]) => {
+      const e = ends[i], p = pt(al, nailNew[0] + (nailNew[1] - nailNew[0]) * (al / comp));
+      s += `<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="${e.mv ? '#004704' : '#fff'}" stroke="#121514" stroke-width="2"/><text x="${p[0] + (V ? 12 : -10)}" y="${p[1] + (V ? 4 : -12)}" font-size="13" font-weight="800">${esc(e.nome)}${e.mv ? ' novo' : ''}</text>`;
+    });
+    return s + '<text x="6" y="34" font-size="11" fill="#8a8f8c">desenho fora de escala</text></svg>';
+  }
+
+  function etapasCorrecao(r) {
+    if (!['mexer', 'sem-tolerancia'].includes(r.estado) || !r.cantos.some((k) => k.mexer)) return null;
+    return [{ tipo: 'visao' }, ...r.cantos.filter((k) => k.mexer).map((k) => ({ tipo: 'canto', k })), ...r.linhas.map((l) => ({ tipo: 'linha', l })), { tipo: 'fim' }];
+  }
+
   function telaOrdens(pr, ps, p) {
     const r = correcao(pr);
     const primeira = ps.findIndex((x) => x.id.startsWith('c_'));
     const rod = E.rodada || 1;
+    const topo = (extra = '') => `<div class="passo">Correção — rodada ${rod} · régua: ${r.regua === 'lateral' ? 'lateral' : 'frente'}${extra}</div>`;
+    const medirDeNovo = () => {
+      (E.historico = E.historico || []).push({ rodada: rod, linhas: textoOrdens(r) });
+      Object.keys(E.leituras).filter((k) => k.startsWith('c_')).forEach((k) => delete E.leituras[k]);
+      E.rodada = rod + 1; E.corr = 0; E.passo = primeira; salvar(); render(); window.scrollTo(0, 0);
+    };
+    const et = etapasCorrecao(r);
+
+    if (et) {
+      const i = Math.min(E.corr || 0, et.length - 1), e = et[i];
+      const prox = (txt) => `<button class="botao" id="proximo" type="button">${txt}</button>`;
+      const cab = topo(` · passo ${i + 1} de ${et.length}`);
+      let html = '';
+      if (e.tipo === 'visao') {
+        const setas = {}; r.cantos.filter((k) => k.mexer).forEach((k) => { setas[k.nome] = k.d; });
+        const parados = [r.A, r.O, ...r.cantos.filter((k) => !k.mexer).map((k) => k.nome)];
+        html = `${cab}<h1>O que mexer</h1>${desenhoCasa(pr, { setas })}
+          ${r.semTolerancia ? '<div class="aviso mexer">Tolerância não definida (decisão da Elyda). O app mostra quanto cada canto está fora; a decisão de mexer é da equipe.</div>' : ''}
+          <div class="cartao"><h2>Mexer</h2>${r.cantos.filter((k) => k.mexer).map((k) => `<p class="ordem" data-canto="${esc(k.nome)}">${esc(k.frase)}</p>`).join('')}</div>
+          <div class="cartao cinza" id="nao-mexer"><h2>Não mexer</h2><p>${parados.map(esc).join(', ')}</p>
+            ${r.cantos.filter((k) => !k.mexer).map((k) => `<p class="nota" data-canto="${esc(k.nome)}">${esc(k.frase)}</p>`).join('')}</div>
+          <p class="nota">Depois: ${r.linhas.length} linha${r.linhas.length > 1 ? 's' : ''} para reesticar. O app guia um passo por vez.</p>
+          ${prox('Começar a correção')}`;
+      } else if (e.tipo === 'canto') {
+        const k = e.k;
+        html = `${cab}<h1>Remarcar o ${esc(k.nome)}</h1>${desenhoCanto(pr, k)}${NIVEL}
+          <ol class="passos-num" id="remarcar">
+            <li>Tire o piquete do <b>${esc(k.nome)}</b> antigo. Risque o lugar dele no chão, para comparar.</li>
+            <li>Trena 1: ponta no <b>${esc(k.remarcar.lado.de)}</b>. Estique até <b class="num">${m3(k.remarcar.lado.dist)}</b>.</li>
+            <li>Trena 2: ponta no <b>${esc(k.remarcar.diag.de)}</b>. Estique até <b class="num">${m3(k.remarcar.diag.dist)}</b>.</li>
+            <li>Onde as duas se cruzam, do lado de dentro, crave o <b>${esc(k.nome)}</b> novo.</li>
+          </ol>
+          <div class="aviso ok"><b>Confira:</b> o novo deve ficar ${esc(frasesMov(k))} do antigo. Se ficou bem diferente disso, pare e meça as seis de novo.</div>
+          ${prox(`Remarquei o ${esc(k.nome)}`)}`;
+      } else if (e.tipo === 'linha') {
+        const l = e.l;
+        const ponto = r.cantos.filter((k) => k.mexer && (k.nome === l.P || k.nome === l.Q)).map((k) => k.nome).join(' e ');
+        html = `${cab}<h1>Reesticar a linha ${esc(l.eixo)}</h1>${desenhoLinha(pr, r, l)}
+          <ol class="passos-num" id="reesticar">
+            ${l.pregos.map((pg) => `<li>${esc(pg.frase)}</li>`).join('')}
+            <li>Estique a linha. Ela tem de passar em cima do <b>${esc(ponto)} novo</b>.</li>
+          </ol>
+          <p class="nota">O prego não anda o mesmo que o canto: no sarrafo do lado do canto remarcado ele anda mais; no da outra ponta anda pouco e para o lado contrário.</p>
+          ${prox(`Reestiquei a linha ${esc(l.eixo)}`)}`;
+      } else {
+        html = `${cab}<h1>Agora confirme</h1>
+          <div class="aviso ok">Cantos remarcados e linhas reesticadas.</div>
+          <p class="ordem">Meça as seis trenas de novo. O app diz se fechou ou se falta mexer em algo.</p>
+          <button class="botao" id="medir-de-novo" type="button">Medir as seis de novo</button>`;
+      }
+      tela.innerHTML = html;
+      if ($('#proximo')) $('#proximo').onclick = () => { E.corr = i + 1; salvar(); render(); window.scrollTo(0, 0); };
+      if ($('#medir-de-novo')) $('#medir-de-novo').onclick = medirDeNovo;
+      return;
+    }
+
+    // Sem nada a mexer, ou parada antes de mexer.
     let corpo = '';
     if (r.estado === 'faltando') corpo = `<div class="aviso parar">${esc(r.motivo)}</div>`;
     else if (r.estado === 'acertar-regua') corpo = `${desenhoCasa(pr, { par: [r.A, r.O] })}<div class="aviso mexer">${esc(r.motivo)}</div>${NIVEL}<p class="ordem" id="ordem-regua">${esc(r.ordem)}</p>`;
     else if (r.estado === 'parar' || r.estado === 'reler') corpo = `<div class="aviso parar" id="pare">PARE. ${esc(r.motivo)}</div>`;
-    else {
-      const setas = {}; r.cantos.filter((k) => k.mexer).forEach((k) => { setas[k.nome] = k.d; });
-      corpo = `${desenhoCasa(pr, { setas })}
-        ${r.semTolerancia ? '<div class="aviso mexer">Tolerância não definida (decisão da Elyda). O app mostra quanto cada canto está fora, mas não aprova nada.</div>' : ''}
-        ${r.estado === 'ok' ? `<div class="aviso ok" id="fechou">Esquadro fechado: ${esc(r.A)}, ${esc(r.O)}, ${esc(r.Ma)} e ${esc(r.Mo)} dentro da tolerância.</div>` : ''}
-        ${r.cantos.some((k) => k.mexer) ? NIVEL : ''}
-        ${r.cantos.map((k) => `<div class="cartao" data-canto="${esc(k.nome)}"><p class="ordem">${esc(k.frase)}</p>
-          ${k.mexer ? `<p><b>Como remarcar:</b> ${esc(k.remarcar.texto)}</p>` : ''}</div>`).join('')}
-        ${r.linhas.length ? `<div class="cartao cinza" id="reesticar"><h2>Depois de remarcar, reestique as linhas</h2>
-          <p class="nota">Canto e prego não andam a mesma coisa: no sarrafo do lado do canto remarcado o prego anda mais que o canto; no sarrafo da outra ponta ele anda pouco e para o lado contrário.</p>
-          ${r.linhas.map((l) => `<p><b>Linha ${esc(l.eixo)}</b> (passa no ${esc(l.P)} e no ${esc(l.Q)})</p><ul>${l.pregos.map((pg) => `<li>${esc(pg.frase)}</li>`).join('')}</ul>`).join('')}
-          <p class="nota">Confira: a linha reesticada tem de passar em cima do canto remarcado.</p></div>` : ''}`;
-    }
-    const podeSeguir = r.estado === 'ok' || r.estado === 'sem-tolerancia';
-    const mexe = ['acertar-regua', 'mexer', 'sem-tolerancia'].includes(r.estado) && (r.estado !== 'sem-tolerancia' || r.cantos.some((k) => k.mexer));
-    tela.innerHTML = `<div class="passo">Correção — rodada ${rod} · régua: ${r.regua === 'lateral' ? 'lateral' : 'frente'}</div><h1>${p.titulo}</h1>${corpo}
-      ${mexe ? '<button class="botao" id="medir-de-novo" type="button">Remarquei e reestiquei — medir as seis de novo</button>' : ''}
+    else corpo = `${desenhoCasa(pr, {})}
+      ${r.semTolerancia ? '<div class="aviso mexer">Tolerância não definida (decisão da Elyda). Os números estão no resumo, mas nada é aprovado.</div>' : ''}
+      ${r.estado === 'ok' ? `<div class="aviso ok" id="fechou">Esquadro fechado: ${esc(r.A)}, ${esc(r.O)}, ${esc(r.Ma)} e ${esc(r.Mo)} dentro da tolerância. Não mexa em nada.</div>` : ''}`;
+    tela.innerHTML = `${topo()}<h1>${p.titulo}</h1>${corpo}
+      ${r.estado === 'acertar-regua' ? '<button class="botao" id="medir-de-novo" type="button">Acertei — medir as seis de novo</button>' : ''}
       ${r.estado === 'parar' || r.estado === 'reler' ? '<button class="botao" id="reler" type="button">Reler essas trenas</button>' : ''}
-      ${podeSeguir ? `<button class="botao ${mexe ? 'discreto' : ''}" id="seguir" type="button">Conferir a posição da casa</button>` : ''}`;
-    if ($('#medir-de-novo')) $('#medir-de-novo').onclick = () => {
-      (E.historico = E.historico || []).push({ rodada: rod, linhas: textoOrdens(r) });
-      Object.keys(E.leituras).filter((k) => k.startsWith('c_')).forEach((k) => delete E.leituras[k]);
-      E.rodada = rod + 1; E.passo = primeira; salvar(); render(); window.scrollTo(0, 0);
-    };
+      ${r.estado === 'ok' || r.estado === 'sem-tolerancia' ? '<button class="botao" id="seguir" type="button">Conferir a posição da casa</button>' : ''}`;
+    if ($('#medir-de-novo')) $('#medir-de-novo').onclick = medirDeNovo;
     if ($('#reler')) $('#reler').onclick = () => {
       const ids = L.trenasCorrigir(pr, regua()).filter((t) => (r.par || []).includes(`${t.de} → ${t.ate}`)).map((t) => 'c_' + t.id);
       ids.forEach((k) => delete E.leituras[k]);
-      const i = ps.findIndex((x) => ids.includes(x.id));
-      E.passo = i >= 0 ? i : primeira; salvar(); render(); window.scrollTo(0, 0);
+      const j = ps.findIndex((x) => ids.includes(x.id));
+      E.passo = j >= 0 ? j : primeira; salvar(); render(); window.scrollTo(0, 0);
     };
-    if ($('#seguir')) $('#seguir').onclick = () => { (E.historico = E.historico || []).push({ rodada: rod, linhas: textoOrdens(r) }); avancar(); };
+    if ($('#seguir')) $('#seguir').onclick = () => { (E.historico = E.historico || []).push({ rodada: rod, linhas: textoOrdens(r) }); E.corr = 0; avancar(); };
   }
+  const frasesMov = (k) => k.frase.replace(/^.*?: mover /, '').replace(/\.$/, '');
 
   function valores() {
     const v = {};
@@ -908,6 +1025,7 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border
     E.tempos = E.tempos || { inicio: Date.now(), passos: {}, fim: null };
     if (p) E.tempos.passos[p.id] = Date.now();
     E.passo += 1;
+    if (ps[E.passo] && ps[E.passo].tipo === 'ordens') E.corr = 0;
     if (ps[E.passo] && ps[E.passo].tipo === 'resultado' && !E.tempos.fim) E.tempos.fim = Date.now();
     salvar(); render(); window.scrollTo(0, 0);
   }
@@ -924,7 +1042,9 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border
   }
 
   $('#voltar').onclick = () => {
-    if (E.tela === 'passos' && E.passo > 0) E.passo -= 1;
+    const atual = E.tela === 'passos' ? passos(projeto())[E.passo] : null;
+    if (atual && atual.tipo === 'ordens' && (E.corr || 0) > 0) E.corr -= 1;
+    else if (E.tela === 'passos' && E.passo > 0) E.passo -= 1;
     else if (E.tela === 'passos') E.tela = 'cadastro';
     else E.tela = 'inicio';
     salvar(); render();

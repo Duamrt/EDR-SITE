@@ -139,15 +139,29 @@ async function rodar(pg, { tolerancia, espelhar = false, fotos }) {
   ok(/Trena 1 de 6/.test(await pg.textContent('.passo')) && /Régua \(linha F\): 2-F → 9-F/.test(await pg.textContent('h1')), 'seis trenas, uma por tela, começando pela régua');
   const semNiv = await seisTrenas(torta, 'frente');
   ok(semNiv.length === 0, 'toda trena lembra de esticar nivelada', semNiv.join(' | '));
-  const ordens = await pg.textContent('main');
-  ok(/2-B: mover 1,2 cm rumo ao 9\./.test(ordens) && /9-B: está dentro da tolerância\. Não mexa\./.test(ordens), 'ordem: "2-B: mover 1,2 cm rumo ao 9" e "9-B: não mexa"');
-  ok(/Puxe 7,160 m do 2-F e 13,226 m do 9-F/.test(ordens), 'diz como remarcar pelo cruzamento das trenas');
-  const reest = await pg.textContent('#reesticar');
-  ok(/Linha 2/.test(reest) && /sarrafo do fundo: mover 1,4 cm rumo ao 9/.test(reest) && /sarrafo da frente \(rua\): mover 0,2 cm rumo à lateral/.test(reest) && !/Linha 9|Linha B/.test(reest),
-    'depois: reesticar só a linha 2 — prego do fundo 1,4 cm (o canto anda 1,2), prego da frente 0,2 cm ao contrário', reest.replace(/\s+/g, ' ').slice(0, 300));
-  ok(!/esquerd|direit/i.test(ordens), 'nenhuma ordem usa "esquerda" ou "direita"');
+  const textos = [];
+  const visao = await pg.textContent('main'); textos.push(visao);
+  ok(/passo 1 de 4/.test(await pg.textContent('.passo')), 'correção guiada em 4 passos: visão geral, canto, linha, medir de novo');
+  ok(/2-B: mover 1,2 cm rumo ao 9\./.test(await pg.textContent('[data-canto="2-B"]')) && /9-B: está dentro da tolerância\. Não mexa\./.test(await pg.textContent('#nao-mexer')) && /2-F, 9-F, 9-B/.test(await pg.textContent('#nao-mexer')),
+    'visão geral: "Mexer: 2-B 1,2 cm rumo ao 9" e "Não mexer: 2-F, 9-F, 9-B"');
   ok(!!(await pg.$('svg.desenho path')), 'desenho mostra a seta no canto a mexer');
-  if (fotos) await pg.screenshot({ path: `${fotos}/corrigir-ordens.png`, fullPage: true });
+  if (fotos) await pg.screenshot({ path: `${fotos}/corrigir-1-visao.png`, fullPage: true });
+  await pg.click('#proximo');
+  const rem = await pg.textContent('#remarcar'); textos.push(await pg.textContent('main'));
+  ok(/Remarcar o 2-B/.test(await pg.textContent('h1')) && /Trena 1: ponta no 2-F\. Estique até 7,160 m/.test(rem) && /Trena 2: ponta no 9-F\. Estique até 13,226 m/.test(rem) && !!(await pg.$('[data-nivel]')),
+    'tela do canto: passos numerados com as duas trenas e o lembrete da trena nivelada', rem.replace(/\s+/g, ' '));
+  ok(/o novo deve ficar 1,2 cm rumo ao 9 do antigo/.test(await pg.textContent('main')), 'confere o tamanho da mudança contra o ponto antigo');
+  if (fotos) await pg.screenshot({ path: `${fotos}/corrigir-2-canto.png`, fullPage: true });
+  await pg.click('#proximo');
+  const reest = await pg.textContent('#reesticar'); textos.push(await pg.textContent('main'));
+  ok(/Reesticar a linha 2/.test(await pg.textContent('h1')) && /sarrafo do fundo: mover 1,4 cm rumo ao 9/.test(reest) && /sarrafo da frente \(rua\): mover 0,2 cm rumo à lateral/.test(reest) && /passar em cima do 2-B novo/.test(reest),
+    'tela da linha 2: prego do fundo 1,4 cm (o canto anda 1,2), prego da frente 0,2 cm ao contrário', reest.replace(/\s+/g, ' '));
+  if (fotos) await pg.screenshot({ path: `${fotos}/corrigir-3-linha.png`, fullPage: true });
+  await pg.click('#voltar');
+  ok(/Remarcar o 2-B/.test(await pg.textContent('h1')), 'voltar volta um passo da correção');
+  await pg.click('#proximo'); await pg.click('#proximo');
+  ok(!!(await pg.$('#medir-de-novo')) && !(await pg.$('text=Linha 9')) && !(await pg.$('text=Linha B')), 'só a linha 2; depois, medir as seis de novo');
+  ok(!textos.some((t) => /esquerd|direit/i.test(t)), 'nenhuma ordem usa "esquerda" ou "direita"');
 
   console.log('\nK2 — medir de novo, fechar e conferir a posição');
   await pg.click('#medir-de-novo');
@@ -169,7 +183,9 @@ async function rodar(pg, { tolerancia, espelhar = false, fotos }) {
   ok(/Régua \(linha 2\): 2-F → 2-B/.test(await pg.textContent('h1')), 'a régua passa a ser a linha 2');
   await seisTrenas({ ...IC, '9-F': { x: IC['9-F'].x + 0.03, y: 0 } }, 'lateral');
   const ol = await pg.textContent('main');
-  ok(/9-F: mover 3,0 cm rumo à lateral/.test(ol) && /Não mexa/.test(ol) && /não informado/.test(ol), 'manda mexer o 9-F; sem sarrafo informado, manda passar a linha no canto', ol.replace(/\s+/g, ' ').slice(0, 200));
+  ok(/9-F: mover 3,0 cm rumo à lateral/.test(ol) && /Não mexa/.test(ol), 'manda mexer o 9-F e não mexer o 9-B', ol.replace(/\s+/g, ' ').slice(0, 200));
+  await pg.click('#proximo'); await pg.click('#proximo');
+  ok(/não informado/.test(await pg.textContent('#reesticar')) && /passar em cima do 9-F novo/.test(await pg.textContent('#reesticar')), 'sem sarrafo informado, manda passar a linha no canto novo');
 
   console.log('\nK4 — leitura errada: manda reler, não manda mexer');
   await limpar();

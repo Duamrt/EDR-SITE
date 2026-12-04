@@ -397,7 +397,7 @@
         const dir = frasesDirecao(pr, ln.vertical ? { x: v, y: 0 } : { x: 0, y: v });
         return { sarrafo: sNome, desloc: v, frase: `Prego no ${quem}: mover ${dir.join('')}.` };
       };
-      return { eixo: ln.eixo, P, Q, pregos: [prego(ln.sP, dP, dQ), prego(ln.sQ, dQ, dP)] };
+      return { eixo: ln.eixo, P, Q, vertical: ln.vertical, pregos: [prego(ln.sP, dP, dQ), prego(ln.sQ, dQ, dP)] };
     }).filter(Boolean);
 
     const algumMexer = cantos.some((k) => k.mexer);
