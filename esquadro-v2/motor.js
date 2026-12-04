@@ -103,7 +103,7 @@
     return {
       lat, opo, rua, fun, a, b,
       diagonal: Math.hypot(a, b),
-      P0: `${lat}-${rua}`, P1: `${opo}-${rua}`, P2: `${lat}-${fun}`,
+      P0: `${lat}-${rua}`, P1: `${opo}-${rua}`, P2: `${lat}-${fun}`, P3: `${opo}-${fun}`,
       afRua: afRua !== null && afRua >= 0 ? afRua : null,
       afLat: afLat !== null && afLat >= 0 ? afLat : null,
       linhaRua: intermediarios(V, lat, opo),
@@ -241,6 +241,175 @@
     return { status: juntar(itens), semTolerancia: t === null, referencia: (ref && ref.descricao) || '', itens };
   }
 
+
+  /* ===================================================================================
+   * MODO CORRIGIR — os 4 cantos já estão marcados e a diagonal não bate.
+   *
+   * A régua (frente = linha da rua, ou lateral) fica fixa: o canto da rua com a lateral
+   * (2-F) não anda e a outra ponta da régua só anda sobre a própria linha.
+   * Cada canto de trás é achado pelo cruzamento de duas trenas (o lado, do canto vizinho
+   * da régua, e a diagonal, da outra ponta da régua). A trena do lado oposto não entra na
+   * conta: ela só confere se as seis leituras fecham entre si.
+   * Saída: uma ordem por canto (quanto e para onde, com referências da obra, nunca
+   * "esquerda/direita"), como remarcar pelo cruzamento e, depois, quais linhas reesticar
+   * e quanto anda o prego em cada sarrafo (canto e prego não andam a mesma coisa).
+   *
+   * Sistema da casa: origem no 2-F; X rumo ao eixo do outro lado (9), Y rumo ao fundo (B).
+   * =================================================================================== */
+  const MIN_MOVER = 0.0005; // abaixo de meio milímetro não se dá ordem (trena não lê)
+
+  function cantosDaCasa(pr) {
+    return {
+      [pr.P0]: { x: 0, y: 0 }, [pr.P1]: { x: pr.a, y: 0 },
+      [pr.P2]: { x: 0, y: pr.b }, [pr.P3]: { x: pr.a, y: pr.b },
+    };
+  }
+
+  // Quais cantos ficam e quais andam, para cada régua.
+  function configRegua(pr, regua) {
+    const lateral = regua === 'lateral';
+    const A = pr.P0, O = lateral ? pr.P2 : pr.P1;      // A não anda; O só anda sobre a régua
+    const Ma = lateral ? pr.P1 : pr.P2;                 // vizinho de A
+    const Mo = pr.P3;                                    // vizinho de O
+    const L = lateral ? pr.b : pr.a, h = lateral ? pr.a : pr.b;
+    return { regua: lateral ? 'lateral' : 'frente', linhaRegua: lateral ? pr.lat : pr.rua, A, O, Ma, Mo, L, h, D: Math.hypot(L, h) };
+  }
+
+  // As seis trenas do modo corrigir, na ordem em que se mede.
+  function trenasCorrigir(pr, regua) {
+    const c = configRegua(pr, regua);
+    return [
+      { id: 'ref', de: c.A, ate: c.O, esp: c.L, nome: `Régua (linha ${c.linhaRegua})` },
+      { id: 'ladoA', de: c.A, ate: c.Ma, esp: c.h, nome: 'Lado' },
+      { id: 'ladoO', de: c.O, ate: c.Mo, esp: c.h, nome: 'Lado' },
+      { id: 'diagA', de: c.A, ate: c.Mo, esp: c.D, nome: 'Diagonal' },
+      { id: 'diagO', de: c.O, ate: c.Ma, esp: c.D, nome: 'Diagonal' },
+      { id: 'oposto', de: c.Ma, ate: c.Mo, esp: c.L, nome: 'Lado de trás (só confere)' },
+    ];
+  }
+
+  // Frases de direção com referências da obra.
+  function frasesDirecao(pr, v) {
+    const p = [];
+    const f = (m) => (Math.abs(m) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' cm';
+    if (Math.abs(v.x) >= MIN_MOVER) p.push(`${f(v.x)} ${v.x > 0 ? `rumo ao ${pr.opo}` : 'rumo à lateral'}`);
+    if (Math.abs(v.y) >= MIN_MOVER) p.push(`${f(v.y)} ${v.y > 0 ? 'rumo ao fundo' : 'rumo à rua'}`);
+    return p;
+  }
+
+  // Linha de eixo entre dois cantos: nome do eixo, direção e sarrafo de cada ponta.
+  function linhaEntre(pr, P, Q) {
+    const C = cantosDaCasa(pr);
+    const p = C[P], q = C[Q];
+    const vertical = Math.abs(p.x - q.x) < 1e-9;
+    const eixo = vertical ? (p.x === 0 ? pr.lat : pr.opo) : (p.y === 0 ? pr.rua : pr.fun);
+    const sarrafo = (pt) => (vertical ? (pt.y === 0 ? 'frente' : 'fundo') : (pt.x === 0 ? 'lateral' : 'outro'));
+    return { eixo, vertical, P, Q, sP: sarrafo(p), sQ: sarrafo(q), L: dist(p, q) };
+  }
+
+  const NOME_SARRAFO = { frente: 'sarrafo da frente (rua)', fundo: 'sarrafo do fundo', lateral: 'sarrafo da lateral', outro: 'sarrafo do outro lado' };
+
+  /*
+   * med = { ref, ladoA, ladoO, diagA, diagO, oposto } (m)
+   * cfg = { tolerancia (m|null), limite (m, releitura), fechamento (m, opcional),
+   *         sarrafos: { frente, fundo, lateral, outro } (m|null: afastamento do sarrafo até a linha do canto) }
+   */
+  function corrigir(pr, regua, med, cfg = {}) {
+    const c = configRegua(pr, regua);
+    const t = tol(cfg);
+    const lim = numero(cfg.limite) > 0 ? numero(cfg.limite) : LIMITE_RELEITURA_PADRAO;
+    // Fecho: provisório, a calibrar no piloto. O lado de trás depende de cinco trenas e o erro do
+    // cruzamento cresce com o braço (h/L): régua na frente ≈ 16 mm, régua na lateral ≈ 26 mm com
+    // releitura de 5 mm. Simulação com trena ±3 mm: nenhum falso pedido de releitura.
+    const fech = numero(cfg.fechamento) > 0 ? numero(cfg.fechamento) : lim * (2 + 2 * c.h / c.L);
+    const m = {};
+    for (const k of ['ref', 'ladoA', 'ladoO', 'diagA', 'diagO', 'oposto']) m[k] = numero(med[k]);
+    const base = { regua: c.regua, A: c.A, O: c.O, Ma: c.Ma, Mo: c.Mo, semTolerancia: t === null, cantos: [], linhas: [] };
+    if (Object.values(m).some((v) => v === null)) return { ...base, estado: 'faltando', motivo: 'Falta medir alguma das seis trenas.' };
+    if (Object.values(m).some((v) => v <= 0)) return { ...base, estado: 'parar', motivo: 'Há medida zero ou negativa.' };
+
+    // 1) A régua primeiro: se o comprimento não bate, os cruzamentos de remarcação ficam errados.
+    const difRegua = m.ref - c.L;
+    if (Math.abs(difRegua) > lim) {
+      const ideal = cantosDaCasa(pr);
+      const u = { x: (ideal[c.O].x - ideal[c.A].x) / c.L, y: (ideal[c.O].y - ideal[c.A].y) / c.L };
+      const mov = { x: -difRegua * u.x, y: -difRegua * u.y };
+      return {
+        ...base, estado: 'acertar-regua', difRegua,
+        motivo: `A régua está ${(Math.abs(difRegua) * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} cm ${difRegua > 0 ? 'mais comprida' : 'mais curta'} que o projeto.`,
+        ordem: `Acerte o ${c.O} antes de tudo: do ${c.A}, puxe ${c.L.toFixed(3).replace('.', ',')} m sobre a linha ${c.linhaRegua} e remarque o ${c.O} (${frasesDirecao(pr, mov).join(' e ')}). Depois meça as seis trenas de novo.`,
+      };
+    }
+
+    // 2) Onde cada canto de trás está hoje (cruzamento de duas trenas, do lado de dentro).
+    const I = cantosDaCasa(pr);
+    const A = I[c.A];
+    const u = { x: (I[c.O].x - A.x) / c.L, y: (I[c.O].y - A.y) / c.L };
+    const O = { x: A.x + u.x * m.ref, y: A.y + u.y * m.ref };
+    const ladoDe = (q) => u.x * (q.y - A.y) - u.y * (q.x - A.x);
+    const dentro = (sols, ideal) => sols.find((q) => Math.sign(ladoDe(q)) === Math.sign(ladoDe(ideal))) || null;
+    const Ma = dentro(cruzamentos(A, m.ladoA, O, m.diagO), I[c.Ma]);
+    const Mo = dentro(cruzamentos(O, m.ladoO, A, m.diagA), I[c.Mo]);
+    if (!Ma || !Mo) {
+      const par = !Ma ? [`${c.A} → ${c.Ma}`, `${c.O} → ${c.Ma}`] : [`${c.O} → ${c.Mo}`, `${c.A} → ${c.Mo}`];
+      return { ...base, estado: 'parar', par, motivo: `As trenas ${par[0]} e ${par[1]} não se cruzam com a régua medida. Reconfira esse par.` };
+    }
+
+    // 3) Fecho: o lado de trás medido tem de bater com o que as outras cinco indicam.
+    const previsto = dist(Ma, Mo), difFecho = m.oposto - previsto;
+    if (Math.abs(difFecho) > fech) {
+      return {
+        ...base, estado: 'reler', difFecho, previsto,
+        motivo: `As seis trenas não fecham entre si: o lado de trás deu ${m.oposto.toFixed(3).replace('.', ',')} m e as outras cinco indicam ${previsto.toFixed(3).replace('.', ',')} m. Alguma leitura está errada. Releia o lado de trás e as duas diagonais antes de mexer em qualquer canto.`,
+        par: [`${c.Ma} → ${c.Mo}`, `${c.A} → ${c.Mo}`, `${c.O} → ${c.Ma}`],
+      };
+    }
+
+    // 4) Ordem por canto.
+    const cantos = [[c.Ma, Ma, { de: c.A, dist: c.h }, { de: c.O, dist: c.D }], [c.Mo, Mo, { de: c.O, dist: c.h }, { de: c.A, dist: c.D }]]
+      .map(([nome, atual, lado, diag]) => {
+        const d = { x: I[nome].x - atual.x, y: I[nome].y - atual.y };
+        const tam = Math.hypot(d.x, d.y);
+        const status = t === null ? NAO : tam <= t + 1e-12 ? OK : FORA;
+        const partes = frasesDirecao(pr, d);
+        return {
+          nome, d, tamanho: tam, status, mexer: status !== OK && tam >= MIN_MOVER,
+          frase: status === OK ? `${nome}: está dentro da tolerância. Não mexa.` : partes.length ? `${nome}: mover ${partes.join(' e ')}.` : `${nome}: no lugar.`,
+          remarcar: { lado, diag, texto: `Solte o ${nome}. Puxe ${lado.dist.toFixed(3).replace('.', ',')} m do ${lado.de} e ${diag.dist.toFixed(3).replace('.', ',')} m do ${diag.de}. Onde as duas trenas se cruzam, do lado de dentro, é o ${nome} certo.` },
+        };
+      });
+
+    // 5) Linhas a reesticar e quanto anda cada prego.
+    const mov = {}; [c.A, c.O].forEach((k) => { mov[k] = { x: 0, y: 0 }; });
+    cantos.forEach((k) => { mov[k.nome] = k.mexer ? k.d : { x: 0, y: 0 }; });
+    const sarr = (cfg && cfg.sarrafos) || {};
+    const linhas = [[c.A, c.Ma], [c.O, c.Mo], [c.Ma, c.Mo]].map(([P, Q]) => {
+      const ln = linhaEntre(pr, P, Q);
+      const perp = (v) => (ln.vertical ? v.x : v.y); // só o que é de través à linha mexe nela
+      const dP = perp(mov[P]), dQ = perp(mov[Q]);
+      if (Math.abs(dP) < MIN_MOVER && Math.abs(dQ) < MIN_MOVER) return null;
+      const prego = (sNome, dEsta, dOutra) => {
+        const g = numero(sarr[sNome]);
+        const quem = NOME_SARRAFO[sNome];
+        if (g === null || g < 0) return { sarrafo: sNome, desloc: null, frase: `Prego no ${quem}: afastamento do sarrafo não informado. Mova o prego até a linha passar no canto remarcado.` };
+        const v = dEsta + (dEsta - dOutra) * g / ln.L;
+        if (Math.abs(v) < MIN_MOVER) return { sarrafo: sNome, desloc: v, frase: `Prego no ${quem}: não mexe.` };
+        const dir = frasesDirecao(pr, ln.vertical ? { x: v, y: 0 } : { x: 0, y: v });
+        return { sarrafo: sNome, desloc: v, frase: `Prego no ${quem}: mover ${dir.join('')}.` };
+      };
+      return { eixo: ln.eixo, P, Q, pregos: [prego(ln.sP, dP, dQ), prego(ln.sQ, dQ, dP)] };
+    }).filter(Boolean);
+
+    const algumMexer = cantos.some((k) => k.mexer);
+    const estado = t === null ? 'sem-tolerancia' : algumMexer ? 'mexer' : 'ok';
+    const itens = [
+      { id: 'regua', nome: `Régua ${c.A} → ${c.O}`, dif: difRegua, status: avaliar(difRegua, t) },
+      ...cantos.map((k) => ({ id: k.nome, nome: `Canto ${k.nome} (quanto está fora)`, dif: k.tamanho, status: k.status })),
+      { id: 'fecho', nome: `Lado de trás ${c.Ma} → ${c.Mo} (fecho)`, dif: difFecho, status: avaliar(difFecho, t) },
+    ];
+    return { ...base, estado, difRegua, difFecho, previsto, cantos, linhas, esquadro: { status: juntar(itens), semTolerancia: t === null, itens } };
+  }
+
   function veredito(esq, pos) {
     return { podeSeguir: esq.status === OK && pos.status === OK };
   }
@@ -249,5 +418,6 @@
     OK, FORA, NAO, PARAR, LIMITE_RELEITURA_PADRAO,
     numero, lerCotas, lerNomes, montarProjeto, conciliar, cruzamentos, cruzarDentro, ordens,
     conferirEsquadro, conferirPosicao, veredito,
+    configRegua, trenasCorrigir, corrigir, cantosDaCasa,
   };
 });

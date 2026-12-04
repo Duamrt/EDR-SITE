@@ -10,7 +10,7 @@ const ok = (c, n, x = '') => { total++; if (c) console.log('  ✓ ' + n); else {
 async function preencher(pg, campos) { for (const [id, v] of Object.entries(campos)) await pg.fill('#' + id, v); }
 
 async function rodar(pg, { tolerancia, espelhar = false, fotos }) {
-  await pg.click('#treino');
+  await pg.click('#modo-marcar'); await pg.click('#treino');
   // gabarito de treino: rua e lateral marcadas; referência e afastamentos digitados (valores do teste)
   await preencher(pg, { afRua: '3,00', afLat: '1,50', refDescricao: 'piquete de teste', refEsp2: '2,374', refEsp1: '15,500', tolerancia });
   await pg.click('#comecar');
@@ -80,7 +80,7 @@ async function rodar(pg, { tolerancia, espelhar = false, fotos }) {
 
   console.log('\nT4 — resumo para o WhatsApp');
   await pg.evaluate(() => localStorage.clear()); await pg.reload();
-  await pg.click('#treino'); await pg.click('#comecar');
+  await pg.click('#modo-marcar'); await pg.click('#treino'); await pg.click('#comecar');
   for (let i = 0; i < 11; i++) { if (await pg.$('#l0')) { await pg.fill('#l0', '5'); await pg.fill('#l1', '5'); } await pg.click('#seguir'); if (await pg.$('.aviso.parar')) break; }
   // as medidas 5/5/5 formam triângulo; segue até o resultado
   while (!(await pg.$('#txt'))) { if (await pg.$('#l0')) { await pg.fill('#l0', '5'); await pg.fill('#l1', '5'); } await pg.click('#seguir'); }
@@ -92,7 +92,7 @@ async function rodar(pg, { tolerancia, espelhar = false, fotos }) {
 
   console.log('\nA11 na tela — trenas que não fecham');
   await pg.evaluate(() => localStorage.clear()); await pg.reload();
-  await pg.click('#treino'); await pg.click('#comecar');
+  await pg.click('#modo-marcar'); await pg.click('#treino'); await pg.click('#comecar');
   const vals = { 'Medida 6': '11,12', 'Medida 7': '7,16', 'Medida 8': '3,00' };
   for (let i = 0; i < 9; i++) {
     if (await pg.$('#l0')) { const p = await pg.textContent('.passo'); const v = Object.entries(vals).find(([k]) => p.startsWith(k + ' '))?.[1] || '3'; await pg.fill('#l0', v); await pg.fill('#l1', v); }
@@ -105,11 +105,79 @@ async function rodar(pg, { tolerancia, espelhar = false, fotos }) {
 
   console.log('\nReleitura na tela');
   await pg.evaluate(() => localStorage.clear()); await pg.reload();
-  await pg.click('#treino'); await pg.click('#comecar');
+  await pg.click('#modo-marcar'); await pg.click('#treino'); await pg.click('#comecar');
   await pg.fill('#l0', '3,000'); await pg.fill('#l1', '3,012'); await pg.click('#seguir');
   ok(await pg.isVisible('#l2'), 'diferença de 12 mm pede a 3ª leitura');
   await pg.fill('#l2', '3,050'); await pg.click('#seguir');
   ok(/PARE/.test(await pg.textContent('#msg')), '3ª leitura que não bate: para');
+
+  /* ---------------- MODO CORRIGIR ---------------- */
+  const M = require('../motor.js');
+  const prA = M.montarProjeto({ nomesV: '1 2 3 4 5 6 7 8 9 10', cotasV: '1,50 0,52 3,34 1,55 1,27 0,96 2,06 1,42 6,05', nomesH: 'A B C D E F', cotasH: '7,74 3,12 1,22 1,40 1,42', eixoLateral: '2', eixoOposto: '9', eixoRua: 'F', eixoFundo: 'B' });
+  const IC = M.cantosDaCasa(prA), dd = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+  const B1 = M.cruzarDentro(IC['2-F'], prA.b, IC['9-F'], prA.diagonal + 0.01);
+  const torta = { ...IC, '2-B': B1 };
+  const fmt3 = (v) => v.toFixed(3).replace('.', ',');
+  async function seisTrenas(obra, regua, extra = {}) {
+    const sem = [];
+    for (const tr of M.trenasCorrigir(prA, regua)) {
+      if (!(await pg.$('[data-nivel]'))) sem.push(await pg.textContent('h1'));
+      const v = fmt3(dd(obra[tr.de], obra[tr.ate]) + (extra[tr.id] || 0));
+      await pg.fill('#l0', v); await pg.fill('#l1', v); await pg.click('#seguir');
+    }
+    return sem;
+  }
+  async function limpar() { await pg.evaluate(() => localStorage.clear()); await pg.reload(); }
+
+  console.log('\nK1 — corrigir: 2-B cruzado com a diagonal 1 cm maior');
+  await limpar();
+  await pg.click('#modo-corrigir'); await pg.click('#treino');
+  await preencher(pg, { afRua: '3,00', afLat: '1,50', refDescricao: 'piquete de teste', refEsp2: '2,374', refEsp1: '15,500', tolerancia: '1', sFrente: '1', sFundo: '1', sLat: '1', sOutro: '1' });
+  await pg.click('#comecar');
+  ok(await pg.isVisible('#regua-frente') && await pg.isVisible('#regua-lateral'), 'primeiro pergunta qual lado está certo (frente recomendada, lateral opcional)');
+  await pg.click('#regua-frente');
+  ok(/Trena 1 de 6/.test(await pg.textContent('.passo')) && /Régua \(linha F\): 2-F → 9-F/.test(await pg.textContent('h1')), 'seis trenas, uma por tela, começando pela régua');
+  const semNiv = await seisTrenas(torta, 'frente');
+  ok(semNiv.length === 0, 'toda trena lembra de esticar nivelada', semNiv.join(' | '));
+  const ordens = await pg.textContent('main');
+  ok(/2-B: mover 1,2 cm rumo ao 9\./.test(ordens) && /9-B: está dentro da tolerância\. Não mexa\./.test(ordens), 'ordem: "2-B: mover 1,2 cm rumo ao 9" e "9-B: não mexa"');
+  ok(/Puxe 7,160 m do 2-F e 13,226 m do 9-F/.test(ordens), 'diz como remarcar pelo cruzamento das trenas');
+  const reest = await pg.textContent('#reesticar');
+  ok(/Linha 2/.test(reest) && /sarrafo do fundo: mover 1,4 cm rumo ao 9/.test(reest) && /sarrafo da frente \(rua\): mover 0,2 cm rumo à lateral/.test(reest) && !/Linha 9|Linha B/.test(reest),
+    'depois: reesticar só a linha 2 — prego do fundo 1,4 cm (o canto anda 1,2), prego da frente 0,2 cm ao contrário', reest.replace(/\s+/g, ' ').slice(0, 300));
+  ok(!/esquerd|direit/i.test(ordens), 'nenhuma ordem usa "esquerda" ou "direita"');
+  ok(!!(await pg.$('svg.desenho path')), 'desenho mostra a seta no canto a mexer');
+  if (fotos) await pg.screenshot({ path: `${fotos}/corrigir-ordens.png`, fullPage: true });
+
+  console.log('\nK2 — medir de novo, fechar e conferir a posição');
+  await pg.click('#medir-de-novo');
+  ok(/Trena 1 de 6 · rodada 2/.test(await pg.textContent('.passo')), 'volta para a 1ª trena, rodada 2');
+  await seisTrenas(IC, 'frente');
+  ok(await pg.isVisible('#fechou') && !(await pg.$('#medir-de-novo')), 'rodada 2: esquadro fechado, nada para mexer');
+  await pg.click('#seguir');
+  ok(/Posição 1 de 5/.test(await pg.textContent('.passo')), 'segue para a conferência de posição (5 medidas)');
+  for (const v of ['3', '3', '1,5', '2,374', '15,5']) { await pg.fill('#l0', v); await pg.fill('#l1', v); await pg.click('#seguir'); }
+  ok((await pg.$$('[data-bloco]')).length === 2 && (await pg.textContent('#final')).includes('Pode seguir'), 'resultado com os dois blocos: pode seguir');
+  const res = await pg.inputValue('#txt');
+  ok(/Modo: corrigir 4 cantos \(régua: frente\)/.test(res) && /Rodada 1:/.test(res) && /2-B: mover 1,2 cm rumo ao 9/.test(res) && /Rodada 2:/.test(res), 'resumo guarda o que foi mandado mexer em cada rodada');
+  if (fotos) await pg.screenshot({ path: `${fotos}/corrigir-resultado.png`, fullPage: true });
+
+  console.log('\nK3 — régua na lateral, escolhida na hora');
+  await limpar();
+  await pg.click('#modo-corrigir'); await pg.click('#treino'); await preencher(pg, { tolerancia: '1,5' }); await pg.click('#comecar');
+  await pg.click('#regua-lateral');
+  ok(/Régua \(linha 2\): 2-F → 2-B/.test(await pg.textContent('h1')), 'a régua passa a ser a linha 2');
+  await seisTrenas({ ...IC, '9-F': { x: IC['9-F'].x + 0.03, y: 0 } }, 'lateral');
+  const ol = await pg.textContent('main');
+  ok(/9-F: mover 3,0 cm rumo à lateral/.test(ol) && /Não mexa/.test(ol) && /não informado/.test(ol), 'manda mexer o 9-F; sem sarrafo informado, manda passar a linha no canto', ol.replace(/\s+/g, ' ').slice(0, 200));
+
+  console.log('\nK4 — leitura errada: manda reler, não manda mexer');
+  await limpar();
+  await pg.click('#modo-corrigir'); await pg.click('#treino'); await pg.click('#comecar'); await pg.click('#regua-frente');
+  await seisTrenas(IC, 'frente', { diagA: 0.04 });
+  ok(await pg.isVisible('#pare') && /Releia/.test(await pg.textContent('#pare')) && !(await pg.$('[data-canto]')), 'para e manda reler, sem ordem de mexer');
+  await pg.click('#reler');
+  ok(/Trena \d de 6/.test(await pg.textContent('.passo')) && (await pg.inputValue('#l0')) === '', 'volta para a trena a reler, com o campo limpo');
 
   await nav.close();
   console.log(`\n${total - falhas}/${total} testes de tela passaram`);

@@ -177,6 +177,101 @@ ok(piorAcum <= 0.003 + 1e-12 && piorEmenda > piorAcum, `pela acumulada o erro fi
 const prVert = M.montarProjeto({ ...ARTHUR, eixoLateral: '9', eixoOposto: '2' });
 ok(prVert.linhaRua.map((e) => e.nome).join(' ') === '8 7 6 5 4 3 2' && perto(prVert.linhaRua[0].acumulada, 1.42, 1e-9), 'partindo do 9 a ordem se inverte (8=1,42 …)');
 
+
+/* ============================ MODO CORRIGIR ============================ */
+const SARR = { frente: 1, fundo: 1, lateral: 1, outro: 1 }; // afastamento dos sarrafos: 1 m (valor de teste)
+const CC = { tolerancia: 0.01, sarrafos: SARR };
+const IC = M.cantosDaCasa(pr);
+function medirCantos(obra, regua, ruido = 0, rnd2 = Math.random) {
+  const n = () => (rnd2() * 2 - 1) * ruido;
+  const o = {};
+  M.trenasCorrigir(pr, regua).forEach((tr) => { o[tr.id] = d(obra[tr.de], obra[tr.ate]) + n(); });
+  return o;
+}
+const casa = (mud = {}) => { const o = {}; Object.keys(IC).forEach((k) => { o[k] = { x: IC[k].x + ((mud[k] || {}).x || 0), y: IC[k].y + ((mud[k] || {}).y || 0) }; }); return o; };
+const aplicar = (obra, r) => { const o = casa(); Object.keys(obra).forEach((k) => { o[k] = { ...obra[k] }; }); r.cantos.forEach((k) => { if (k.mexer) { o[k.nome].x += k.d.x; o[k.nome].y += k.d.y; } }); return o; };
+const semEsqDir = (r) => !JSON.stringify(r).match(/esquerd|direit/i);
+
+console.log('\nC1 — casa certa');
+let rc = M.corrigir(pr, 'frente', medirCantos(casa(), 'frente'), CC);
+ok(rc.estado === 'ok' && rc.cantos.every((k) => !k.mexer) && rc.linhas.length === 0 && rc.esquadro.status === M.OK, 'nenhum canto para mexer, nenhuma linha para reesticar');
+
+console.log('\nC2 — 2-B cruzado com a diagonal 1 cm maior');
+const B1 = M.cruzarDentro(IC['2-F'], pr.b, IC['9-F'], pr.diagonal + 0.01);
+let obra = casa({ '2-B': { x: B1.x - IC['2-B'].x, y: B1.y - IC['2-B'].y } });
+rc = M.corrigir(pr, 'frente', medirCantos(obra, 'frente'), CC);
+const k2B = rc.cantos.find((k) => k.nome === '2-B'), k9B = rc.cantos.find((k) => k.nome === '9-B');
+ok(rc.estado === 'mexer' && k2B.mexer && k2B.frase === '2-B: mover 1,2 cm rumo ao 9.' && !k9B.mexer && /Não mexa/.test(k9B.frase), 'mexer só no 2-B: "mover 1,2 cm rumo ao 9"; 9-B não mexe', k2B.frase + ' | ' + k9B.frase);
+ok(/Puxe 7,160 m do 2-F e 13,226 m do 9-F/.test(k2B.remarcar.texto), 'remarcar pelo cruzamento: 7,160 do 2-F e 13,226 do 9-F');
+const l2 = rc.linhas.find((l) => l.eixo === '2');
+ok(rc.linhas.length === 1 && l2, 'só a linha 2 precisa ser reesticada', rc.linhas.map((l) => l.eixo).join(','));
+const pf = l2.pregos.find((p) => p.sarrafo === 'fundo'), pfr = l2.pregos.find((p) => p.sarrafo === 'frente');
+ok(perto(pf.desloc * 100, 1.36, 0.01) && /1,4 cm rumo ao 9/.test(pf.frase), 'prego no sarrafo do fundo anda 1,36 cm (tabela do plano), mais que o canto (1,19)', pf.frase);
+ok(perto(pfr.desloc * 100, -0.17, 0.01) && /rumo à lateral/.test(pfr.frase), 'prego no sarrafo da frente anda 0,17 cm para o lado contrário', pfr.frase);
+ok(semEsqDir(rc), 'nenhuma ordem usa "esquerda" ou "direita"');
+rc = M.corrigir(pr, 'frente', medirCantos(aplicar(obra, rc), 'frente'), CC);
+ok(rc.estado === 'ok', 'depois de remarcar, medir de novo dá tudo no lugar');
+
+console.log('\nC3 — 9-B 4 cm para fora (rumo ao 9) e 2 cm rumo à rua');
+obra = casa({ '9-B': { x: 0.04, y: -0.02 } });
+rc = M.corrigir(pr, 'frente', medirCantos(obra, 'frente'), CC);
+const c3 = rc.cantos.find((k) => k.nome === '9-B');
+ok(c3.frase === '9-B: mover 4,0 cm rumo à lateral e 2,0 cm rumo ao fundo.' && !rc.cantos.find((k) => k.nome === '2-B').mexer, 'ordem só no 9-B, nos dois sentidos', c3.frase);
+const eixos3 = rc.linhas.map((l) => l.eixo).sort().join(',');
+ok(eixos3 === '9,B', 'reesticar a linha 9 e a linha B', eixos3);
+const lB = rc.linhas.find((l) => l.eixo === 'B'), pLat = lB.pregos.find((p) => p.sarrafo === 'lateral'), pOut = lB.pregos.find((p) => p.sarrafo === 'outro');
+ok(perto(pOut.desloc, 0.02 * (pr.a + 1) / pr.a, 1e-4) && perto(pLat.desloc, -0.02 * 1 / pr.a, 1e-4), 'linha B: prego do outro lado anda mais que o canto; o da lateral anda pouco e ao contrário', `${cm(pOut.desloc)} / ${cm(pLat.desloc)}`);
+rc = M.corrigir(pr, 'frente', medirCantos(aplicar(obra, rc), 'frente'), CC);
+ok(rc.estado === 'ok', 'depois de remarcar, fecha');
+
+console.log('\nC4 — os dois cantos de trás fora');
+obra = casa({ '2-B': { x: -0.03, y: 0.01 }, '9-B': { x: 0.02, y: 0.03 } });
+rc = M.corrigir(pr, 'frente', medirCantos(obra, 'frente'), CC);
+ok(rc.cantos.every((k) => k.mexer) && rc.linhas.length === 3, 'ordem nos dois cantos; reesticar linhas 2, 9 e B');
+rc = M.corrigir(pr, 'frente', medirCantos(aplicar(obra, rc), 'frente'), CC);
+ok(rc.estado === 'ok', 'uma rodada de correção basta');
+
+console.log('\nC5 — régua curta');
+obra = casa({ '9-F': { x: -0.02, y: 0 }, '9-B': { x: -0.02, y: 0 } });
+rc = M.corrigir(pr, 'frente', medirCantos(obra, 'frente'), CC);
+ok(rc.estado === 'acertar-regua' && /Acerte o 9-F/.test(rc.ordem) && /2,0 cm rumo ao 9/.test(rc.ordem) && rc.cantos.length === 0, 'manda acertar o 9-F primeiro, sem dar ordem nos cantos de trás', rc.ordem);
+
+console.log('\nC6 — leitura errada (lado de trás não fecha com as outras cinco)');
+const mErr = medirCantos(casa(), 'frente'); mErr.diagA += 0.04;
+rc = M.corrigir(pr, 'frente', mErr, CC);
+ok(rc.estado === 'reler' && rc.cantos.length === 0 && /Releia/.test(rc.motivo), 'não manda mexer: manda reler', rc.motivo);
+
+console.log('\nC7 — trenas que não se cruzam');
+const mX = medirCantos(casa(), 'frente'); mX.diagO = 2.0;
+rc = M.corrigir(pr, 'frente', mX, CC);
+ok(rc.estado === 'parar' && rc.par.join() === '2-F → 2-B,9-F → 2-B', 'para e aponta o par', rc.motivo);
+
+console.log('\nC8 — régua na lateral (escolhida na hora)');
+obra = casa({ '9-F': { x: 0.03, y: 0 } });
+const rl = M.corrigir(pr, 'lateral', medirCantos(obra, 'lateral'), CC);
+ok(rl.A === '2-F' && rl.O === '2-B' && rl.cantos.map((k) => k.nome).sort().join() === '9-B,9-F', 'com a lateral fixa, quem anda são 9-F e 9-B');
+ok(rl.cantos.find((k) => k.nome === '9-F').frase === '9-F: mover 3,0 cm rumo à lateral.' && !rl.cantos.find((k) => k.nome === '9-B').mexer, 'acha o 9-F fora e manda 3,0 cm rumo à lateral', rl.cantos.map((k) => k.frase).join(' | '));
+ok(/Puxe 11,120 m do 2-F e 13,226 m do 2-B/.test(rl.cantos.find((k) => k.nome === '9-F').remarcar.texto), 'remarcar 9-F: 11,120 do 2-F e 13,226 do 2-B');
+ok(M.corrigir(pr, 'lateral', medirCantos(aplicar(obra, rl), 'lateral'), CC).estado === 'ok', 'depois de remarcar, fecha');
+
+console.log('\nC9 — ruído de trena ±3 mm em 2000 casas certas (tolerância de teste 1,5 cm)');
+seed = 4242;
+let releFalso = 0, mexeFalso = 0;
+for (let i = 0; i < 2000; i++) {
+  const r = M.corrigir(pr, i % 2 ? 'lateral' : 'frente', medirCantos(casa(), i % 2 ? 'lateral' : 'frente', 0.003, rnd), { ...CC, tolerancia: 0.015 });
+  if (r.estado === 'reler' || r.estado === 'acertar-regua' || r.estado === 'parar') releFalso++;
+  else if (r.cantos.some((k) => k.mexer)) mexeFalso++;
+}
+ok(releFalso === 0, 'nenhum pedido de releitura sem erro real (fecho provisório: 16 mm frente, 26 mm lateral)', String(releFalso));
+ok(mexeFalso === 0, 'nenhuma ordem de mexer em casa certa', String(mexeFalso));
+
+ok(M.corrigir(pr, 'frente', (() => { const o = medirCantos(casa(), 'frente'); o.diagA += 0.02; return o; })(), CC).estado === 'reler', 'diagonal lida 2 cm errada: pede releitura');
+console.log('\nC10 — sem tolerância e sem sarrafos informados');
+obra = casa({ '2-B': { x: 0.02, y: 0 } });
+rc = M.corrigir(pr, 'frente', medirCantos(obra, 'frente'), { tolerancia: '', sarrafos: {} });
+ok(rc.estado === 'sem-tolerancia' && rc.esquadro.status !== M.OK && rc.cantos.every((k) => k.status !== M.OK), 'nada sai OK, mas mostra quanto cada canto está fora');
+ok(rc.linhas.length > 0 && rc.linhas.every((l) => l.pregos.every((p) => /não informado/.test(p.frase))), 'sarrafo sem afastamento: diz "não informado" e manda passar a linha no canto');
+
 console.log('\nReleitura (limite provisório 5 mm, a calibrar no piloto)');
 ok(M.LIMITE_RELEITURA_PADRAO === 0.005, 'limite padrão 5 mm');
 ok(M.conciliar(['7,160', '7,163']).estado === 'ok' && perto(M.conciliar(['7,160', '7,163']).valor, 7.1615, 1e-9), 'duas leituras a 3 mm: usa a média');
