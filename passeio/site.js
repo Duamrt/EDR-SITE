@@ -6,11 +6,13 @@
    Carrega ANTES do giro.js: o ouvinte de hashchange daqui precisa rodar antes do dele. */
 (()=>{'use strict';
 const $=s=>document.querySelector(s),WPP='5587981713987';
-let engole=null; // endereco de um Voltar feito por aqui, que o motor nao precisa tratar
+let engole=null;      // endereco de um Voltar feito por aqui, que o motor nao precisa tratar
+let passoPlanta=null; // a entrada atual do historico e a da planta? guarda o ambiente que ficou embaixo dela ('' se nao se sabe)
 
 addEventListener('hashchange',e=>{
  try{decodeURIComponent(location.hash)}catch(_){history.replaceState(null,'',location.pathname+location.search)}
- if(engole!==null&&location.hash===engole){engole=null;e.stopImmediatePropagation()}});
+ if(engole!==null&&location.hash===engole){engole=null;passoPlanta=null;e.stopImmediatePropagation();return}
+ passoPlanta=location.hash.endsWith('-planta')?(history.state&&history.state.antes)||'':null});
 try{decodeURIComponent(location.hash)}catch(_){history.replaceState(null,'',location.pathname+location.search)}
 
 // WhatsApp com o nome da casa aberta (mesmo numero dos cartoes do site)
@@ -30,14 +32,16 @@ document.addEventListener('DOMContentLoaded',()=>{const G=self.GIRO;if(!G)return
  // planta: abrir cria um passo no historico, entao Voltar fecha a planta e retorna ao ambiente de antes
  let naPlanta=false;
  new MutationObserver(()=>{const ab=pas.classList.contains('naplanta');if(ab===naPlanta)return;naPlanta=ab;const C=G.C;
-  if(ab){tela.tabIndex=-1;if(!C)return;const h='#'+C.id+'-planta';if(location.hash!==h){const antes=daCasa();troca(antes);history.pushState({planta:true,antes},'',h)}return}
-  tela.tabIndex=0;if(!C||!location.hash.endsWith('-planta'))return; // fechou pelo Voltar: o endereco ja e o do ambiente
-  const agora=daCasa(),st=history.state;
-  if(st&&st.planta&&st.antes===agora){engole=agora;history.back()} // mesmo ambiente de antes: desfaz o passo da planta
+  if(ab){tela.tabIndex=-1;if(!C)return;const h='#'+C.id+'-planta';if(location.hash!==h){const antes=daCasa();troca(antes);history.pushState({planta:true,antes},'',h);passoPlanta=antes}else if(passoPlanta===null)passoPlanta='';return}
+  tela.tabIndex=0;if(!C||passoPlanta===null)return; // fechou pelo Voltar: o endereco ja e o do ambiente
+  // fechou pelo botao, pelo Esc ou entrando num comodo (o motor ja trocou o endereco para #casa)
+  const agora=daCasa(),antes=passoPlanta;passoPlanta=null;
+  if(antes&&antes===agora){engole=antes;history.back()} // mesmo ambiente de antes: desfaz o passo da planta, sem deixar entrada repetida
   else troca(agora)}).observe(pas,{attributes:true,attributeFilter:['class']});
 
- // endereco da mesma casa sem ambiente valido com a planta aberta: fecha a planta
- addEventListener('hashchange',()=>{const C=G.C;if(!C||!G.PL.aberta||G.PL.indo)return;const[c,p]=location.hash.slice(1).split('-');if(c===C.id&&p!=='planta'&&!G.P.some(q=>q.id===p))G.fechaPlanta()});
+ // endereco so com a casa (#thiago) ou com ambiente que nao existe: vai para a fachada, como ao recarregar a pagina
+ addEventListener('hashchange',()=>{const C=G.C;if(!C)return;let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(_){return}const[c,p]=h.split('-');if(c!==C.id||p==='planta'||G.P.some(q=>q.id===p))return;
+  G.E.gira=false;if(G.PL.aberta){if(!G.PL.indo)G.entra(0)}else{G.vai(0,true);troca(daCasa())}});
 
  // com a planta aberta, setas e Enter nao giram nem andam na foto escondida por baixo
  addEventListener('keydown',e=>{if(G.PL.aberta&&e.target===tela&&/^(Arrow(Left|Right|Up|Down)|Enter| )$/.test(e.key))e.stopPropagation()},true);
