@@ -6,12 +6,10 @@
    Carrega ANTES do giro.js: o ouvinte de hashchange daqui precisa rodar antes do dele. */
 (()=>{'use strict';
 const $=s=>document.querySelector(s),WPP='5587981713987';
-let engole=null;      // endereco de um Voltar feito por aqui, que o motor nao precisa tratar
 let passoPlanta=null; // a entrada atual do historico e a da planta? guarda o ambiente que ficou embaixo dela ('' se nao se sabe)
 
 addEventListener('hashchange',e=>{
  try{decodeURIComponent(location.hash)}catch(_){history.replaceState(null,'',location.pathname+location.search)}
- if(engole!==null&&location.hash===engole){engole=null;passoPlanta=null;e.stopImmediatePropagation();return}
  passoPlanta=location.hash.endsWith('-planta')?(history.state&&history.state.antes)||'':null});
 try{decodeURIComponent(location.hash)}catch(_){history.replaceState(null,'',location.pathname+location.search)}
 
@@ -36,7 +34,7 @@ document.addEventListener('DOMContentLoaded',()=>{const G=self.GIRO;if(!G)return
   tela.tabIndex=0;if(!C||passoPlanta===null)return; // fechou pelo Voltar: o endereco ja e o do ambiente
   // fechou pelo botao, pelo Esc ou entrando num comodo (o motor ja trocou o endereco para #casa)
   const agora=daCasa(),antes=passoPlanta;passoPlanta=null;
-  if(antes&&antes===agora){engole=antes;history.back()} // mesmo ambiente de antes: desfaz o passo da planta, sem deixar entrada repetida
+  if(antes&&antes===agora){history.back()} // mesmo ambiente de antes: desfaz o passo da planta, sem deixar entrada repetida
   else troca(agora)}).observe(pas,{attributes:true,attributeFilter:['class']});
 
  // endereco so com a casa (#thiago) ou com ambiente que nao existe: vai para a fachada, como ao recarregar a pagina
