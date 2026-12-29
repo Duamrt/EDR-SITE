@@ -1,0 +1,15 @@
+Casa Cecília em foto 360° - EDR Engenharia
+
+Fraunces - SIL Open Font License 1.1 - Copyright 2018 The Fraunces Project Authors - https://github.com/undercasetype/Fraunces
+DM Sans - SIL Open Font License 1.1 - Copyright 2014 The DM Sans Project Authors - https://github.com/googlefonts/dm-fonts
+
+As fotos foram calculadas com Blender Cycles (GPL; as imagens geradas são de quem as gera), Intel Embree (Apache 2.0) e Intel Open Image Denoise (Apache 2.0).
+
+Sons do passeio: gravacoes de dominio publico (CC0 1.0) do Freesound, tratadas para o passeio.
+Vento em folhas de palmeira: klangfabrik, freesound.org/people/klangfabrik/sounds/423800
+Passaros (coro-coro e bem-te-vi): dtmendes, freesound.org/people/dtmendes/sounds/591058, e paolacruz84, freesound.org/people/paolacruz84/sounds/762877
+Ambiente de quarto: connorgrail, freesound.org/people/connorgrail/sounds/578421
+Portao de correr: ThabzMalik, freesound.org/people/ThabzMalik/sounds/767060
+Passos em ceramica: SpliceSound, freesound.org/people/SpliceSound/sounds/170506
+Passos em concreto: ralph.whitehead, freesound.org/people/ralph.whitehead/sounds/565711
+Passos na grama: sillygrizzlies, freesound.org/people/sillygrizzlies/sounds/635050

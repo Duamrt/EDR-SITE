@@ -288,6 +288,10 @@
   .edr-card__planta { min-height: 44px; background: none; border: 1px solid rgba(168,213,180,0.45); color: #a8d5b4; font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; border-radius: 2px; cursor: pointer; transition: all .2s; }
   .edr-card__planta:hover { background: rgba(42,122,59,0.15); border-color: rgba(42,122,59,0.5); }
   .edr-card__cta:hover { color: #5cb870; }
+  .edr-card__tour { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-bottom: 16px; padding: 10px 16px; background: var(--edr-green); color: #fff; border-radius: 2px; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: background .2s; }
+  .edr-card__tour:hover { background: var(--edr-green2); }
+  .edr-card__tour svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .edr-card__tour span { color: #cfe8d5; font-weight: 600; }
   .edr-lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
   .edr-lightbox.open { opacity: 1; visibility: visible; }
   .edr-lightbox__close { position: absolute; top: 16px; right: 20px; width:48px; height:48px; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.35); border-radius:50%; color: #fff; font-size: 32px; cursor: pointer; z-index: 2; line-height: 1; }
@@ -325,6 +329,7 @@
             <div class="edr-spec"><div class="edr-spec__val">2</div><div class="edr-spec__lbl">Quartos</div></div>
             <div class="edr-spec"><div class="edr-spec__val">1</div><div class="edr-spec__lbl">Banheiro</div></div>
           </div>
+          <a href="passeio/#cecilia" class="edr-card__tour" aria-label="Entrar na casa Cecília em foto 360 graus"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg>Entrar na casa <span>· 360°</span></a>
           <div class="edr-card__footer">
             <span class="edr-card__status--ok">✓ Entregue</span>
             <button class="edr-card__planta" onclick="abrirPlanta('img/planta-cecilia.jpg','Modelo Cecília — EDR 65')">Ver planta</button>
@@ -346,6 +351,7 @@
             <div class="edr-spec"><div class="edr-spec__val">60,20<sup>m²</sup></div><div class="edr-spec__lbl">Área</div></div>
             <div class="edr-spec"><div class="edr-spec__val">2</div><div class="edr-spec__lbl">Quartos</div></div>
           </div>
+          <a href="passeio/#afonso" class="edr-card__tour" aria-label="Entrar na casa Afonso em foto 360 graus"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg>Entrar na casa <span>· 360°</span></a>
           <div class="edr-card__footer">
             <span class="edr-card__status--ok">✓ Entregue</span>
             <button class="edr-card__planta" onclick="abrirPlanta('img/planta-afonso.jpg','Modelo Afonso — EDR 60')">Ver planta</button>
@@ -367,6 +373,7 @@
             <div class="edr-spec"><div class="edr-spec__val">69,81<sup>m²</sup></div><div class="edr-spec__lbl">Área</div></div>
             <div class="edr-spec"><div class="edr-spec__val">2</div><div class="edr-spec__lbl">Quartos</div></div>
           </div>
+          <a href="passeio/#thiago" class="edr-card__tour" aria-label="Entrar na casa Thiago em foto 360 graus"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg>Entrar na casa <span>· 360°</span></a>
           <div class="edr-card__footer">
             <span class="edr-card__status--ok">✓ Entregue</span>
             <button class="edr-card__planta" onclick="abrirPlanta('img/planta-thiago.jpg','Modelo Thiago — EDR 70')">Ver planta</button>
@@ -388,6 +395,7 @@
             <div class="edr-spec"><div class="edr-spec__val">67,81<sup>m²</sup></div><div class="edr-spec__lbl">Área</div></div>
             <div class="edr-spec"><div class="edr-spec__val">3</div><div class="edr-spec__lbl">Quartos</div></div>
           </div>
+          <a href="passeio/#livia" class="edr-card__tour" aria-label="Entrar na casa Lívia em foto 360 graus"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg>Entrar na casa <span>· 360°</span></a>
           <div class="edr-card__footer">
             <span class="edr-card__status--ok">✓ Entregue</span>
             <button class="edr-card__planta" onclick="abrirPlanta('img/planta-livia.jpg','Modelo Lívia — EDR 68')">Ver planta</button>
@@ -409,6 +417,7 @@
             <div class="edr-spec"><div class="edr-spec__val">60,97<sup>m²</sup></div><div class="edr-spec__lbl">Área</div></div>
             <div class="edr-spec"><div class="edr-spec__val">2</div><div class="edr-spec__lbl">Quartos</div></div>
           </div>
+          <a href="passeio/#clara" class="edr-card__tour" aria-label="Entrar na casa Clara em foto 360 graus"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg>Entrar na casa <span>· 360°</span></a>
           <div class="edr-card__footer">
             <span class="edr-card__status--ok">✓ Entregue</span>
             <button class="edr-card__planta" onclick="abrirPlanta('img/planta-clara.jpg','Modelo Clara — EDR 61')">Ver planta</button>
