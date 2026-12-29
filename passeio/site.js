@@ -3,6 +3,7 @@
    - teclado nao mexe na foto escondida enquanto a planta esta aberta
    - endereco com % quebrado nao trava o passeio
    - WhatsApp com o nome da casa e botao de enviar o link proprio da casa (/casa/<nome>/)
+   - som mais alto no celular e tocando mesmo com o iPhone no silencioso
    Carrega ANTES do giro.js: o ouvinte de hashchange daqui precisa rodar antes do dele. */
 (()=>{'use strict';
 const $=s=>document.querySelector(s),WPP='5587981713987';
@@ -12,6 +13,13 @@ addEventListener('hashchange',e=>{
  try{decodeURIComponent(location.hash)}catch(_){history.replaceState(null,'',location.pathname+location.search)}
  passoPlanta=location.hash.endsWith('-planta')?(history.state&&history.state.antes)||'':null});
 try{decodeURIComponent(location.hash)}catch(_){history.replaceState(null,'',location.pathname+location.search)}
+
+// som: dentro de casa o motor toca baixinho demais para alto-falante de celular, e o iPhone no modo silencioso corta o som da pagina.
+// Por fora do motor: pede ao iPhone para tratar como midia (toca mesmo no silencioso) e passa a saida por um ganho com limitador, sem estourar.
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}
+const AC=self.AudioContext||self.webkitAudioContext;
+if(AC){class Alto extends AC{constructor(...a){super(...a);const g=this.createGain(),c=this.createDynamicsCompressor();g.gain.value=2.5;c.threshold.value=-12;c.knee.value=6;c.ratio.value=10;c.attack.value=.004;c.release.value=.25;g.connect(c);c.connect(super.destination);this.edrAlto=g}get destination(){return this.edrAlto||super.destination}}
+ self.AudioContext=Alto;if(self.webkitAudioContext)self.webkitAudioContext=Alto}
 
 // WhatsApp com o nome da casa aberta (mesmo numero dos cartoes do site)
 const wpp=$('#wpp'),nome=$('#nome'),casaAberta=()=>nome.textContent.trim();
@@ -40,6 +48,9 @@ document.addEventListener('DOMContentLoaded',()=>{const G=self.GIRO;if(!G)return
  // endereco so com a casa (#thiago) ou com ambiente que nao existe: vai para a fachada, como ao recarregar a pagina
  addEventListener('hashchange',()=>{const C=G.C;if(!C)return;let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(_){return}const[c,p]=h.split('-');if(c!==C.id||p==='planta'||G.P.some(q=>q.id===p))return;
   G.E.gira=false;if(G.PL.aberta){if(!G.PL.indo)G.entra(0)}else{G.vai(0,true);troca(daCasa())}});
+
+ // iPhone so libera o som em toque completo: acorda tambem no fim do toque e no clique
+ for(const k of['touchend','click'])addEventListener(k,()=>G.SOM.acorda(),{capture:true,passive:true});
 
  // com a planta aberta, setas e Enter nao giram nem andam na foto escondida por baixo
  addEventListener('keydown',e=>{if(G.PL.aberta&&e.target===tela&&/^(Arrow(Left|Right|Up|Down)|Enter| )$/.test(e.key))e.stopPropagation()},true);

@@ -134,6 +134,7 @@
     <a href="#sobre">A Empresa</a>
     <a href="#servicos">Serviços</a>
     <a href="#portfolio">Portfólio</a>
+    <a href="passeio/" class="nav-360">Casa 360°</a>
     <a href="#mcmv">MCMV</a>
     <a href="https://wa.me/5587981713987" class="nav-wpp" target="_blank" rel="noopener" aria-label="Falar agora no WhatsApp">
       <svg width="14" height="14" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
@@ -150,6 +151,7 @@
   <a href="#sobre">A Empresa</a>
   <a href="#servicos">Serviços</a>
   <a href="#portfolio">Portfólio</a>
+  <a href="passeio/" class="nav-360">Casa 360°</a>
   <a href="#depoimentos">Depoimentos</a>
   <a href="#mcmv">MCMV</a>
   <a href="https://wa.me/5587981713987" class="nav-wpp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
@@ -179,7 +181,7 @@
         <svg width="15" height="15" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
         Quero um Orçamento
       </a>
-      <a href="#portfolio" class="btn-o">Ver Obras →</a>
+      <a href="passeio/" class="btn-o">Ver a casa por dentro em 360°</a>
     </div>
   </div>
   <div class="hero-right">
@@ -187,6 +189,28 @@
     <div class="hero-badge">
       <div class="badge-t">Casa Vinícius · 119m²</div>
       <div class="badge-s">Entregue em 8 meses</div>
+    </div>
+  </div>
+</section>
+
+<!-- PASSEIO 360 -->
+<section class="pc" id="casa-360" aria-labelledby="pc-titulo">
+  <a class="pc-foto" href="passeio/#livia-sala" tabindex="-1" aria-hidden="true">
+    <img src="img/passeio-sala-livia.webp" alt="" width="2000" height="833" loading="lazy">
+    <span class="pc-gire"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4.5 9.5C6 6.6 8.8 5 12 5c4.4 0 8 2.2 8 5s-3.6 5-8 5"/><path d="m10 12.6 2.4 2.4L10 17.4"/><path d="M4 10c0 1.9 1.6 3.5 4 4.3"/></svg>Sala do modelo Lívia, por dentro</span>
+  </a>
+  <div class="pc-texto">
+    <h2 id="pc-titulo">Entre na sua casa antes de construir.</h2>
+    <p>Escolha um dos nossos modelos e ande pelos cômodos como se já estivesse lá dentro. Olhe em volta, passe da sala para a cozinha e para os quartos, e veja a planta com as medidas de cada ambiente.</p>
+    <a class="pc-botao" href="passeio/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg>Começar o passeio 360°</a>
+    <div class="pc-lista">
+      <ul class="pc-casas" aria-label="Escolha a casa para o passeio 360°">
+        <li><a href="passeio/#livia"><img src="passeio/capas/livia.webp" alt="" width="64" height="64" loading="lazy"><span><b>Lívia</b>67,81 m²</span></a></li>
+        <li><a href="passeio/#thiago"><img src="passeio/capas/thiago.webp" alt="" width="64" height="64" loading="lazy"><span><b>Thiago</b>69,81 m²</span></a></li>
+        <li><a href="passeio/#cecilia"><img src="passeio/capas/cecilia.webp" alt="" width="64" height="64" loading="lazy"><span><b>Cecília</b>64,85 m²</span></a></li>
+        <li><a href="passeio/#clara"><img src="passeio/capas/clara.webp" alt="" width="64" height="64" loading="lazy"><span><b>Clara</b>60,97 m²</span></a></li>
+        <li><a href="passeio/#afonso"><img src="passeio/capas/afonso.webp" alt="" width="64" height="64" loading="lazy"><span><b>Afonso</b>60,20 m²</span></a></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -304,6 +328,29 @@
   .edr-btn:hover { background: var(--edr-green2); }
   @media (max-width: 900px) { .edr-portfolio__grid { grid-template-columns: 1fr 1fr; } .edr-card--destaque { grid-column: span 2; } }
   @media (max-width: 580px) { .edr-portfolio__grid { grid-template-columns: 1fr; } .edr-card--destaque { grid-column: span 1; } .edr-card--destaque .edr-card__img { height: 220px; } }
+  /* PASSEIO 360: chamada logo depois do topo */
+  .nav-links a.nav-360, .mobile-menu a.nav-360 { color: var(--verde); font-weight: 700; }
+  .pc { display: grid; grid-template-columns: 1.35fr 1fr; background: var(--verde); color: var(--areia); min-height: 560px; border-bottom: 1px solid rgba(245,240,232,.12); }
+  .pc-foto { position: relative; display: block; overflow: hidden; min-height: 320px; }
+  .pc-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; animation: pcOlha 26s ease-in-out infinite alternate; }
+  @keyframes pcOlha { from { object-position: 0% 50%; } to { object-position: 100% 50%; } }
+  .pc-gire { position: absolute; left: 1.2rem; bottom: 1.2rem; display: inline-flex; align-items: center; gap: .5rem; padding: .55rem .9rem; background: rgba(12,12,10,.62); color: #fff; font-size: .82rem; border-radius: 999px; }
+  .pc-gire svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .pc-texto { display: flex; flex-direction: column; justify-content: center; padding: 4rem 5vw 4rem 4rem; }
+  .pc h2 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(2rem, 3.4vw, 3.3rem); line-height: 1.08; margin-bottom: 1.2rem; max-width: 14ch; }
+  .pc-texto > p { font-size: 1.02rem; line-height: 1.7; color: rgba(245,240,232,.82); max-width: 44ch; margin-bottom: 2rem; }
+  .pc-botao { align-self: flex-start; display: inline-flex; align-items: center; gap: .75rem; min-height: 60px; padding: 0 1.9rem; background: var(--ouro); color: var(--preto); font-size: 1.08rem; font-weight: 600; text-decoration: none; border-radius: 2px; transition: background .25s, transform .25s; }
+  .pc-botao svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .pc-botao:hover { background: var(--ouro-c); transform: translateY(-2px); }
+  .pc-casas { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+  .pc-casas a { display: flex; align-items: center; gap: .6rem; padding: .35rem .9rem .35rem .35rem; min-height: 48px; background: rgba(245,240,232,.08); border: 1px solid rgba(245,240,232,.18); color: var(--areia); text-decoration: none; border-radius: 4px; transition: background .2s, border-color .2s; }
+  .pc-casas a:hover { background: rgba(245,240,232,.16); border-color: var(--ouro); }
+  .pc-casas img { width: 40px; height: 40px; object-fit: cover; border-radius: 2px; }
+  .pc-casas span { display: flex; flex-direction: column; font-size: .74rem; line-height: 1.25; color: rgba(245,240,232,.7); }
+  .pc-casas b { font-size: .92rem; font-weight: 600; color: var(--areia); }
+  @media (max-width: 900px) { .pc { grid-template-columns: 1fr; min-height: 0; } .pc-foto { height: 58vw; max-height: 420px; } .pc-texto { padding: 2.6rem 6vw 3rem; } .pc h2 { max-width: 16ch; } }
+  @media (max-width: 560px) { .pc-foto { height: 72vw; } .pc-botao { align-self: stretch; justify-content: center; } .pc-casas { display: grid; grid-template-columns: 1fr 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .pc-foto img { animation: none; object-position: 30% 50%; } }
 </style>
 
 <!-- PORTFÓLIO -->
@@ -691,10 +738,10 @@
 <script src="js/main.js" defer></script>
 <script src="js/chat-edr.js" defer></script>
 <script>
-// Botoes flutuantes (WhatsApp e chat) somem enquanto um "Entrar na casa" passa por baixo deles, para o toque nao abrir o atendimento por engano
+// Botoes flutuantes (WhatsApp e chat) somem enquanto um botao do passeio 360 passa por baixo deles, para o toque nao abrir o atendimento por engano
 (function(){var raiz=document.documentElement,fila=0;function cruza(a,b){return a.left<b.right+8&&b.left<a.right+8&&a.top<b.bottom+8&&b.top<a.bottom+8}
 function confere(){fila=0;var f=[].slice.call(document.querySelectorAll('.float-wpp,.edr-chat-btn')).map(function(e){return e.getBoundingClientRect()}).filter(function(r){return r.width}),bate=false;
-document.querySelectorAll('.edr-card__tour').forEach(function(t){var r=t.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)f.forEach(function(q){if(cruza(r,q))bate=true})});raiz.classList.toggle('flutua-recolhe',bate)}
+document.querySelectorAll('.edr-card__tour,.pc-botao,.pc-casas a').forEach(function(t){var r=t.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)f.forEach(function(q){if(cruza(r,q))bate=true})});raiz.classList.toggle('flutua-recolhe',bate)}
 function pede(){if(!fila)fila=requestAnimationFrame(confere)}addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);addEventListener('load',pede)})();
 </script>
 
