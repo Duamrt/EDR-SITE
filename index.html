@@ -289,7 +289,8 @@
   .edr-card__planta:hover { background: rgba(42,122,59,0.15); border-color: rgba(42,122,59,0.5); }
   .edr-card__cta:hover { color: #5cb870; }
   .edr-card__tour { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-bottom: 16px; padding: 10px 16px; background: var(--edr-green); color: #fff; border-radius: 2px; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: background .2s; }
-  .edr-card__tour:hover { background: var(--edr-green2); }
+  .edr-card__tour:hover { background: #1a6b35; }
+  .flutua-recolhe :is(.float-wpp,.edr-chat-btn) { opacity: 0 !important; pointer-events: none !important; transition: opacity .2s; }
   .edr-card__tour svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
   .edr-card__tour span { color: #cfe8d5; font-weight: 600; }
   .edr-lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
@@ -689,6 +690,13 @@
 
 <script src="js/main.js" defer></script>
 <script src="js/chat-edr.js" defer></script>
+<script>
+// Botoes flutuantes (WhatsApp e chat) somem enquanto um "Entrar na casa" passa por baixo deles, para o toque nao abrir o atendimento por engano
+(function(){var raiz=document.documentElement,fila=0;function cruza(a,b){return a.left<b.right+8&&b.left<a.right+8&&a.top<b.bottom+8&&b.top<a.bottom+8}
+function confere(){fila=0;var f=[].slice.call(document.querySelectorAll('.float-wpp,.edr-chat-btn')).map(function(e){return e.getBoundingClientRect()}).filter(function(r){return r.width}),bate=false;
+document.querySelectorAll('.edr-card__tour').forEach(function(t){var r=t.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)f.forEach(function(q){if(cruza(r,q))bate=true})});raiz.classList.toggle('flutua-recolhe',bate)}
+function pede(){if(!fila)fila=requestAnimationFrame(confere)}addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);addEventListener('load',pede)})();
+</script>
 
 <!-- LIGHTBOX PLANTAS -->
 <div class="edr-lightbox" id="lightbox-planta" onclick="if(event.target===this)fecharPlanta()">

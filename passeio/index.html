@@ -11,7 +11,7 @@
 <meta property="og:title" content="Casas EDR em foto 360° — escolha uma e entre">
 <meta property="og:description" content="Ande pelos cômodos das casas modelo da EDR Engenharia, veja medidas e a planta.">
 <meta property="og:url" content="https://edreng.com.br/passeio/">
-<meta property="og:image" content="https://edreng.com.br/casa/cecilia/fachada.jpg">
+<meta property="og:image" content="https://edreng.com.br/casa/casas-edr.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -100,11 +100,14 @@ a{color:inherit;text-decoration:none}
 @media (max-width:1180px){:is(#medir,#abrepl) span{display:none}#base :is(#medir,#abrepl){width:48px;padding:0;justify-content:center}}
 @media (max-width:480px){#base{padding-left:0;padding-right:calc(12px + var(--sr))}#locais{padding-left:14px;border-radius:0 28px 28px 0}#base button{padding:0 16px;font-size:15px}}
 #rua.sem-planta .ver{display:none}
-#wpp{right:calc(14px + var(--sr));top:calc(124px + var(--st));width:48px;height:48px;border-radius:24px;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 2px 14px rgba(42,37,25,.22)}
+#wpp{right:calc(14px + var(--sr));top:calc(124px + var(--st));width:48px;height:48px;border-radius:24px;display:grid;place-items:center;background:#25d366;color:#062b12;box-shadow:0 2px 14px rgba(42,37,25,.22)}
 #wpp svg{width:26px;height:26px;fill:currentColor}#wpp span{display:none}
 @media (min-width:760px){#wpp{top:calc(68px + var(--st));width:auto;padding:0 18px 0 14px;display:flex;gap:8px;align-items:center;font-weight:500;font-size:15.5px}#wpp svg{width:22px;height:22px}#wpp span{display:inline}}
 @media (max-height:480px){#wpp{top:calc(68px + var(--st));right:auto;left:calc(14px + var(--sl))}}
-#casas header a{display:contents}
+#casas header a{display:flex;flex:none;border-radius:8px}
+@media (max-height:480px) and (max-width:599px){#som{top:calc(68px + var(--st));right:calc(14px + var(--sr))}#mapa{top:calc(74px + var(--st));left:calc(14px + var(--sl));right:auto}#mapa svg{width:190px}#wpp{top:calc(124px + var(--st));left:auto;right:calc(14px + var(--sr))}}
+#marca{max-width:calc(100% - 150px - var(--sl) - var(--sr))}#marca>span{min-width:0}#nome,#lugar{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:359px){#trocar{font-size:0;gap:0;width:48px;padding:0;justify-content:center}#marca{max-width:calc(100% - 90px - var(--sl) - var(--sr))}}
 </style>
 </head>
 <body>
