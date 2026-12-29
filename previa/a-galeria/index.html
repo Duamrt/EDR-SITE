@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EDR Engenharia — Prévia A · Galeria</title>
+<meta name="description" content="Prévia de layout: cinco casas da EDR Engenharia para visitar por dentro em 360°, em Jupi-PE.">
+<meta name="theme-color" content="#f5f0e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/topo-fachada-1400.webp" imagesrcset="img/topo-fachada-800.webp 800w, img/topo-fachada-1400.webp 1400w" imagesizes="(max-width:860px) 100vw, 55vw" fetchpriority="high">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --verde:#0a3d18;--verde2:#0f5222;--ouro:#c9a84c;--ouro-c:#dfc070;--ouro-t:#755b16;
+  --areia:#f5f0e8;--areia2:#ede7d9;--areia3:#e4dccb;--texto:#2a2519;--cinza:#695f51;
+  --linha:rgba(42,37,25,.14);
+  --serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;
+  --pad:clamp(1.25rem,5vw,5rem);
+  --nav:76px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav);-webkit-text-size-adjust:100%}
+body{background:var(--areia);color:var(--texto);font-family:var(--sans);font-size:1rem;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--verde2);outline-offset:3px}
+.escuro :focus-visible{outline-color:var(--areia)}
+.pular{position:fixed;top:.6rem;left:.6rem;z-index:999;background:var(--verde);color:var(--areia);padding:.75rem 1rem;transform:translateY(-200%);text-decoration:none}
+.pular:focus{transform:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{width:18px;height:18px;flex:none}
+
+/* ---------- Botões ---------- */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.8rem 1.5rem;
+  font-family:var(--sans);font-size:.95rem;font-weight:500;letter-spacing:.01em;text-decoration:none;border-radius:2px;
+  transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.bt-v{background:var(--verde);color:var(--areia)}
+.bt-v:hover{background:var(--verde2)}
+.bt-o{border:1.5px solid rgba(42,37,25,.28);color:var(--texto)}
+.bt-o:hover{border-color:var(--verde);color:var(--verde)}
+.bt-c{background:var(--areia);color:var(--verde)}
+.bt-c:hover{background:#fff}
+.bt-oc{border:1.5px solid rgba(245,240,232,.45);color:var(--areia)}
+.bt-oc:hover{border-color:var(--areia)}
+.lk{color:var(--verde);text-underline-offset:4px;text-decoration-thickness:1px;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
+.lk:hover{text-decoration-thickness:2px}
+
+/* ---------- Títulos ---------- */
+.t2{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,3.6vw,3.3rem);line-height:1.08;letter-spacing:-.01em;font-variation-settings:"opsz" 100}
+.t2 em{font-style:italic;color:var(--verde)}
+.escuro .t2 em{color:var(--ouro-c)}
+.lead{color:var(--cinza);font-size:1.05rem;max-width:34rem}
+
+/* ---------- Menu ---------- */
+.nav{position:sticky;top:0;z-index:50;height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:0 var(--pad);background:var(--areia);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.rolou{border-color:var(--linha)}
+.marca{display:flex;align-items:center;gap:.7rem;text-decoration:none;min-height:44px}
+.marca img{width:44px;height:44px}
+.marca b{font-family:var(--serif);font-weight:600;font-size:1.12rem;letter-spacing:.06em}
+.marca b span{font-weight:400;color:var(--ouro-t);letter-spacing:.02em}
+.nav-links{display:flex;align-items:center;gap:clamp(1rem,2vw,2.2rem)}
+.nav-links a:not(.bt){text-decoration:none;font-size:.92rem;color:rgba(42,37,25,.8);min-height:44px;display:flex;align-items:center;border-bottom:1px solid transparent}
+.nav-links a:not(.bt):hover{color:var(--verde);border-color:currentColor}
+.nav .bt{min-height:44px;padding:.6rem 1.1rem;font-size:.9rem}
+.menu-bt{display:none;min-width:44px;min-height:44px;align-items:center;justify-content:center;gap:.5rem;font-size:.92rem;font-weight:500}
+.menu-bt i{display:block;width:20px;height:1.5px;background:currentColor;position:relative}
+.menu-bt i::before,.menu-bt i::after{content:"";position:absolute;left:0;width:20px;height:1.5px;background:currentColor}
+.menu-bt i::before{top:-6px}.menu-bt i::after{top:6px}
+.menu-bt[aria-expanded="true"] i{background:transparent}
+.menu-bt[aria-expanded="true"] i::before{top:0;transform:rotate(45deg)}
+.menu-bt[aria-expanded="true"] i::after{top:0;transform:rotate(-45deg)}
+.menu-cel{display:none}
+.nav-cel{display:none}
+.so-cel{display:none}
+
+/* ---------- 1. TOPO ---------- */
+.topo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);height:calc(100svh - var(--nav));min-height:620px;max-height:900px}
+.topo-txt{display:flex;flex-direction:column;justify-content:center;padding:3rem var(--pad) 3rem}
+.t1{font-family:var(--serif);font-weight:300;font-size:clamp(2.5rem,4.6vw,4.7rem);line-height:1.04;letter-spacing:-.015em;margin-bottom:1.6rem;font-variation-settings:"opsz" 144}
+.t1 span{display:block}
+.t1 em{display:block;font-style:italic;color:var(--verde)}
+.topo-txt .lead{margin-bottom:2.2rem;max-width:30rem}
+.topo-bts{display:flex;flex-wrap:wrap;gap:.8rem}
+.topo-casas{margin-top:2.6rem;padding-top:1.1rem;border-top:1px solid var(--linha);max-width:30rem}
+.topo-casas p{font-size:.85rem;color:var(--cinza);margin-bottom:.1rem}
+.topo-casas div{display:flex;flex-wrap:wrap;gap:0 clamp(.8rem,1.5vw,1.5rem)}
+.topo-casas a{font-family:var(--serif);font-weight:300;font-size:clamp(1.05rem,1.6vw,1.3rem);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid transparent;color:var(--texto)}
+.topo-casas a:hover{color:var(--verde);border-color:currentColor}
+.galeria{position:relative;overflow:hidden;background:var(--areia3)}
+.galeria img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease}
+.galeria img.on{opacity:1}
+.gal-base{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.8rem 1rem;padding:clamp(1rem,2.4vw,2rem)}
+.gal-entrar{box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.gal-entrar svg{width:22px;height:22px}
+.gal-leg{display:flex;align-items:center;gap:.25rem;background:rgba(20,18,16,.62);color:var(--areia);padding:.25rem .25rem .25rem .9rem;border-radius:2px;font-size:.88rem}
+.gal-leg :focus-visible,.gal-entrar:focus-visible,.pano:focus-visible{outline-color:var(--areia);box-shadow:0 0 0 6px rgba(20,18,16,.7)}
+.pano:focus-visible{outline-offset:-6px}
+.gal-leg .n{font-family:var(--serif);font-style:italic;opacity:.85;margin:0 .35rem 0 .7rem}
+.gal-leg button{width:40px;height:40px;display:grid;place-items:center;color:var(--areia);border-radius:2px}
+.gal-leg button:hover{background:rgba(245,240,232,.14)}
+.gal-leg button svg{width:16px;height:16px}
+
+/* ---------- 2. VITRINE ---------- */
+.vitrine{padding:clamp(3rem,5vw,4.5rem) var(--pad) clamp(4rem,8vw,7rem)}
+.v-topo{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:1.5rem 4rem;margin-bottom:clamp(1.8rem,3vw,2.6rem)}
+.v-topo .br{display:none}
+@media (max-width:1180px){.v-topo .br{display:inline}}
+.v-topo .lead{justify-self:end;max-width:28rem;font-size:1rem}
+.v-barra{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;border-bottom:1px solid var(--linha);margin-bottom:clamp(1.5rem,3vw,2.4rem)}
+.v-nomes{display:flex;gap:clamp(1.2rem,3.2vw,3rem);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.v-nomes::-webkit-scrollbar{display:none}
+.v-nomes.transborda{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+.v-nome{position:relative;padding:.35rem 0 1rem;min-height:44px;text-align:left;color:var(--cinza);transition:color .2s;flex:none}
+.v-nome b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(1.3rem,2.4vw,2.1rem);line-height:1.1}
+.v-nome small{display:block;font-size:.8rem;margin-top:.15rem}
+.v-nome::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--verde);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.v-nome:hover{color:var(--texto)}
+.v-nome[aria-selected="true"]{color:var(--texto)}
+.v-nome[aria-selected="true"] b{font-style:italic;color:var(--verde)}
+.v-nome[aria-selected="true"]::after{transform:none}
+.v-comparar{margin-bottom:.8rem;flex:none}
+.v-painel{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(2rem,4vw,4.5rem);align-items:start;transition:opacity .25s}
+.v-painel.troca{opacity:0}
+.v-midia{position:relative}
+.v-vistas{display:inline-flex;background:var(--areia2);padding:3px;border-radius:2px;margin-bottom:.9rem}
+.v-vistas button{min-height:44px;padding:0 1.05rem;font-size:.92rem;color:var(--texto);border-radius:2px}
+.v-vistas button:hover{background:var(--areia3)}
+.v-vistas button[aria-pressed="true"]{background:var(--verde);color:var(--areia)}
+.v-quadro{position:relative;aspect-ratio:16/9;background:var(--areia2);overflow:hidden}
+.v-quadro>a{display:block;height:100%}
+.v-quadro img{width:100%;height:100%;object-fit:cover}
+.v-quadro.planta{background:#eeedea;aspect-ratio:auto}
+.v-quadro.planta img{height:auto;object-fit:contain}
+.v-resumo{display:none}
+.v-dica{display:none}
+.v-quadro-leg{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.5rem;font-size:.9rem;color:var(--cinza);min-height:44px}
+.v-quadro-leg em{font-family:var(--serif);color:var(--texto)}
+.v-thumbs{display:flex;gap:.6rem;margin-top:.4rem;overflow-x:auto;scrollbar-width:none}
+.v-thumbs::-webkit-scrollbar{display:none}
+.v-thumbs button{flex:none;width:112px;padding:0;text-align:left;font-size:.8rem;color:var(--cinza)}
+.v-thumbs img{width:112px;height:70px;object-fit:cover;opacity:.7;transition:opacity .2s;outline:2px solid transparent;outline-offset:2px}
+.v-thumbs button[aria-pressed="true"] img{opacity:1;outline-color:var(--verde)}
+.v-thumbs button[aria-pressed="true"]{color:var(--texto)}
+.v-thumbs span{display:block;padding:.35rem 0 .2rem}
+.v-ficha{padding-top:.2rem}
+.v-cod{font-size:.9rem;color:var(--ouro-t)}
+.v-ficha h3{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,3.6vw,3.4rem);line-height:1.05;margin:.2rem 0 1rem;font-variation-settings:"opsz" 144}
+.v-ficha h3 em{font-style:italic;color:var(--verde)}
+.v-frase{color:var(--cinza);margin-bottom:1.6rem;max-width:26rem}
+.v-dados{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--linha);margin-bottom:1.8rem}
+.v-dados div{padding:.85rem 0;border-bottom:1px solid var(--linha)}
+.v-dados div:nth-child(odd){padding-right:1rem}
+.v-dados dt{font-size:.82rem;color:var(--cinza)}
+.v-dados dd{font-family:var(--serif);font-size:1.3rem;line-height:1.25}
+.v-dados dd small{font-family:var(--sans);font-size:.78rem;color:var(--cinza)}
+.v-acoes{display:flex;flex-direction:column;gap:.7rem;align-items:stretch;max-width:24rem}
+.v-acoes .bt{justify-content:flex-start}
+.v-acoes .bt svg{margin-right:.1rem}
+.v-nota{font-size:.82rem;color:var(--cinza);margin-top:1rem;max-width:24rem}
+
+/* Comparar */
+dialog.comp{margin:auto;border:0;padding:0;width:min(1080px,94vw);max-height:90vh;background:var(--areia);color:var(--texto);box-shadow:0 30px 80px rgba(20,18,16,.3)}
+dialog.comp::backdrop{background:rgba(20,18,16,.55)}
+.comp-in{padding:clamp(1.4rem,3vw,2.6rem)}
+.comp-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.4rem}
+.comp-cab h2{font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.1}
+.comp-cab h2 em{font-style:italic;color:var(--verde)}
+.fechar{min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--linha);border-radius:2px}
+.fechar svg{width:18px;height:18px}
+.tab-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.95rem}
+th,td{text-align:left;padding:.85rem .9rem .85rem 0;border-bottom:1px solid var(--linha);vertical-align:middle}
+thead th{font-weight:500;font-size:.82rem;color:var(--cinza);border-bottom-color:rgba(42,37,25,.3)}
+tbody th{font-family:var(--serif);font-weight:400;font-size:1.2rem;white-space:nowrap}
+tbody th small{display:block;font-family:var(--sans);font-size:.78rem;color:var(--cinza);font-weight:400}
+td.nao{color:var(--cinza);font-weight:300}
+td .lk{min-height:44px}
+.comp-nota{font-size:.85rem;color:var(--cinza);margin-top:1.1rem;max-width:46rem}
+
+/* ---------- 3. 360 ---------- */
+.p360{background:var(--verde);color:var(--areia);padding:clamp(3rem,4.5vw,4rem) 0 0}
+.p360-cab{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem 4rem;align-items:end;padding:0 var(--pad) clamp(2rem,3.5vw,3rem)}
+.p360-cab p{color:rgba(245,240,232,.82);max-width:32rem}
+.p360-cab .acoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.pano{position:relative;height:min(62vh,600px);min-height:360px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#3a352d}
+.pano.arrastando{cursor:grabbing}
+.pano-faixa{position:absolute;inset:0;background-repeat:repeat-x;background-size:auto 118%;background-position:0 50%}
+.pano-dica{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.7rem;padding:.8rem 1.3rem;background:rgba(20,18,16,.66);color:var(--areia);border-radius:999px;font-size:.95rem;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.pano-dica svg{width:26px;height:26px}
+.pano.usado .pano-dica{opacity:0}
+.pano-base{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem var(--pad);pointer-events:none}
+.pano-base>*{pointer-events:auto}
+.pano-leg{font-size:.88rem;background:rgba(20,18,16,.62);padding:.45rem .8rem;border-radius:2px}
+.p360-casas{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.6rem;padding:1.4rem var(--pad) 1.6rem;font-size:.92rem;color:rgba(245,240,232,.78)}
+.p360-casas a{font-family:var(--serif);font-size:1.15rem;color:var(--areia);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid transparent}
+.p360-casas a:hover{border-color:var(--ouro-c)}
+
+/* ---------- Esboços ---------- */
+.bloco{padding:clamp(3.5rem,7vw,6rem) var(--pad);border-top:1px solid var(--linha)}
+.bloco.alt{background:var(--areia2)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.bloco h2{margin-bottom:1rem}
+.bloco p{color:var(--cinza)}
+.lote{margin-top:1.8rem;max-width:420px}
+.lote svg{width:100%;height:auto}
+.campos{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0 1rem}
+.campos label{display:flex;flex-direction:column;font-size:.85rem;color:var(--cinza);gap:.3rem}
+.campos input{width:9.5rem;min-height:48px;padding:.6rem .8rem;border:1px solid rgba(42,37,25,.35);background:#fff;font:inherit;font-size:1rem;color:var(--texto);border-radius:2px}
+.campos input:focus-visible{outline:3px solid var(--verde2);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0}
+.chips button{min-height:44px;padding:.5rem 1rem;border:1px solid rgba(42,37,25,.3);border-radius:999px;font-size:.92rem}
+.chips button[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:var(--areia)}
+.resposta{min-height:3.4rem;font-family:var(--serif);font-size:1.2rem;line-height:1.4}
+.resposta.cabe{min-height:1.6rem;font-size:1.1rem;margin:0 0 1rem;max-width:30rem}
+.resposta button{font-family:var(--serif);font-style:italic;color:var(--verde);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;min-height:44px}
+.conf{background:#fbf3d9;border:1px dashed var(--ouro-t);color:var(--ouro-t);padding:.05rem .4rem;font-family:var(--sans);font-size:.9em;font-weight:500;white-space:nowrap}
+.linhas{border-top:1px solid var(--linha);margin:1.2rem 0 1.6rem}
+.linhas div{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--linha);flex-wrap:wrap}
+.linhas span{color:var(--texto)}
+.obra{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.obra img{width:100%;height:auto;max-height:640px;object-fit:cover;aspect-ratio:3/4}
+.obra figcaption{font-size:.88rem;color:var(--cinza);margin-top:.6rem}
+blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.4;color:var(--texto);margin:1.2rem 0 .7rem}
+blockquote.menor{font-size:1.08rem;color:var(--cinza)}
+cite{font-style:normal;font-size:.9rem;color:var(--cinza)}
+cite b{color:var(--texto);font-weight:500}
+.falta{display:flex;align-items:center;justify-content:center;text-align:center;padding:1.2rem;border:1px dashed rgba(42,37,25,.35);color:var(--cinza);font-size:.88rem;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(42,37,25,.025) 10px 20px)}
+.nums2{display:flex;gap:2.5rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--linha)}
+.nums2 div{font-size:.88rem;color:var(--cinza)}
+.nums2 b{display:block;font-family:var(--serif);font-weight:300;font-size:2.2rem;color:var(--texto);line-height:1.1}
+.pessoas{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.8rem}
+.pessoas .falta{aspect-ratio:4/5;margin-bottom:.8rem}
+.pessoas h3{font-family:var(--serif);font-weight:400;font-size:1.3rem}
+.pessoas p{font-size:.92rem}
+.contato{background:var(--verde);color:var(--areia);padding:clamp(4rem,8vw,7rem) var(--pad) 2rem}
+.contato .t2{max-width:44rem;margin-bottom:1.2rem}
+.contato p{color:rgba(245,240,232,.82)}
+.contato .acoes{display:flex;gap:.8rem;flex-wrap:wrap;margin:2rem 0 4rem}
+.rodape{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1.6rem;border-top:1px solid rgba(245,240,232,.18);font-size:.85rem;color:rgba(245,240,232,.7)}
+.rodape .marca img{width:40px;height:40px}
+.rodape .marca b span{color:var(--ouro-c)}
+
+/* ---------- Celular ---------- */
+@media (max-width:1080px){
+  .nav-links a.so-pc{display:none}
+}
+@media (max-width:860px){
+  :root{--nav:60px}
+  .marca img{width:38px;height:38px}
+  .marca b{font-size:1rem}
+  .nav-links{display:none}
+  .menu-bt{display:inline-flex}
+  .nav-cel{display:flex;align-items:center;gap:.2rem}
+  .nav-wa{min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--verde)}
+  .nav-wa svg{width:22px;height:22px}
+  .menu-cel{position:fixed;inset:var(--nav) 0 auto 0;z-index:49;background:var(--areia);border-bottom:1px solid var(--linha);padding:.5rem var(--pad) 1.5rem;flex-direction:column}
+  .menu-cel.aberto{display:flex}
+  .menu-cel a{font-family:var(--serif);font-size:1.35rem;font-weight:300;text-decoration:none;min-height:52px;display:flex;align-items:center;border-bottom:1px solid var(--linha)}
+  .topo{display:flex;flex-direction:column;height:auto;min-height:0;max-height:none}
+  .galeria{order:-1;height:calc(55svh - var(--nav));min-height:300px}
+  .topo-txt{padding:1.1rem var(--pad) 2.4rem}
+  .t1{font-size:clamp(2rem,9vw,2.6rem);margin-bottom:.6rem}
+  .topo-txt .lead{font-size:.98rem;margin-bottom:1rem;line-height:1.45}
+  .topo-bts{gap:.6rem}
+  .topo-bts .bt{flex:1 1 auto;padding:.7rem .9rem}
+  .so-pc{display:none}
+  .so-cel{display:inline-flex}
+  .topo-casas{margin-top:.9rem;padding-top:.5rem;max-width:none}
+  .topo-casas p{font-size:.8rem;margin:0}
+  .topo-casas div{justify-content:space-between;gap:0 .6rem;flex-wrap:nowrap}
+  .topo-casas a{font-size:1.12rem}
+  .gal-base{top:0;padding:.8rem;flex-direction:column;justify-content:space-between;align-items:flex-start;flex-wrap:nowrap}
+  .gal-entrar{padding:.6rem 1rem;font-size:.92rem}
+  .gal-leg{order:-1;font-size:.82rem}
+  .v-topo{grid-template-columns:minmax(0,1fr);gap:.8rem}
+  .v-topo .lead{justify-self:start}
+  .v-barra{flex-direction:column;align-items:stretch;gap:0;border-bottom:0;margin-bottom:1.2rem}
+  .v-nomes{border-bottom:1px solid var(--linha);gap:.9rem;margin:0 calc(-1 * var(--pad));padding:0 var(--pad)}
+  .v-nome b{font-size:1.16rem}
+  .v-nome small{font-size:.74rem}
+  .v-barra .v-comparar{display:none}
+  .v-acoes .v-comparar{display:inline-flex;margin:0}
+  .v-painel{grid-template-columns:minmax(0,1fr);gap:1.4rem}
+  .v-quadro{aspect-ratio:4/3;margin:0 calc(-1 * var(--pad))}
+  .v-quadro.planta{aspect-ratio:auto;height:250px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+  .v-quadro.planta a{height:100%;width:max-content}
+  .v-quadro.planta img{height:100%;width:auto;max-width:none}
+  .v-dica{display:inline}
+  .v-vistas{display:flex;margin-bottom:.8rem;width:100%}
+  .v-vistas button{flex:1 1 0;padding:0 .5rem;font-size:.9rem}
+  .v-resumo{display:flex;flex-direction:column;gap:.7rem;margin:.2rem 0 .6rem}
+  .v-resumo p{font-family:var(--serif);font-size:1.15rem;line-height:1.3}
+  .v-resumo p small{display:block;font-family:var(--sans);font-size:.8rem;color:var(--ouro-t);margin-bottom:.1rem}
+  .v-ficha #v-360{display:none}
+  .v-ficha .v-cod{display:none}
+  .v-ficha h3{font-size:2rem}
+  .v-ficha{padding-top:0}
+  .v-acoes{max-width:none}
+  .v-acoes .bt{justify-content:center}
+  .p360-cab{grid-template-columns:minmax(0,1fr)}
+  .pano{height:58svh}
+  .pano-base{padding:.8rem var(--pad)}
+  .pano-dica{font-size:.9rem}
+  .duo,.obra{grid-template-columns:minmax(0,1fr)}
+  dialog.comp{width:100vw;max-width:100vw;max-height:100svh;height:100svh;margin:0}
+  table{min-width:0;display:block}
+  thead{display:none}
+  tbody{display:block}
+  tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem .8rem;padding:1.1rem 0;border-bottom:1px solid var(--linha)}
+  tbody th,tbody td{border:0;padding:0}
+  tbody th{grid-column:1/-1;display:flex;align-items:baseline;gap:.6rem}
+  tbody th small{display:inline}
+  td::before{content:attr(data-l);display:block;font-size:.75rem;color:var(--cinza)}
+  td.dest,td.ver{grid-column:1/-1}
+  td.ver::before{display:none}
+  td.ver .lk{min-height:44px}
+  .obra img{max-height:520px}
+}
+@media (max-width:400px){
+  .t1{font-size:2rem}
+  .v-thumbs button,.v-thumbs img{width:96px}
+  .v-thumbs img{height:60px}
+  .pessoas{grid-template-columns:1fr 1fr;gap:.8rem}
+  .campos input{width:8rem}
+  .bt{white-space:normal;text-align:center;padding-left:1.1rem;padding-right:1.1rem}
+}
+@media (max-width:360px){
+  .v-nomes{gap:.55rem}
+  .v-nome b{font-size:1.02rem}
+  .v-nome small{font-size:.68rem}
+  .topo-casas a{font-size:1.02rem}
+}
+@media (max-width:340px){
+  .marca b span{display:none}
+  .topo-bts .bt{width:100%}
+  .gal-entrar{font-size:.86rem}
+}
+@media (max-width:860px) and (max-height:700px){
+  .galeria{height:36svh;min-height:0}
+  .topo-txt{padding-top:1rem}
+  .t1{font-size:1.85rem;margin-bottom:.6rem}
+  .lead-mais{display:none}
+  .topo-txt .lead{margin-bottom:.9rem}
+  .topo-bts .bt-o{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.41z"/></symbol>
+  <symbol id="i-360" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="4.2"/><path d="M12 7.8v8.4"/><path d="M15.5 18.6 13 16.2l2.6-2.2"/></g></symbol>
+  <symbol id="i-pausa" viewBox="0 0 16 16"><path fill="currentColor" d="M4 3h3v10H4zM9 3h3v10H9z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></symbol>
+  <symbol id="i-prox" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M6 3l5 5-5 5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3 3l10 10M13 3 3 13"/></symbol>
+  <symbol id="i-maos" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16h20"/><path d="M10 12l-4 4 4 4"/><path d="M22 12l4 4-4 4"/></g></symbol>
+</svg>
+
+<!-- MENU -->
+<header class="nav" id="nav">
+  <a class="marca" href="#topo" aria-label="EDR Engenharia, início">
+    <img src="../../img/logo-edr-preto.svg" alt="" width="44" height="44">
+    <b>EDR <span>Engenharia</span></b>
+  </a>
+  <nav class="nav-links" aria-label="Menu principal">
+    <a href="#casas">As 5 casas</a>
+    <a href="#passeio">Passeio 360°</a>
+    <a href="#terreno" class="so-pc">Meu terreno</a>
+    <a href="#financiar">Financiamento</a>
+    <a href="#quem" class="so-pc">Quem somos</a>
+    <a class="bt bt-v js-wa" data-ctx="geral" href="https://wa.me/5587981713987" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  </nav>
+  <div class="nav-cel menu-bt-wrap">
+    <a class="nav-wa js-wa menu-bt" data-ctx="geral" href="https://wa.me/5587981713987" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+    <button class="menu-bt" id="menu-bt" aria-expanded="false" aria-controls="menu-cel"><span id="menu-txt">Menu</span> <i aria-hidden="true"></i></button>
+  </div>
+</header>
+<nav class="menu-cel" id="menu-cel" aria-label="Menu">
+  <a href="#casas">As 5 casas</a>
+  <a href="#passeio">Passeio 360°</a>
+  <a href="#terreno">Cabe no meu terreno?</a>
+  <a href="#financiar">Financiamento</a>
+  <a href="#obras">Obras e depoimentos</a>
+  <a href="#quem">Quem somos</a>
+  <a href="#contato">Contato</a>
+</nav>
+
+<main id="conteudo">
+
+<!-- 1. TOPO -->
+<section class="topo" id="topo" aria-labelledby="t-topo">
+  <div class="topo-txt">
+    <h1 class="t1" id="t-topo"><span>Sua casa própria,</span><em>por dentro,</em><span>antes da obra.</span></h1>
+    <p class="lead">Cinco casas da EDR Engenharia para visitar em 360° e comparar com calma.<span class="lead-mais"> Converse direto com quem projeta e acompanha a obra, aqui em Jupi-PE.</span></p>
+    <div class="topo-bts">
+      <a class="bt bt-v js-wa" data-ctx="geral" href="https://wa.me/5587981713987" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span><span class="so-pc">Conversar no </span>WhatsApp</span></a>
+      <a class="bt bt-o" href="#casas">Conhecer as 5 casas</a>
+    </div>
+    <nav class="topo-casas" aria-label="Ir direto para uma casa">
+      <p>Ou vá direto a uma casa</p>
+      <div>
+        <a href="#casas-cecilia">Cecília</a>
+        <a href="#casas-afonso">Afonso</a>
+        <a href="#casas-thiago">Thiago</a>
+        <a href="#casas-livia">Lívia</a>
+        <a href="#casas-clara">Clara</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="galeria" id="galeria" aria-roledescription="sequência de fotos" aria-label="Fotos da Casa Lívia">
+    <img class="on" src="img/topo-fachada-1400.webp" srcset="img/topo-fachada-800.webp 800w, img/topo-fachada-1400.webp 1400w" sizes="(max-width:860px) 100vw, 55vw" alt="Fachada da Casa Lívia vista da rua, com o portão da garagem" width="1400" height="1400" fetchpriority="high" data-amb="fachada" data-nome="fachada" style="object-position:50% 62%">
+    <img data-src="img/topo-pergolado-1400.webp" data-srcset="img/topo-pergolado-800.webp 800w, img/topo-pergolado-1400.webp 1400w" sizes="(max-width:860px) 100vw, 55vw" alt="Varanda da Casa Lívia sob o pergolado de madeira, vista da garagem" width="1400" height="1400" data-amb="garagem" data-nome="varanda com pergolado">
+    <img data-src="img/topo-escritorio-1400.webp" data-srcset="img/topo-escritorio-800.webp 800w, img/topo-escritorio-1400.webp 1400w" sizes="(max-width:860px) 100vw, 55vw" alt="Escritório da Casa Lívia, com mesa e estante de madeira" width="1400" height="1400" data-amb="escritorio" data-nome="escritório">
+    <img data-src="img/topo-quarto-1400.webp" data-srcset="img/topo-quarto-800.webp 800w, img/topo-quarto-1400.webp 1400w" sizes="(max-width:860px) 100vw, 55vw" alt="Quarto da Casa Lívia" width="1400" height="1400" data-amb="quarto1" data-nome="quarto">
+    <div class="gal-base">
+      <a class="bt bt-c gal-entrar js-360" data-casa="livia" id="gal-entrar" href="../../passeio/#livia-fachada"><svg aria-hidden="true"><use href="#i-360"/></svg>Entrar nesta casa em 360°</a>
+      <div class="gal-leg">
+        <span aria-live="polite" id="gal-txt">Casa Lívia · fachada</span><span class="n" id="gal-n" aria-hidden="true">1/4</span>
+        <button type="button" id="gal-pausa" aria-label="Pausar fotos"><svg aria-hidden="true"><use href="#i-pausa"/></svg></button>
+        <button type="button" id="gal-prox" aria-label="Próxima foto"><svg aria-hidden="true"><use href="#i-prox"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. AS 5 CASAS -->
+<section class="vitrine" id="casas" aria-labelledby="t-casas">
+  <div class="v-topo">
+    <h2 class="t2" id="t-casas">Cinco casas, <br class="br"><em>uma de cada vez.</em></h2>
+    <p class="lead">Escolha um nome para ver a casa por fora, por dentro e na planta. Todas têm dois quartos e garagem; cada uma tem um jeito próprio de morar.</p>
+  </div>
+  <div class="v-barra">
+    <div class="v-nomes" role="tablist" aria-label="Escolha a casa" id="v-nomes"></div>
+    <button type="button" class="bt bt-o v-comparar js-comp" id="abrir-comp">Comparar as 5 casas</button>
+  </div>
+
+  <div class="v-painel" id="v-painel" role="tabpanel" tabindex="-1">
+    <div class="v-midia">
+      <div class="v-vistas" role="group" aria-label="O que ver">
+        <button type="button" data-vista="fachada" aria-pressed="true">Fachada</button>
+        <button type="button" data-vista="dentro" aria-pressed="false">Por dentro</button>
+        <button type="button" data-vista="planta" aria-pressed="false">Planta</button>
+      </div>
+      <div class="v-quadro" id="v-quadro"><a id="v-quadro-a" class="js-360" href="../../passeio/#cecilia-fachada" tabindex="-1" aria-hidden="true"><img id="v-img" src="img/fachada-cecilia-1200.webp" srcset="img/fachada-cecilia-800.webp 800w, img/fachada-cecilia-1200.webp 1200w" sizes="(max-width:860px) 100vw, 60vw" alt="" width="1200" height="669" loading="lazy"></a></div>
+      <div class="v-quadro-leg"><span id="v-leg"></span><a class="lk js-360" id="v-leg-link" href="#">Abrir em 360°</a></div>
+      <div class="v-resumo">
+        <p id="v-resumo-txt"></p>
+        <a class="bt bt-v js-360" id="v-360-cel" href="#"><svg class="ic" aria-hidden="true"><use href="#i-360"/></svg><span>Entrar na casa em 360°</span></a>
+      </div>
+      <div class="v-thumbs" id="v-thumbs" hidden></div>
+    </div>
+    <div class="v-ficha">
+      <p class="v-cod" id="v-cod"></p>
+      <h3 id="v-titulo"></h3>
+      <p class="v-frase" id="v-frase"></p>
+      <dl class="v-dados" id="v-dados"></dl>
+      <div class="v-acoes">
+        <a class="bt bt-v js-360" id="v-360" href="#"><svg class="ic" aria-hidden="true"><use href="#i-360"/></svg><span>Entrar na casa em 360°</span></a>
+        <a class="bt bt-o" id="v-wa" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>Conversar sobre a casa</span></a>
+        <button type="button" class="bt bt-o v-comparar so-cel js-comp">Comparar as 5 casas</button>
+      </div>
+      <p class="v-nota">Valor e prazo de cada casa: <span class="conf">[valor a confirmar]</span>. Banheiro conforme o passeio 360°.</p>
+    </div>
+  </div>
+</section>
+
+<dialog class="comp" id="comp" aria-labelledby="t-comp">
+  <div class="comp-in">
+    <div class="comp-cab">
+      <h2 id="t-comp">As cinco casas, <em>lado a lado</em></h2>
+      <button type="button" class="fechar" id="fechar-comp" aria-label="Fechar comparação"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="tab-wrap" tabindex="0" aria-label="Tabela comparativa, role para os lados no celular">
+      <table>
+        <thead><tr><th scope="col">Casa</th><th scope="col">Área</th><th scope="col">Quartos</th><th scope="col">Escritório</th><th scope="col">Depósito</th><th scope="col">Garagem</th><th scope="col">Banheiro</th><th scope="col">Destaque</th><th scope="col"><span class="vh">Ver</span></th></tr></thead>
+        <tbody id="comp-corpo"></tbody>
+      </table>
+    </div>
+    <p class="comp-nota">Banheiros conforme o passeio 360°; confirmar na planta. Pela planta do passeio, todas ocupam um lote de 6 m de frente (a confirmar) por cerca de 20 m de fundo.</p>
+  </div>
+</dialog>
+
+<!-- 3. PASSEIO 360 -->
+<section class="p360 escuro" id="passeio" aria-labelledby="t-360">
+  <div class="p360-cab">
+    <h2 class="t2" id="t-360">Entre na casa<br><em>antes de construir.</em></h2>
+    <div>
+      <p>Esta é a sala da Casa Lívia, de ponta a ponta. Arraste a foto para olhar em volta. No passeio completo você anda de cômodo em cômodo, como numa visita, pelo celular.</p>
+      <div class="acoes">
+        <a class="bt bt-c js-360" data-casa="livia" href="../../passeio/#livia-sala"><svg class="ic" aria-hidden="true"><use href="#i-360"/></svg>Andar pela Casa Lívia em 360°</a>
+      </div>
+    </div>
+  </div>
+  <div class="pano" id="pano" tabindex="0" role="group" aria-roledescription="panorâmica arrastável" aria-label="Sala da Casa Lívia em 360°: sofá, mesa de jantar, cozinha ao fundo e a porta para a varanda. Use as setas do teclado para girar.">
+    <div class="pano-faixa" id="pano-faixa" data-src="img/pano-livia-sala-4096.webp" data-src-p="img/pano-livia-sala-2400.webp"></div>
+    <div class="pano-dica" aria-hidden="true"><svg><use href="#i-maos"/></svg><span>Arraste para olhar</span></div>
+    <div class="pano-base">
+      <span class="pano-leg">Casa Lívia · sala · 360°</span>
+    </div>
+    <span class="vh" aria-live="polite" id="pano-pos"></span>
+  </div>
+  <div class="p360-casas">
+    <span>Ou entre em outra casa:</span>
+    <a class="js-360" data-casa="cecilia" href="../../passeio/#cecilia">Cecília</a>
+    <a class="js-360" data-casa="afonso" href="../../passeio/#afonso">Afonso</a>
+    <a class="js-360" data-casa="thiago" href="../../passeio/#thiago">Thiago</a>
+    <a class="js-360" data-casa="livia" href="../../passeio/#livia">Lívia</a>
+    <a class="js-360" data-casa="clara" href="../../passeio/#clara">Clara</a>
+  </div>
+</section>
+
+<!-- 4. TERRENO / QUAL CASA (esboço) -->
+<section class="bloco" id="terreno" aria-labelledby="t-terreno">
+  <div class="duo">
+    <div>
+      <h2 class="t2" id="t-terreno">Cabe no<br><em>meu terreno?</em></h2>
+      <p>Pela planta do passeio, as cinco casas ocupam um lote de <strong>6 m de frente (a confirmar)</strong> por cerca de 20 m de fundo. Digite as medidas do seu terreno:</p>
+      <div class="campos">
+        <label>Frente (metros)<input id="m-frente" inputmode="decimal" autocomplete="off" placeholder="ex.: 6"></label>
+        <label>Fundo (metros)<input id="m-fundo" inputmode="decimal" autocomplete="off" placeholder="ex.: 20"></label>
+      </div>
+      <p class="resposta cabe" id="cabe" aria-live="polite"></p>
+      <a class="bt bt-v js-wa" data-ctx="terreno" href="https://wa.me/5587981713987" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Enviar as medidas</a>
+    </div>
+    <div>
+      <h2 class="t2" id="t-combina">Qual casa<br><em>combina com você?</em></h2>
+      <p>O que não pode faltar na sua casa?</p>
+      <div class="chips" id="chips" role="group" aria-label="O que você procura">
+        <button type="button" aria-pressed="false" data-k="escritorio">Um escritório</button>
+        <button type="button" aria-pressed="false" data-k="deposito">Um depósito</button>
+        <button type="button" aria-pressed="false" data-k="jardim">Um jardim</button>
+        <button type="button" aria-pressed="false" data-k="compacta">A menor área</button>
+        <button type="button" aria-pressed="false" data-k="quintal">Quintal</button>
+      </div>
+      <p class="resposta" id="resposta" aria-live="polite">Toque numa opção para ver as casas que têm isso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. FINANCIAMENTO (esboço) -->
+<section class="bloco alt" id="financiar" aria-labelledby="t-fin">
+  <div class="duo">
+    <div>
+      <h2 class="t2" id="t-fin">Quanto vou investir?<br><em>Consigo financiar?</em></h2>
+      <p>Muita gente pergunta pelo Minha Casa Minha Vida. As regras de 2026/2027 ainda não foram confirmadas, por isso não mostramos números aqui. A aprovação depende sempre da análise do banco.</p>
+    </div>
+    <div>
+      <div class="linhas">
+        <div><span>Faixa de renda</span><span class="conf">[valor a confirmar]</span></div>
+        <div><span>Teto do imóvel em Jupi</span><span class="conf">[valor a confirmar]</span></div>
+        <div><span>Parcela estimada</span><span class="conf">[valor a confirmar]</span></div>
+        <div><span>Valor de cada casa</span><span class="conf">[valor a confirmar]</span></div>
+      </div>
+      <a class="bt bt-v js-wa" data-ctx="financiar" href="https://wa.me/5587981713987" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Conversar sobre financiamento</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. OBRAS REAIS E CONFIANÇA (esboço) -->
+<section class="bloco" id="obras" aria-labelledby="t-obras">
+  <div class="obra">
+    <figure>
+      <img src="img/casa-vinicius-700.webp" alt="Casa Vinícius, casa de 119 m² entregue pela EDR em Jupi-PE" width="700" height="1254" loading="lazy">
+      <figcaption>Casa Vinícius · 119 m² · entregue em 8 meses</figcaption>
+    </figure>
+    <div>
+      <h2 class="t2" id="t-obras">Casas de verdade,<br><em>gente de verdade.</em></h2>
+      <blockquote>“Vocês são muito competentes, planejam cada detalhe, tudo com muita responsabilidade e dedicação. Estamos muito felizes e realizados. Indico de olhos fechados.”</blockquote>
+      <cite><b>Marcos Vinícius</b> · Casa 119 m², Jupi-PE</cite>
+      <blockquote class="menor">“Quero expressar minha imensa gratidão a esses profissionais incríveis que transformaram minha casa com tanto capricho, dedicação e talento. (…) Cada detalhe da reforma reflete não só competência, mas também coração. Muito obrigada por tudo!”</blockquote>
+      <cite><b>Alessandra Andrade</b> · Reforma residencial, Jupi-PE</cite>
+      <div class="nums2">
+        <div><b>116</b>projetos entregues</div>
+        <div><b>25</b>casas concluídas</div>
+        <div><b>5+</b>anos no mercado</div>
+      </div>
+      <div class="falta" style="margin-top:1.8rem;min-height:110px">[foto real a enviar: obra em andamento]</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. QUEM ESTÁ POR TRÁS (esboço) -->
+<section class="bloco alt" id="quem" aria-labelledby="t-quem">
+  <div class="duo">
+    <div>
+      <h2 class="t2" id="t-quem">Quem cuida<br><em>da sua casa.</em></h2>
+      <p>A EDR Engenharia é de Jupi-PE e tem dois sócios: a engenheira responsável pelos projetos e obras, e quem cuida da gestão e do dia a dia com o cliente.</p>
+    </div>
+    <div class="pessoas">
+      <div><div class="falta">[foto real a enviar: Elyda]</div><h3>Elyda Renatyelle</h3><p>Engenheira responsável</p></div>
+      <div><div class="falta">[foto real a enviar: Duam]</div><h3>Duam Rodrigues</h3><p>Gestão e operações</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CONTATO -->
+<section class="contato escuro" id="contato" aria-labelledby="t-contato">
+  <h2 class="t2" id="t-contato">Vamos conversar<br><em>sobre a sua casa?</em></h2>
+  <p id="contato-ctx">Mande uma mensagem pelo WhatsApp. Se você já escolheu uma casa, ela vai junto na mensagem.</p>
+  <div class="acoes">
+    <a class="bt bt-c js-wa" data-ctx="geral" href="https://wa.me/5587981713987" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>(87) 98171-3987</a>
+    <a class="bt bt-oc" href="../../passeio/">Ver todas as casas em 360°</a>
+  </div>
+  <div class="rodape">
+    <a class="marca" href="#topo" aria-label="EDR Engenharia, voltar ao início"><img src="../../img/logo-edr-branco.svg" alt="" width="40" height="40" loading="lazy"><b>EDR <span>Engenharia</span></b></a>
+    <span>Jupi-PE · Prévia de layout A, “Galeria” — não publicada</span>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+'use strict';
+var WA='https://wa.me/5587981713987?text=';
+var calmo=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var P='../../passeio/',I='img/';
+var CASAS=[
+ {id:'cecilia',nome:'Cecília',cod:'EDR 65',m2:'64,85',q:'2 quartos',esc:false,dep:false,jar:'jardim de inverno',
+  frase:'Dois quartos, sala, jantar e cozinha, com jardim de inverno e quintal.',
+  dest:'Jardim de inverno',fw:1200,fh:669,
+  dentro:[{a:'sala',n:'Sala e jantar'},{a:'hall',n:'Jardim de inverno'},{a:'quarto2',n:'Quarto 2'},{a:'cozinha',n:'Cozinha'}]},
+ {id:'afonso',nome:'Afonso',cod:'EDR 60',m2:'60,20',q:'2 quartos',esc:false,dep:false,
+  frase:'A mais compacta das cinco: dois quartos, sala, jantar e cozinha, com jardim lateral e quintal.',
+  dest:'A menor área das cinco',fw:1200,fh:670,
+  dentro:[{a:'sala',n:'Sala, jantar e cozinha'},{a:'jantar',n:'Jantar e cozinha'},{a:'quarto2',n:'Quarto 2'},{a:'quintal',n:'Quintal'}]},
+ {id:'thiago',nome:'Thiago',cod:'EDR 70',m2:'69,81',q:'2 quartos',esc:false,dep:true,
+  frase:'A maior das cinco: dois quartos, um depósito e quintal.',
+  dest:'Tem depósito',fw:1200,fh:800,
+  dentro:[{a:'sala',f:'sala2',n:'Sala'},{a:'deposito',n:'Depósito'},{a:'quarto1',n:'Quarto 1'},{a:'quintal',n:'Quintal'}]},
+ {id:'livia',nome:'Lívia',cod:'EDR 68',m2:'67,81',q:'2 quartos + escritório',esc:true,dep:false,jar:'jardim interno',
+  frase:'Dois quartos e um escritório na frente da casa, com varanda sob pergolado de madeira e jardim.',
+  dest:'Escritório na frente e pergolado',fw:1200,fh:669,
+  dentro:[{a:'escritorio',n:'Escritório'},{a:'varanda',n:'Varanda'},{a:'jardim',n:'Jardim interno'},{a:'quarto2',n:'Quarto 2'}]},
+ {id:'clara',nome:'Clara',cod:'EDR 61',m2:'60,97',q:'2 quartos',esc:false,dep:false,
+  frase:'Dois quartos, sala, jantar e cozinha, com jardim lateral e quintal.',
+  dest:'Jardim lateral e quintal',fw:1200,fh:669,
+  dentro:[{a:'sala',n:'Sala'},{a:'jantar',n:'Jantar e cozinha'},{a:'quarto1',n:'Quarto 1'},{a:'quintal',n:'Quintal'}]}
+];
+var porId={};CASAS.forEach(function(c){porId[c.id]=c});
+var PLANTA={cecilia:[1800,658],afonso:[1800,573],thiago:[1800,596],livia:[1800,535],clara:[1800,529]};
+
+/* ----- jornada (guardada na aba, para quem volta do passeio) ----- */
+var J={casa:null,viu:{}};
+try{var g=JSON.parse(sessionStorage.getItem('edr-a')||'null');if(g&&porId[g.casa]){J.casa=g.casa;J.viu=g.viu||{}}}catch(_){}
+function guarda(){try{sessionStorage.setItem('edr-a',JSON.stringify(J))}catch(_){}}
+function marca(id,o){J.casa=id;var v=J.viu[id]||(J.viu[id]={});v[o]=true;guarda()}
+function lista(a){return a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a[0]}
+function viuTxt(id){
+  var v=J.viu[id]||{},a=[];
+  if(v.dentro)a.push('vi as fotos por dentro');
+  if(v.planta)a.push('olhei a planta');
+  if(v.passeio)a.push('entrei no passeio 360°');
+  return a.length?' ('+lista(a)+')':'';
+}
+function num(id){var x=parseFloat(document.getElementById(id).value.replace(',','.'));return isFinite(x)&&x>0?x:null}
+function cabeTxt(){
+  var f=num('m-frente'),d=num('m-fundo');
+  if(f===null||d===null)return '';
+  return f>=6&&d>=20?'Pelas medidas, as cinco casas devem caber no seu terreno (a confirmar com a engenheira).':'Seu terreno pede uma análise; mande as medidas que a gente vê com você.';
+}
+function msg(ctx){
+  var c=J.casa?porId[J.casa]:null;
+  if(ctx==='terreno'){
+    var f=document.getElementById('m-frente').value.trim(),d=document.getElementById('m-fundo').value.trim();
+    var t='Olá! Quero saber qual casa da EDR cabe no meu terreno.';
+    if(f||d)t+=' Medidas: '+(f||'?')+' m de frente por '+(d||'?')+' m de fundo.';
+    var r=cabeTxt();if(r)t+=' O site disse: "'+r+'"';
+    if(c)t+=' Gostei da casa '+c.nome+'.';
+    return t;
+  }
+  if(ctx==='financiar')return 'Olá! Quero entender como financiar uma casa com a EDR'+(c?' (gostei da casa '+c.nome+')':'')+'.';
+  if(c)return 'Olá! Vi a casa '+c.nome+' no site da EDR'+viuTxt(c.id)+' e quero saber mais.';
+  return 'Olá! Vim pelo site da EDR e quero conversar sobre uma casa.';
+}
+function atualizaWA(){
+  document.querySelectorAll('.js-wa').forEach(function(a){a.href=WA+encodeURIComponent(msg(a.dataset.ctx))});
+  var c=porId[vit.casa];
+  document.getElementById('v-wa').href=WA+encodeURIComponent('Olá! Quero saber mais sobre a casa '+c.nome+', que vi no site da EDR'+viuTxt(c.id)+'.');
+}
+document.addEventListener('input',function(e){
+  if(!e.target.closest('.campos'))return;
+  document.getElementById('cabe').textContent=cabeTxt();atualizaWA();
+});
+/* qualquer botão de 360° grava a casa antes de sair da página */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('.js-360');
+  if(a){marca(a.dataset.casa||vit.casa,'passeio');return}
+  if(e.target.closest('#v-wa')){J.casa=vit.casa;guarda()}
+});
+
+/* ----- menu ----- */
+var nav=document.getElementById('nav');
+addEventListener('scroll',function(){nav.classList.toggle('rolou',scrollY>8)},{passive:true});
+var mb=document.getElementById('menu-bt'),mc=document.getElementById('menu-cel'),mt=document.getElementById('menu-txt');
+function menu(abre,foco){
+  mc.classList.toggle('aberto',abre);mb.setAttribute('aria-expanded',abre);mt.textContent=abre?'Fechar':'Menu';
+  if(abre)mc.querySelector('a').focus();else if(foco)mb.focus();
+}
+mb.addEventListener('click',function(){menu(!mc.classList.contains('aberto'))});
+mc.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mc.classList.contains('aberto'))menu(false,true)});
+
+/* ----- 1. galeria do topo ----- */
+var gal=document.getElementById('galeria'),imgs=[].slice.call(gal.querySelectorAll('img')),gi=0,timer=null,rodando=!calmo,visivel=true;
+var gTxt=document.getElementById('gal-txt'),gN=document.getElementById('gal-n'),gEnt=document.getElementById('gal-entrar'),gP=document.getElementById('gal-pausa');
+function carrega(im){if(im.dataset.src&&!im.getAttribute('src')){if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src}}
+function mostra(i){
+  imgs[gi].classList.remove('on');gi=(i+imgs.length)%imgs.length;var im=imgs[gi];carrega(im);im.classList.add('on');
+  carrega(imgs[(gi+1)%imgs.length]);
+  gTxt.textContent='Casa Lívia · '+im.dataset.nome;gN.textContent=(gi+1)+'/'+imgs.length;
+  gEnt.href=P+'#livia-'+im.dataset.amb;
+}
+function agenda(){clearInterval(timer);if(rodando&&visivel)timer=setInterval(function(){mostra(gi+1)},6500)}
+function iconeP(){gP.innerHTML='<svg aria-hidden="true"><use href="#'+(rodando?'i-pausa':'i-play')+'"/></svg>';gP.setAttribute('aria-label',rodando?'Pausar fotos':'Passar fotos sozinhas')}
+gP.addEventListener('click',function(){rodando=!rodando;iconeP();agenda()});
+document.getElementById('gal-prox').addEventListener('click',function(){mostra(gi+1);agenda()});
+iconeP();
+addEventListener('load',function(){carrega(imgs[1]);agenda()});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){visivel=es[0].isIntersecting;agenda()}).observe(gal);
+document.addEventListener('visibilitychange',function(){visivel=!document.hidden;agenda()});
+
+/* ----- 2. vitrine ----- */
+var vit={casa:'cecilia',vista:'fachada',foto:0};
+var nomes=document.getElementById('v-nomes');
+CASAS.forEach(function(c){
+  var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='tab-'+c.id;b.className='v-nome';
+  b.setAttribute('aria-controls','v-painel');b.dataset.id=c.id;
+  b.innerHTML='<b>'+c.nome+'</b><small>'+c.m2+' m²</small>';
+  nomes.appendChild(b);
+});
+var tabs=[].slice.call(nomes.children);
+function mascara(){nomes.classList.toggle('transborda',nomes.scrollWidth>nomes.clientWidth+2&&nomes.scrollLeft+nomes.clientWidth<nomes.scrollWidth-2)}
+nomes.addEventListener('scroll',mascara,{passive:true});addEventListener('resize',mascara);
+nomes.addEventListener('click',function(e){var b=e.target.closest('.v-nome');if(b){escolhe(b.dataset.id,true)}});
+nomes.addEventListener('keydown',function(e){
+  var i=tabs.indexOf(document.activeElement);if(i<0)return;
+  var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+  if(n===null)return;e.preventDefault();n=(n+tabs.length)%tabs.length;tabs[n].focus();escolhe(tabs[n].dataset.id,true);
+});
+document.querySelector('.v-vistas').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;vit.vista=b.dataset.vista;vit.foto=0;
+  if(vit.vista!=='fachada')marca(vit.casa,vit.vista);desenha();
+});
+document.getElementById('v-thumbs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;vit.foto=+b.dataset.i;desenha()});
+var painel=document.getElementById('v-painel');
+function escolhe(id,usuario){
+  if(!porId[id])return;
+  if(id===vit.casa&&!usuario)return;
+  vit.casa=id;vit.foto=0;if(usuario){J.casa=id;guarda()}
+  if(calmo){desenha();return}
+  painel.classList.add('troca');setTimeout(function(){desenha();painel.classList.remove('troca')},200);
+}
+function srcset(base,ws){return ws.map(function(w){return I+base+'-'+w+'.webp '+w+'w'}).join(', ')}
+function desenha(){
+  var c=porId[vit.casa];
+  tabs.forEach(function(t){var s=t.dataset.id===c.id;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1});
+  painel.setAttribute('aria-labelledby','tab-'+c.id);
+  document.querySelectorAll('.v-vistas button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.vista===vit.vista)});
+  var q=document.getElementById('v-quadro'),qa=document.getElementById('v-quadro-a'),im=document.getElementById('v-img'),leg=document.getElementById('v-leg'),ll=document.getElementById('v-leg-link'),th=document.getElementById('v-thumbs');
+  q.classList.toggle('planta',vit.vista==='planta');q.scrollLeft=0;
+  q.removeAttribute('tabindex');q.removeAttribute('role');q.removeAttribute('aria-label');
+  if(vit.vista==='fachada'){
+    im.removeAttribute('srcset');im.src=I+'fachada-'+c.id+'-1200.webp';im.srcset=srcset('fachada-'+c.id,[800,1200]);im.sizes='(max-width:860px) 100vw, 60vw';
+    im.width=c.fw;im.height=c.fh;im.alt='Fachada da Casa '+c.nome;
+    leg.innerHTML='<em>Fachada</em> · Casa '+c.nome;ll.textContent='Ver a fachada em 360°';ll.href=P+'#'+c.id+'-fachada';th.hidden=true;
+  }else if(vit.vista==='dentro'){
+    var f=c.dentro[vit.foto],b=c.id+'-'+(f.f||f.a);
+    im.removeAttribute('srcset');im.src=I+b+'-1600.webp';im.srcset=srcset(b,[800,1600]);im.sizes='(max-width:860px) 100vw, 60vw';
+    im.width=1600;im.height=1000;im.alt=f.n+' da Casa '+c.nome;
+    leg.innerHTML='<em>'+f.n+'</em> · Casa '+c.nome;ll.textContent='Abrir este cômodo em 360°';ll.href=P+'#'+c.id+'-'+f.a;
+    th.hidden=false;th.innerHTML=c.dentro.map(function(d,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===vit.foto)+'"><img src="'+I+c.id+'-'+(d.f||d.a)+'-240.webp" alt="" width="112" height="70" loading="lazy"><span>'+d.n+'</span></button>'}).join('');
+  }else{
+    var pl=PLANTA[c.id];
+    im.removeAttribute('srcset');im.src=I+'planta-'+c.id+'-1800.webp';im.srcset=srcset('planta-'+c.id,[1000,1800]);im.sizes='(max-width:860px) 820px, 60vw';
+    im.width=pl[0];im.height=pl[1];im.alt='Planta humanizada da Casa '+c.nome+', vista de cima, com a rua à esquerda';
+    leg.innerHTML='<em>Planta</em> · Casa '+c.nome+' · rua à esquerda<span class="v-dica"> · arraste para os lados</span>';ll.textContent='Abrir a planta interativa';ll.href=P+'#'+c.id+'-planta';th.hidden=true;
+    if(matchMedia('(max-width:860px)').matches){q.tabIndex=0;q.setAttribute('role','region');q.setAttribute('aria-label','Planta da Casa '+c.nome+', role para os lados')}
+  }
+  qa.href=ll.href;
+  document.getElementById('v-cod').textContent=c.cod+' · Projeto modelo';
+  document.getElementById('v-titulo').innerHTML='Casa <em>'+c.nome+'</em>';
+  document.getElementById('v-frase').textContent=c.frase;
+  document.getElementById('v-dados').innerHTML=
+    '<div><dt>Área construída</dt><dd>'+c.m2+' m²</dd></div>'+
+    '<div><dt>Quartos</dt><dd>'+c.q.replace('2 quartos','2')+'</dd></div>'+
+    '<div><dt>Banheiro</dt><dd>1</dd></div>'+
+    '<div><dt>Garagem</dt><dd>Sim</dd></div>';
+  document.getElementById('v-resumo-txt').innerHTML='<small>'+c.cod+' · '+c.dest+'</small>'+c.m2+' m² · '+c.q+' · garagem';
+  ['v-360','v-360-cel'].forEach(function(id){var a=document.getElementById(id);a.href=P+'#'+c.id;a.dataset.casa=c.id;a.querySelector('span').textContent='Entrar na Casa '+c.nome+' em 360°'});
+  document.getElementById('v-wa').querySelector('span').textContent='Conversar sobre a Casa '+c.nome;
+  atualizaWA();
+}
+/* abrir a vitrine numa casa: #casas-thiago, ou a última casa vista nesta aba */
+function doHash(rola){
+  var m=/^#casas-([a-z]+)$/.exec(location.hash);if(!m||!porId[m[1]])return false;
+  vit.vista='fachada';vit.casa=m[1];vit.foto=0;J.casa=m[1];guarda();desenha();
+  if(rola)document.getElementById('casas').scrollIntoView({behavior:calmo?'auto':'smooth'});
+  return true;
+}
+if(!doHash(true)&&J.casa)vit.casa=J.casa;
+desenha();mascara();
+addEventListener('hashchange',function(){doHash(true)});
+document.querySelector('.topo-casas').addEventListener('click',function(e){
+  var a=e.target.closest('a');if(!a)return;
+  if(location.hash===a.getAttribute('href')){e.preventDefault();doHash(true)}
+});
+
+/* comparar */
+var comp=document.getElementById('comp'),corpo=document.getElementById('comp-corpo');
+corpo.innerHTML=CASAS.map(function(c){
+  return '<tr><th scope="row">'+c.nome+'<small>'+c.cod+'</small></th><td data-l="Área" style="white-space:nowrap">'+c.m2+' m²</td><td data-l="Quartos">2</td>'+
+  '<td data-l="Escritório"'+(c.esc?'>Sim':' class="nao">Não')+'</td><td data-l="Depósito"'+(c.dep?'>Sim':' class="nao">Não')+'</td><td data-l="Garagem">Sim</td><td data-l="Banheiro">1</td><td class="dest" data-l="Destaque">'+c.dest+'</td>'+
+  '<td class="ver"><button type="button" class="lk" data-ver="'+c.id+'">Ver a Casa '+c.nome+'</button></td></tr>';
+}).join('');
+document.querySelectorAll('.js-comp').forEach(function(b){b.addEventListener('click',function(){comp.showModal()})});
+document.getElementById('fechar-comp').addEventListener('click',function(){comp.close()});
+comp.addEventListener('click',function(e){
+  if(e.target===comp){comp.close();return}
+  var b=e.target.closest('[data-ver]');if(b){comp.close();vit.vista='fachada';escolhe(b.dataset.ver,true);document.getElementById('casas').scrollIntoView({behavior:calmo?'auto':'smooth'});setTimeout(function(){document.getElementById('tab-'+b.dataset.ver).focus({preventScroll:true})},calmo?0:500)}
+});
+
+/* ----- 3. panorâmica 360° arrastável (dá a volta inteira) ----- */
+var pano=document.getElementById('pano'),faixa=document.getElementById('pano-faixa'),pos=document.getElementById('pano-pos');
+var PR=4096/1021*1.18,px=0,larg=0,arr=null,carregou=false;
+function mede(){
+  var h=pano.clientHeight,nova=h*PR,cw=pano.clientWidth;
+  if(!larg)px=cw/2-nova/2;else px=(px-cw/2)*nova/larg+cw/2;
+  larg=nova;aplica();
+}
+function aplica(){faixa.style.backgroundPosition=(((px%larg)+larg)%larg)+'px 50%'}
+function giro(){var cw=pano.clientWidth,g=Math.round(((cw/2-px)/larg*360-180)%360);g=((g+540)%360)-180;return g}
+function avisa(){var g=giro();pos.textContent=g===0?'Olhando para a mesa de jantar.':'Girou '+Math.abs(g)+'° para a '+(g>0?'direita':'esquerda')+'.'}
+function carregaPano(){
+  if(carregou)return;carregou=true;
+  var u=(pano.clientWidth*(devicePixelRatio||1)<1500)?faixa.dataset.srcP:faixa.dataset.src;
+  faixa.style.backgroundImage='url("'+u+'")';
+}
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting)carregaPano()},{rootMargin:'400px 0px'}).observe(pano);else carregaPano();
+pano.addEventListener('pointerdown',function(e){arr={x:e.clientX,p:px,id:e.pointerId,mov:false};pano.classList.add('arrastando')});
+pano.addEventListener('pointermove',function(e){if(!arr)return;var dx=e.clientX-arr.x;if(Math.abs(dx)>4&&!arr.mov){arr.mov=true;try{pano.setPointerCapture(arr.id)}catch(_){};pano.classList.add('usado')}if(arr.mov){px=arr.p+dx;aplica()}});
+function solta(){arr=null;pano.classList.remove('arrastando')}
+pano.addEventListener('pointerup',solta);pano.addEventListener('pointercancel',solta);pano.addEventListener('lostpointercapture',solta);
+pano.addEventListener('keydown',function(e){
+  var d={ArrowLeft:1,ArrowRight:-1}[e.key];if(d===undefined)return;e.preventDefault();px+=d*larg/16;pano.classList.add('usado');aplica();avisa();
+});
+addEventListener('resize',mede);mede();
+
+/* ----- 4. qual casa combina ----- */
+var REG={escritorio:['livia'],deposito:['thiago'],jardim:['cecilia','livia'],compacta:['afonso'],quintal:['cecilia','afonso','thiago','clara']};
+var TXT={escritorio:'escritório',deposito:'depósito',jardim:'jardim',compacta:'a menor área',quintal:'quintal'};
+var chips=document.getElementById('chips'),resp=document.getElementById('resposta');
+chips.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  chips.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  var k=b.dataset.k,ids=REG[k];
+  var links=ids.map(function(id){var c=porId[id];return '<button type="button" data-ir="'+id+'">Casa '+c.nome+'</button>'+(k==='jardim'?' ('+c.jar+')':'')});
+  resp.innerHTML=(ids.length>1?'Têm ':'Tem ')+TXT[k]+': '+lista(links)+'.';
+});
+resp.addEventListener('click',function(e){var b=e.target.closest('[data-ir]');if(!b)return;vit.vista='fachada';escolhe(b.dataset.ir,true);document.getElementById('casas').scrollIntoView({behavior:calmo?'auto':'smooth'})});
+
+atualizaWA();
+})();
+</script>
+</body>
+</html>

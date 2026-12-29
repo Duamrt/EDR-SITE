@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prévia B · Prancheta — EDR Engenharia</title>
+<meta name="description" content="Protótipo de página inicial da EDR Engenharia: as cinco casas na mesma escala, com a planta como guia.">
+<meta name="theme-color" content="#f5f0e8">
+<link rel="icon" type="image/png" href="../../img/logo-edr.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../../passeio/livia/planta_p.webp" media="(max-width: 959px)">
+<link rel="preload" as="image" href="plantas/livia-v.webp" media="(min-width: 960px)">
+<link rel="preload" as="image" href="vistas/livia-sala.webp">
+<style>
+:root{
+  --areia:#f5f0e8; --areia2:#ede7d9; --papel:#faf7f1;
+  --verde:#0a3d18; --verde2:#0f5222;
+  --ouro:#c9a84c; --ouro-t:#755b16;
+  --texto:#2a2519; --cinza:#695f51;
+  --linha:rgba(117,91,22,.34); --linha2:rgba(42,37,25,.14);
+  --f-t:'Fraunces',Georgia,'Times New Roman',serif;
+  --f-c:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pad:clamp(20px,4.2vw,64px);
+  --topo:68px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--topo) + 12px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--areia);color:var(--texto);font:400 17px/1.6 var(--f-c);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-t);font-weight:300;margin:0;letter-spacing:-.012em;font-variation-settings:"opsz" 96}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--verde2);font-weight:300}
+p{margin:0}
+:focus-visible{outline:3px solid var(--verde2);outline-offset:3px;border-radius:2px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pular{position:absolute;left:12px;top:-60px;z-index:100;background:var(--verde);color:var(--areia);padding:12px 16px;text-decoration:none}
+.pular:focus{top:12px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.so-pc{display:none}
+@media (min-width:960px){.so-pc{display:initial}.so-cel{display:none!important}}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:2px;
+  font:500 15.5px/1.2 var(--f-c);text-decoration:none;border:1px solid var(--verde);cursor:pointer;transition:background .2s,color .2s}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-v{background:var(--verde);color:var(--areia)}
+.btn-v:hover{background:var(--verde2)}
+.btn-o{background:transparent;color:var(--verde)}
+.btn-o:hover{background:rgba(10,61,24,.06)}
+.btn-p{min-height:44px;padding:0 16px;font-size:14.5px}
+.lnk{display:inline-flex;align-items:center;min-height:44px;color:var(--verde);font-weight:500;text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:5px;text-decoration-thickness:1px}
+.lnk:hover{text-decoration-thickness:2px}
+.aconf{display:inline-block;padding:2px 7px;background:#fff6d9;border:1px dashed var(--ouro-t);color:#5c470f;font:500 13px/1.3 var(--f-c);border-radius:2px;white-space:nowrap}
+
+/* ===== MENU ===== */
+.cab{position:sticky;top:0;z-index:50;background:rgba(245,240,232,.96);border-bottom:1px solid var(--linha2);backdrop-filter:saturate(1.2) blur(6px)}
+.cab .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--topo);gap:24px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.marca img{width:36px;height:36px}
+.marca b{font:600 18px/1 var(--f-t);letter-spacing:.06em;color:var(--texto)}
+.marca b span{color:var(--ouro-t);font-weight:400;letter-spacing:.02em}
+.menu{display:flex;align-items:center;gap:6px}
+.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:15px;font-weight:500;color:var(--texto);text-decoration:none}
+.menu a:hover{color:var(--verde2);text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:6px}
+.menu .btn{margin-left:10px;color:var(--areia);padding:0 18px}
+.menu .btn:hover{color:var(--areia);text-decoration:none}
+.abre-menu{display:none}
+@media (max-width:959px){
+  :root{--topo:60px}
+  .marca img{width:32px;height:32px}
+  .marca b{font-size:16.5px}
+  .abre-menu{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 12px;background:none;border:1px solid var(--linha2);border-radius:2px;font:500 15px var(--f-c);color:var(--texto);cursor:pointer}
+  .abre-menu i{display:block;width:16px;height:1px;background:currentColor;box-shadow:0 5px 0 currentColor,0 -5px 0 currentColor}
+  .menu{display:none;position:absolute;left:0;right:0;top:var(--topo);flex-direction:column;align-items:stretch;background:var(--areia);border-bottom:1px solid var(--linha2);padding:8px var(--pad) 20px}
+  .menu.aberto{display:flex}
+  .menu a{border-bottom:1px solid var(--linha2);min-height:52px;padding:0}
+  .menu .btn{margin:14px 0 0;border-bottom:0}
+}
+
+/* ===== TOPO ===== */
+.topo{padding:28px 0 56px}
+.topo .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,3.4vw,52px);align-items:center;min-height:calc(100svh - var(--topo) - 84px)}
+.chamada{display:none}
+.topo h1{font-size:clamp(2.4rem,3.45vw,3.25rem);line-height:1.05}
+.topo h1 span{display:block}
+.topo .lead{margin-top:22px;font-size:1.1rem;color:var(--cinza);max-width:31em}
+.topo .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.topo .acoes .btn{padding:0 19px}
+.nw{white-space:nowrap}
+.numeros{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin:40px 0 0;padding:0}
+.numeros div{padding:0 26px;border-left:1px solid var(--linha)}
+.numeros div:first-child{padding-left:0;border-left:0}
+.numeros dt{font:300 2.1rem/1 var(--f-t);color:var(--verde)}
+.numeros dd{margin:6px 0 0;font-size:14px;color:var(--cinza);line-height:1.35}
+
+/* prancha */
+.prancha{position:relative;margin:0;background:var(--papel);border:1px solid var(--linha);padding:28px 28px 26px}
+.prancha::before,.prancha::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--ouro);border-style:solid}
+.prancha::before{left:7px;top:7px;border-width:1px 0 0 1px}
+.prancha::after{right:7px;bottom:7px;border-width:0 1px 1px 0}
+.pr-corpo{position:relative;display:grid;grid-template-columns:160px minmax(0,1fr);column-gap:40px}
+.pl-col{position:relative}
+.pl{position:relative}
+.pl img{width:100%;height:auto}
+.pt{position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;z-index:2;border-radius:50%}
+.pt span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ouro);color:#2a2519;font:600 13px/1 var(--f-c);box-shadow:0 0 0 2px var(--papel),0 0 0 3px rgba(42,37,25,.35);transition:transform .18s,background .18s,color .18s}
+.pt:hover span{transform:scale(1.1)}
+.pt[aria-pressed="true"] span{background:var(--verde);color:var(--areia);box-shadow:0 0 0 2px var(--papel),0 0 0 3px var(--ouro),0 0 0 8px rgba(201,168,76,.28)}
+@media (min-width:960px){
+  .topo .pl .pt{left:var(--y);top:calc(100% - var(--x))}
+}
+.cota{position:relative;color:var(--ouro-t);font:400 12.5px/1 var(--f-c)}
+.cota-h{margin:10px 7.7% 0;height:22px;border-top:1px solid var(--ouro)}
+.cota-h::before,.cota-h::after{content:"";position:absolute;top:-6px;width:1px;height:11px;background:var(--ouro);transform:rotate(45deg)}
+.cota-h::before{left:0}.cota-h::after{right:0}
+.cota-h b{position:absolute;left:50%;top:-8px;transform:translateX(-50%);background:var(--papel);padding:0 5px;font-weight:500;white-space:nowrap}
+.rua{display:block;text-align:center;margin-top:2px;font:italic 300 15px/1 var(--f-t);color:var(--cinza)}
+.dica{font-size:13px;color:var(--cinza);margin-top:10px;line-height:1.35}
+.legenda{display:none}
+.guia{position:absolute;height:0;border-top:1px solid var(--ouro);pointer-events:none;z-index:1}
+.guia::after{content:"";position:absolute;right:-3px;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--ouro)}
+.lado{position:relative;min-height:100%}
+.janela{position:absolute;left:0;right:0;top:var(--jt,0px);margin:0;transition:top .25s ease}
+.janela .foto{position:relative;aspect-ratio:16/10;background:var(--areia2);overflow:hidden;outline:1px solid var(--linha);outline-offset:5px}
+.janela .foto img{width:100%;height:100%;object-fit:cover}
+.janela figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px}
+.janela .nome{font:300 1.5rem/1.1 var(--f-t)}
+.janela .med{display:block;font-size:14px;color:var(--cinza);margin-top:4px}
+.carimbo{position:absolute;left:0;right:0;bottom:0}
+.carimbo dl{display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:1px solid var(--linha)}
+.carimbo dl div{padding:9px 12px 9px 0;border-bottom:1px solid var(--linha)}
+.carimbo dl div:nth-child(even){padding-left:14px;border-left:1px solid var(--linha)}
+.carimbo dt{font-size:12.5px;color:var(--cinza)}
+.carimbo dd{margin:2px 0 0;font:400 1.1rem/1.2 var(--f-t)}
+.carimbo dd i{color:var(--verde2)}
+.outras{margin-top:12px}
+.outras p{font-size:14px;color:var(--cinza);margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:2px 4px}
+.chip{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:50px;min-width:44px;padding:3px 12px 3px 0;border:0;background:none;font:500 15px/1.2 var(--f-c);color:var(--texto);cursor:pointer;border-radius:2px;text-align:left}
+.chip b{font-weight:500;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px}
+.chip small{font-size:12.5px;font-weight:400;color:var(--cinza);margin-top:2px}
+.chip:hover b{text-decoration-color:var(--ouro)}
+.chip[aria-pressed="true"] b{color:var(--verde);text-decoration-color:var(--verde);text-decoration-thickness:2px}
+
+@media (max-width:959px){
+  .topo{padding:12px 0 44px}
+  .topo .wrap{grid-template-columns:minmax(0,1fr);min-height:0;gap:12px}
+  .chamada{display:block;order:0;font:300 1.28rem/1.25 var(--f-t);font-variation-settings:"opsz" 60}
+  .chamada em{color:var(--verde2)}
+  .topo .texto{order:2;margin-top:26px}
+  .prancha{order:1;margin:0 calc(var(--pad) * -1);padding:12px 0 6px;border-left:0;border-right:0}
+  .prancha::before{left:6px;top:6px}.prancha::after{right:6px;bottom:6px}
+  .pr-titulo{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 var(--pad) 6px}
+  .pr-titulo b{font:400 1.28rem/1.15 var(--f-t)}
+  .pr-titulo b i{color:var(--verde2)}
+  .pr-titulo span{font-size:13.5px;color:var(--cinza);text-align:right}
+  .pr-corpo{grid-template-columns:minmax(0,1fr);row-gap:0}
+  .pl-col{overflow:hidden}
+  .pl{width:108%;margin-left:-6.5%}
+  .pt span{width:20px;height:20px;font-size:11.5px;box-shadow:0 0 0 1.5px var(--papel),0 0 0 2.5px rgba(42,37,25,.35)}
+  .pt[aria-pressed="true"] span{box-shadow:0 0 0 1.5px var(--papel),0 0 0 3px var(--ouro),0 0 0 6px rgba(201,168,76,.3)}
+  .cota-h,.rua,.dica{display:none}
+  .legenda{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 4px;margin:4px var(--pad) 8px}
+  .lg{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 4px 0 0;border:0;background:none;font:500 14px/1 var(--f-c);color:var(--texto);cursor:pointer;border-radius:2px}
+  .lg span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ouro);color:#2a2519;font:600 12px/1 var(--f-c);flex:none}
+  .lg[aria-pressed="true"]{color:var(--verde);text-decoration:underline;text-decoration-color:var(--verde);text-underline-offset:5px;text-decoration-thickness:2px}
+  .lg[aria-pressed="true"] span{background:var(--verde);color:var(--areia)}
+  .guia{display:none}
+  .lado{min-height:0;padding:0 var(--pad)}
+  .janela{position:static}
+  .janela .foto{aspect-ratio:16/9;outline-offset:3px}
+  .janela figcaption{display:block;margin-top:12px}
+  .janela figcaption>div{display:none}
+  .janela figcaption .btn{width:100%}
+  .carimbo{position:static;margin-top:4px}
+  .carimbo dl{display:none}
+  .outras{margin:2px calc(var(--pad) * -1) 0 0}
+  .outras p{display:none}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0;border-top:1px solid var(--linha);padding:2px var(--pad) 0 0}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:3px 22px 3px 0}
+  .topo h1{font-size:clamp(2.05rem,8.6vw,2.7rem)}
+  .topo .lead{font-size:1.04rem;margin-top:16px}
+  .numeros{margin-top:30px}
+  .numeros div{padding:0 14px}
+  .numeros dt{font-size:1.7rem}
+  .numeros dd{font-size:13px}
+}
+@media (min-width:960px){.pr-titulo{display:none}}
+@media (max-width:370px){.marca b{font-size:15px;white-space:nowrap}.marca img{width:28px;height:28px}.abre-menu{padding:0 10px}.pr-titulo{flex-direction:column;gap:2px}.pr-titulo span{text-align:left}.chamada{font-size:1.16rem}.lg{font-size:13.5px}}
+
+/* ===== CASAS ===== */
+.secao{padding:clamp(56px,6vw,88px) 0}
+.casas .grade{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px 56px;align-items:start}
+.titulo h2{font-size:clamp(2rem,3.4vw,3.1rem);line-height:1.06}
+.titulo h2 span{display:block}
+.casas .titulo h2{font-size:clamp(2rem,2.9vw,2.6rem)}
+.titulo p{margin-top:18px;color:var(--cinza);max-width:30em}
+.legv{display:flex;gap:10px;align-items:flex-start;margin-top:22px;font-size:14px;line-height:1.45;color:var(--cinza)}
+.legv i{flex:none;width:26px;height:18px;margin-top:1px;border:1px solid var(--linha);background:linear-gradient(90deg,#ece6d9 0 50%,#a99f8c 50%)}
+.escala{margin-top:26px;font-size:13.5px;color:var(--ouro-t)}
+.escala .barra-esc{position:relative;width:calc(5 * var(--m,20px));height:9px;margin:8px 0 6px;border:1px solid var(--ouro-t);border-top:0;background:linear-gradient(90deg,var(--ouro-t) 0 20%,transparent 20% 40%,var(--ouro-t) 40% 60%,transparent 60% 80%,var(--ouro-t) 80%) bottom/100% 3px no-repeat}
+.escala .barra-esc span{position:absolute;top:13px;font-size:12px}
+.escala .barra-esc span:last-child{right:-4px}
+.escala small{display:block;margin-top:24px;line-height:1.9;color:var(--cinza);font-size:13.5px}
+.lado-a-lado{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;align-items:start}
+.col{display:flex;flex-direction:column;text-align:left;padding:10px 10px 14px;margin:-10px;border:1px solid transparent;background:none;font:inherit;color:inherit;cursor:pointer;border-radius:2px;transition:border-color .2s,background .2s}
+.col:hover{border-color:var(--linha)}
+.col[aria-pressed="true"]{border-color:var(--verde2);background:rgba(255,255,255,.35)}
+.col-pl{aspect-ratio:445/1400;display:flex;align-items:flex-end}
+.pw{position:relative;display:block;width:100%}
+.pw img{width:100%;height:auto}
+.veu{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.col .fach{margin-top:12px;aspect-ratio:16/9;overflow:hidden;background:var(--areia2)}
+.col .fach img{width:100%;height:100%;object-fit:cover}
+.col .nm{font:400 1.5rem/1.1 var(--f-t);margin-top:14px}
+.col .m2{font-size:15.5px;margin-top:4px;font-weight:500}
+.col .m2 span{color:var(--cinza);font-weight:400}
+.col .am{font-size:14.5px;color:var(--cinza);margin-top:2px;line-height:1.4}
+.col .df{font:italic 300 15px/1.35 var(--f-t);color:var(--verde2);margin-top:6px}
+.col .ver{margin-top:10px;font-size:14px;font-weight:500;color:var(--verde);text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:4px}
+.col[aria-pressed="true"] .ver{text-decoration:none;color:var(--cinza)}
+
+/* régua de m² */
+.regua{grid-column:2;grid-row:1;padding-bottom:6px;border-bottom:1px solid var(--linha)}
+.casas .titulo{grid-row:1 / span 2}
+.lado-a-lado{grid-column:2;grid-row:2}
+.r-tit{font-size:14px;color:var(--cinza)}
+.r-tit b{font:400 1.1rem var(--f-t);color:var(--texto);margin-right:6px}
+.r-eixo{position:relative;height:128px;margin:6px 14px 0}
+.r-eixo::before{content:"";position:absolute;left:0;right:0;top:64px;border-top:1px solid var(--ouro)}
+.r-tk{position:absolute;left:0;right:0;top:59px;height:11px;background:linear-gradient(90deg,var(--ouro) 1px,transparent 1px) 0 0/10% 100% repeat-x;border-right:1px solid var(--ouro)}
+.r-tk::after{content:"";position:absolute;left:50%;top:-4px;height:19px;border-left:1px solid var(--ouro-t)}
+.r-m{position:absolute;left:var(--x);top:0;bottom:0;width:0}
+.r-m i{position:absolute;left:-6px;top:58px;width:12px;height:12px;border-radius:50%;background:var(--papel);border:1.5px solid var(--ouro-t)}
+.r-m::before{content:"";position:absolute;left:0;width:1px;height:12px;background:var(--ouro-t)}
+.r-m.cima::before{top:44px}.r-m.baixo::before{top:72px}
+.r-m span{position:absolute;white-space:nowrap;transform:translateX(-50%);font-size:13px;line-height:1.25;color:var(--cinza);text-align:center}
+.r-m span b{display:block;font:400 1.05rem/1.15 var(--f-t);color:var(--texto)}
+.r-m.cima span{bottom:86px}.r-m.baixo span{top:86px}
+.r-m.esq span{transform:translateX(-10px);text-align:left}
+.r-m.dir span{transform:translateX(calc(-100% + 10px));text-align:right}
+.r-m.sel i{background:var(--verde);border-color:var(--verde);box-shadow:0 0 0 4px rgba(15,82,34,.16)}
+.r-m.sel span b{color:var(--verde2);font-style:italic}
+.r-esc{position:relative;height:18px;margin:0 14px;font-size:12.5px;color:var(--ouro-t)}
+.r-esc span{position:absolute;top:0;left:0;white-space:nowrap}
+.r-esc span:nth-child(2){left:50%;transform:translateX(-50%)}
+.r-esc span:nth-child(3){left:auto;right:0}
+.r-nota{font-size:13px;color:var(--cinza);margin-top:8px}
+
+/* lista celular */
+.lista{display:none}
+@media (max-width:959px){
+  .casas .grade{grid-template-columns:1fr;gap:22px}
+  .lado-a-lado{display:none}
+  .regua{grid-column:auto;grid-row:auto;padding:16px 0 0;border-top:1px solid var(--linha);border-bottom:0}
+  .casas .titulo{grid-row:auto}
+  .r-eixo{margin:4px 10px 0}
+  .r-esc{margin:0 10px}
+  .lista{display:block;margin:0;padding:0;list-style:none;border-top:1px solid var(--linha)}
+  .lista li{border-bottom:1px solid var(--linha)}
+  .faixa{display:block;width:100%;padding:16px 0 14px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+  .faixa .l1{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .faixa .nm{font:400 1.4rem/1.1 var(--f-t)}
+  .faixa .m2{font-weight:500;font-size:15.5px;white-space:nowrap}
+  .faixa .pl-h{display:block;margin:8px 0 6px}
+  .faixa .pl-h.cec .pw{width:95.5%}
+  .faixa .l3{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:var(--cinza);line-height:1.4}
+  .faixa .l3 i{font-family:var(--f-t);font-weight:300;color:var(--verde2)}
+  .faixa[aria-pressed="true"] .nm{color:var(--verde2);font-style:italic}
+  .faixa[aria-pressed="true"] .nm::after{content:" · ficha aberta";font:400 13px var(--f-c);font-style:normal;color:var(--cinza)}
+}
+
+/* ficha */
+.ficha{margin-top:clamp(48px,6vw,84px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--linha);scroll-margin-top:calc(var(--topo) + 8px)}
+.ficha-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.ficha .fachada{margin:0}
+.ficha .fachada div{aspect-ratio:16/9;background:var(--areia2);overflow:hidden}
+.ficha .fachada img{width:100%;height:100%;object-fit:cover}
+.ficha .fachada figcaption{font-size:13.5px;color:var(--cinza);margin-top:8px}
+.ficha h3{font-size:clamp(2rem,3.2vw,2.9rem);line-height:1.05}
+.ficha .cod{font-size:15px;color:var(--cinza);margin-top:6px}
+.fatos{margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--linha)}
+.fatos div{padding:11px 0;border-bottom:1px solid var(--linha)}
+.fatos div:nth-child(even){padding-left:16px;border-left:1px solid var(--linha)}
+.fatos dt{font-size:13px;color:var(--cinza)}
+.fatos dd{margin:2px 0 0;font:400 1.2rem/1.25 var(--f-t)}
+.fatos .larga{grid-column:1/-1;padding-left:0!important;border-left:0!important}
+.fatos .larga dd{font:400 15.5px/1.45 var(--f-c)}
+.ficha .dif{margin-top:18px;font:italic 300 1.2rem/1.45 var(--f-t);color:var(--verde2)}
+.ficha .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}
+.ficha .acoes .lnk{margin-left:4px}
+.partilhar{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;padding:0;border:0;background:none;font:500 15px var(--f-c);color:var(--verde);cursor:pointer;text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:5px}
+.partilhar svg{width:17px;height:17px}
+.partilhar small{font-weight:400;color:var(--cinza);text-decoration:none;font-size:13.5px}
+.entradas{margin-top:clamp(36px,4vw,52px)}
+.entradas-t{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.entradas h4{margin:0;font:300 clamp(1.5rem,2.2vw,1.9rem)/1.15 var(--f-t)}
+.entradas h4 em{color:var(--verde2)}
+.entradas-t p{font-size:14.5px;color:var(--cinza)}
+.portas{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 16px}
+.portas a{display:block;text-decoration:none;color:var(--texto)}
+.portas .im{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--areia2)}
+.portas img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.portas a:hover img{transform:scale(1.04)}
+.portas b{display:block;margin-top:8px;font:400 1.02rem/1.25 var(--f-t)}
+.portas small{display:block;font-size:13px;line-height:1.35;margin-top:2px;color:var(--verde);font-weight:500}
+.portas a:hover b,.portas a:focus-visible b{color:var(--verde2);text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:4px}
+.nota{font-size:13px;color:var(--cinza);margin-top:14px}
+@media (max-width:959px){
+  .ficha{border-top:0;padding-top:8px}
+  .ficha-top{grid-template-columns:1fr}
+  .ficha .fachada{margin:0 calc(var(--pad) * -1)}
+  .ficha .fachada figcaption{padding:0 var(--pad)}
+  .ficha .acoes .btn{flex:1 1 100%}
+  .portas{display:flex;overflow-x:auto;gap:12px;margin:16px calc(var(--pad) * -1) 0;padding:0 var(--pad) 10px;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);scrollbar-width:thin}
+  .portas li{flex:0 0 44%;scroll-snap-align:start}
+  .portas b{font-size:.98rem}
+}
+
+/* ===== PASSEIO ===== */
+.passeio{background:var(--areia2);border-top:1px solid var(--linha2);border-bottom:1px solid var(--linha2)}
+.passeio .topo-p{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:end}
+.passeio .topo-p p{margin-top:0;font-size:1.05rem}
+.pano{margin:34px 0 0}
+.pano-rol{display:block;position:relative;background:var(--areia);border:1px solid var(--linha);padding:10px;text-decoration:none}
+.pano-rol img{width:100%;height:auto}
+.pano-rol .marcas{position:absolute;left:10px;right:10px;bottom:-1px;height:10px;display:flex;justify-content:space-between;pointer-events:none}
+.pano-rol .marcas i{width:1px;height:10px;background:var(--ouro)}
+.pano figcaption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--cinza)}
+.pano figcaption b{font-weight:500;color:var(--texto)}
+.passos{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--linha)}
+.passos li{padding:16px 24px 4px 0}
+.passos li+li{padding-left:24px;border-left:1px solid var(--linha)}
+.passos b{display:block;font:400 1.2rem/1.2 var(--f-t)}
+.passos span{font-size:15px;color:var(--cinza)}
+.passeio .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;align-items:center}
+@media (max-width:959px){
+  .passeio .topo-p{grid-template-columns:1fr;gap:14px}
+  .pano{margin:22px calc(var(--pad) * -1) 0}
+  .pano-rol{overflow-x:auto;border-left:0;border-right:0;padding:8px 0;scrollbar-width:thin}
+  .pano-rol img{width:auto;max-width:none;height:210px}
+  .pano-rol .marcas{display:none}
+  .pano figcaption{padding:0 var(--pad)}
+  .passos{grid-template-columns:1fr;margin-top:22px}
+  .passos li,.passos li+li{padding:12px 0;border-left:0;border-bottom:1px solid var(--linha)}
+  .passeio .acoes .btn{flex:1 1 100%}
+}
+
+/* ===== ESBOÇOS (seções seguintes) ===== */
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.form-t{margin-top:22px;padding:26px 28px;background:var(--papel);border:1px solid var(--linha)}
+.form-t .campos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-t label{display:block;font-size:14px;color:var(--cinza)}
+.form-t input{display:block;width:100%;margin-top:6px;min-height:48px;padding:0 14px;font:400 1.15rem var(--f-t);color:var(--texto);background:#fff;border:1px solid rgba(42,37,25,.35);border-radius:2px}
+.form-t input:focus-visible{outline:3px solid var(--verde2);outline-offset:1px}
+.form-t .btn{margin-top:14px;width:100%}
+.resposta{margin-top:16px;font-size:15.5px;line-height:1.5;min-height:3em}
+.combina{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--linha)}
+.combina li{border-bottom:1px solid var(--linha)}
+.combina button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:56px;padding:10px 0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.combina button span{color:var(--texto)}
+.combina button b{font:400 1.15rem var(--f-t);color:var(--verde2);white-space:nowrap}
+.combina button b i{font-style:normal;font:500 13.5px var(--f-c);color:var(--cinza);margin-left:6px}
+.combina button:hover span{text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:5px}
+.esboco h2{font-size:clamp(1.8rem,2.8vw,2.45rem);line-height:1.1}
+.esboco .sub{margin-top:14px;color:var(--cinza);max-width:34em}
+.borda{border-top:1px solid var(--linha2)}
+.tabela{margin:0;border-top:1px solid var(--linha)}
+.tabela div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--linha);align-items:baseline}
+.tabela dt{color:var(--texto)}
+.tabela dd{margin:0;text-align:right}
+.falta{display:grid;place-items:center;text-align:center;padding:18px;min-height:180px;border:1px dashed rgba(42,37,25,.4);color:var(--cinza);font-size:14px;background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(42,37,25,.03) 12px 13px)}
+.obra{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:32px}
+.obra figure{margin:0}
+.obra .fv{aspect-ratio:4/5;overflow:hidden}
+.obra .fv img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.obra figcaption{margin-top:10px;font-size:14.5px;color:var(--cinza)}
+.obra .fv + figcaption b{font:400 1.15rem var(--f-t);color:var(--texto);display:block}
+.depo{margin:0;padding:0 0 26px;border-bottom:1px solid var(--linha)}
+.depo + .depo{padding-top:26px}
+.depo blockquote{margin:0;font:300 1.35rem/1.45 var(--f-t)}
+.depo blockquote::before{content:"“";color:var(--ouro);margin-right:2px}
+.depo blockquote::after{content:"”";color:var(--ouro)}
+.depo figcaption{margin-top:12px;font-size:14.5px;color:var(--cinza)}
+.depo figcaption b{color:var(--texto);font-weight:500}
+.nums2{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:28px}
+.nums2 div{font-size:14.5px;color:var(--cinza)}
+.nums2 b{display:block;font:300 2rem/1 var(--f-t);color:var(--verde)}
+.socios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.socios .falta{min-height:0;aspect-ratio:4/3}
+.socios h3{font-size:1.45rem;margin-top:14px}
+.socios p{font-size:15px;color:var(--cinza)}
+.contato{background:var(--verde);color:var(--areia)}
+.contato h2 span{display:block}
+.contato h2 em{color:#e3cd86}
+.contato .sub{color:rgba(245,240,232,.82)}
+.contato .btn-v{background:var(--areia);color:var(--verde);border-color:var(--areia)}
+.contato .btn-v:hover{background:#fff}
+.contato dl{margin:0;display:grid;gap:16px}
+.contato dt{font-size:13.5px;color:rgba(245,240,232,.72)}
+.contato dd{margin:2px 0 0;font-size:16px}
+.contato a{color:var(--areia);text-decoration-color:var(--ouro);text-underline-offset:4px}
+.contato :focus-visible{outline-color:var(--ouro)}
+.rodape{padding:26px 0 110px;background:var(--verde);color:rgba(245,240,232,.75);font-size:13.5px;border-top:1px solid rgba(245,240,232,.16)}
+.rodape .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.rodape img{width:34px;height:34px}
+@media (min-width:960px){.rodape{padding-bottom:26px}}
+@media (max-width:959px){
+  .duas,.obra{grid-template-columns:1fr}
+  .form-t{padding:20px 16px}
+  .obra .fv{aspect-ratio:4/3}
+  .depo blockquote{font-size:1.18rem}
+  .socios{gap:14px}
+  .combina button{flex-direction:column;align-items:flex-start;gap:2px}
+  .combina button b i{margin-left:8px}
+  .socios .falta{min-height:0;padding:10px}
+  .socios h3{font-size:1.2rem}
+}
+
+/* barra fixa celular */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(250,247,241,.97);border-top:1px solid var(--linha);transform:translateY(110%);transition:transform .25s}
+.barra.ver{transform:none}
+.barra .q{flex:1;min-width:0;font-size:13.5px;line-height:1.25;color:var(--cinza)}
+.barra .q b{display:block;font:400 1.05rem/1.2 var(--f-t);color:var(--texto);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra .btn{min-height:44px;padding:0 12px;font-size:14.5px;gap:8px}
+.barra #b-360{padding:0 10px}
+@media (max-width:959px){.barra{display:flex}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wpp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+  <symbol id="i-360" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9.5" ry="4.2"/><path d="M12 7.8v8.4"/><path d="m14.6 14.9 2 1.3-1.4 1.9"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-part" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></symbol>
+</svg>
+
+<p class="sr" id="aviso" aria-live="polite"></p>
+
+<header class="cab">
+  <div class="wrap">
+    <a class="marca" href="#conteudo" aria-label="EDR Engenharia, início">
+      <img src="../../img/logo-edr-preto.svg" alt="" width="36" height="36">
+      <b>EDR <span>Engenharia</span></b>
+    </a>
+    <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <a href="#casas">As 5 casas</a>
+      <a href="#passeio">Passeio 360°</a>
+      <a href="#terreno">Meu terreno</a>
+      <a href="#financiamento">Financiamento</a>
+      <a href="#quem">Quem somos</a>
+      <a class="btn btn-v wpp" data-msg="geral" href="https://wa.me/5587981713987" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Conversar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ================= 1. TOPO ================= -->
+<section class="topo" aria-labelledby="t-topo">
+  <div class="wrap">
+    <p class="chamada" aria-hidden="true">Cinco casas prontas em Jupi-PE. <em>Toque para ver por dentro.</em></p>
+    <div class="texto">
+      <h1 id="t-topo"><span>Conheça cada cômodo</span> <span><em>antes do primeiro tijolo.</em></span></h1>
+      <p class="lead">Cinco projetos prontos da EDR Engenharia, em <span class="nw">Jupi-PE</span>. A planta mostra onde fica cada coisa; os pontos dourados abrem o cômodo por dentro, e dali você entra nele no passeio 360°.</p>
+      <div class="acoes">
+        <a class="btn btn-v" href="#casas">Comparar as 5 casas</a>
+        <a class="btn btn-o wpp" data-msg="topo" href="https://wa.me/5587981713987" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Conversar no WhatsApp</a>
+      </div>
+      <dl class="numeros">
+        <div><dt>116</dt><dd>projetos<br>entregues</dd></div>
+        <div><dt>25</dt><dd>casas<br>concluídas</dd></div>
+        <div><dt>5+</dt><dd>anos no<br>mercado</dd></div>
+      </dl>
+    </div>
+
+    <figure class="prancha" id="prancha" aria-label="Planta interativa da casa escolhida">
+      <div class="pr-titulo"><b>Casa <i data-h="nome">Lívia</i></b><span data-h="resumo">67,81 m² · 2 quartos + escritório</span></div>
+      <div class="pr-corpo">
+        <div class="pl-col">
+          <div class="pl" id="h-pl">
+            <picture>
+              <source media="(min-width: 960px)" srcset="plantas/livia-v.webp" width="445" height="1400">
+              <img src="../../passeio/livia/planta_p.webp" width="1400" height="445" alt="Planta da casa Lívia vista de cima: garagem na frente, escritório e varanda, sala e cozinha juntas, banheiro, jardim, dois quartos e área de serviço nos fundos." fetchpriority="high">
+            </picture>
+            <div id="h-pts"></div>
+          </div>
+          <div class="cota cota-h" aria-hidden="true"><b>6 m (a confirmar)</b></div>
+          <span class="rua" aria-hidden="true">rua</span>
+          <p class="dica">Passe o mouse nos pontos.</p>
+        </div>
+        <div class="legenda" id="h-leg" role="group" aria-label="Cômodos marcados na planta"></div>
+        <div class="lado">
+          <figure class="janela" id="janela">
+            <div class="foto"><img id="j-img" src="vistas/livia-sala.webp" width="960" height="600" alt="Sala da casa Lívia, imagem do passeio 360°"></div>
+            <figcaption>
+              <div><p class="nome" id="j-nome">Sala</p><span class="med" id="j-med">Casa Lívia · 67,81 m²</span></div>
+              <a class="btn btn-o btn-p" id="j-link" href="../../passeio/#livia-sala"><svg aria-hidden="true"><use href="#i-360"/></svg><span id="j-lt">Entrar na sala em 360°</span></a>
+            </figcaption>
+          </figure>
+          <div class="carimbo">
+            <dl>
+              <div><dt>Casa</dt><dd><i data-h="nome">Lívia</i></dd></div>
+              <div><dt>Projeto</dt><dd data-h="cod">EDR 68</dd></div>
+              <div><dt>Área</dt><dd data-h="m2">67,81 m²</dd></div>
+              <div><dt>Quartos</dt><dd data-h="q">2 quartos + escritório</dd></div>
+            </dl>
+            <div class="outras">
+              <p>Ver a planta de outra casa:</p>
+              <div class="chips" data-chips="topo" role="group" aria-label="Escolher casa"></div>
+            </div>
+          </div>
+        </div>
+        <div class="guia" id="guia" aria-hidden="true"></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 2. AS 5 CASAS ================= -->
+<section class="secao casas" id="casas" aria-labelledby="t-casas">
+  <div class="wrap">
+    <div class="grade">
+      <div class="titulo">
+        <h2 id="t-casas"><span>As cinco casas,</span> <span><em>na mesma escala.</em></span></h2>
+        <p>Todas as plantas com a mesma régua, da menor para a maior. Toque numa casa para abrir a ficha com fachada, cômodos e passeio.</p>
+        <p class="legv"><i aria-hidden="true"></i><span>Em destaque, os cômodos de dentro da casa. Mais claro: garagem e áreas de fora.</span></p>
+        <div class="escala" aria-hidden="true">
+          Escala gráfica
+          <div class="barra-esc"><span>0</span><span>5 m</span></div>
+          <small>Todos os modelos: lote de 6 m de frente <span class="aconf">a confirmar</span></small>
+        </div>
+      </div>
+      <div class="lado-a-lado" id="lado" role="group" aria-label="Escolher casa para ver a ficha"></div>
+      <div class="regua" id="regua">
+        <p class="r-tit"><b>Área de cada casa</b>a régua vai de 60 a 70 m²</p>
+        <div class="r-eixo" id="r-eixo" aria-hidden="true"><div class="r-tk"></div></div>
+        <div class="r-esc" aria-hidden="true"><span>60 m²</span><span>65 m²</span><span>70 m²</span></div>
+        <p class="sr" id="r-sr"></p>
+      </div>
+      <ul class="lista" id="lista" aria-label="Escolher casa para ver a ficha"></ul>
+    </div>
+
+    <article class="ficha" id="ficha" aria-labelledby="f-nome">
+      <div class="ficha-top">
+        <figure class="fachada">
+          <div><img id="f-fach" src="fachadas/livia-1200.webp" srcset="fachadas/livia-480.webp 480w, fachadas/livia-1200.webp 1200w" sizes="(min-width: 960px) 56vw, 100vw" width="1200" height="675" alt="Fachada da casa Lívia" loading="lazy"></div>
+          <figcaption id="f-fcap">Fachada · Casa Lívia · EDR 68 · Projeto modelo, entregue</figcaption>
+        </figure>
+        <div>
+          <h3 id="f-nome">Casa <em>Lívia</em></h3>
+          <p class="cod" id="f-cod">EDR 68 · Projeto modelo</p>
+          <dl class="fatos">
+            <div><dt>Área</dt><dd id="f-m2">67,81 m²</dd></div>
+            <div><dt>Quartos</dt><dd id="f-q">2 + escritório</dd></div>
+            <div><dt>Garagem</dt><dd>Sim</dd></div>
+            <div><dt>Situação</dt><dd>Entregue</dd></div>
+            <div class="larga"><dt>Terreno</dt><dd>Pensada para lote de 6 m de frente <span class="aconf">a confirmar</span></dd></div>
+          </dl>
+          <p class="dif" id="f-dif"></p>
+          <div class="acoes">
+            <a class="btn btn-v" id="f-360" href="../../passeio/#livia"><svg aria-hidden="true"><use href="#i-360"/></svg>Entrar na casa em 360°</a>
+            <a class="btn btn-o wpp" data-msg="ficha" href="https://wa.me/5587981713987" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg><span id="f-wt">Conversar sobre a Lívia</span></a>
+            <a class="lnk" id="f-pl" href="../../passeio/#livia-planta">Ver a planta no passeio</a>
+          </div>
+          <button class="partilhar" type="button" data-part><svg aria-hidden="true"><use href="#i-part"/></svg><span>Compartilhar esta casa</span></button>
+        </div>
+      </div>
+      <div class="entradas">
+        <div class="entradas-t">
+          <h4>Escolha por onde <em>entrar</em> na casa <span id="e-nome">Lívia</span></h4>
+          <p>Cada foto abre o passeio 360° direto naquele cômodo.</p>
+        </div>
+        <ol class="portas" id="portas" aria-label="Cômodos para entrar no passeio"></ol>
+        <p class="nota">Imagens do passeio 360° do projeto modelo. Móveis e decoração são sugestão.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 3. PASSEIO 360 ================= -->
+<section class="secao passeio" id="passeio" aria-labelledby="t-passeio">
+  <div class="wrap">
+    <div class="topo-p">
+      <div class="titulo">
+        <h2 id="t-passeio"><span>Ande pela casa</span> <span><em>antes de construir.</em></span></h2>
+      </div>
+      <p>No passeio 360° você olha em volta, anda de um cômodo para o outro e abre a planta quando quiser. Funciona no celular e no computador, sem instalar nada.</p>
+    </div>
+    <figure class="pano">
+      <a class="pano-rol" id="pano-a" href="../../passeio/#livia-sala" aria-label="Abrir a sala da casa Lívia no passeio 360°">
+        <img id="pano" src="pano/livia-sala.webp" width="1536" height="384" alt="As quatro paredes da sala da casa Lívia, lado a lado" loading="lazy">
+        <span class="marcas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </a>
+      <figcaption><span><b id="pano-t">Sala da casa Lívia</b>: as quatro paredes lado a lado, como você vê girando no passeio.</span><span class="so-cel">Arraste a imagem para o lado.</span></figcaption>
+    </figure>
+    <ol class="passos">
+      <li><b>Olhe em volta</b><span>Arraste a imagem com o dedo ou com o mouse.</span></li>
+      <li><b>Ande pela casa</b><span>Vá de um cômodo para o outro, como se estivesse lá.</span></li>
+      <li><b>Abra a planta</b><span>Veja onde você está e escolha outro cômodo.</span></li>
+    </ol>
+    <div class="acoes">
+      <a class="btn btn-v" id="p-ini" href="../../passeio/#livia"><svg aria-hidden="true"><use href="#i-360"/></svg><span id="p-it">Entrar na casa Lívia em 360°</span></a>
+      <a class="btn btn-o" href="../../passeio/">Ver as 5 casas no passeio</a>
+      <button class="partilhar" type="button" data-part><svg aria-hidden="true"><use href="#i-part"/></svg><span>Compartilhar esta casa</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. TERRENO / QUAL CASA ================= -->
+<section class="secao esboco" id="terreno" aria-labelledby="t-terreno">
+  <div class="wrap duas">
+    <div>
+      <h2 id="t-terreno">Cabe no meu <em>terreno</em>?</h2>
+      <p class="sub">Os cinco modelos foram pensados para lote de cerca de 6 m de frente por 20 m de fundo <span class="aconf">a confirmar</span>. Coloque as medidas do seu terreno e mande para a engenheira avaliar.</p>
+      <form class="form-t" id="form-t" novalidate>
+        <div class="campos">
+          <label>Frente (metros)<input id="t-fr" inputmode="decimal" autocomplete="off" placeholder="ex.: 6"></label>
+          <label>Fundo (metros)<input id="t-fu" inputmode="decimal" autocomplete="off" placeholder="ex.: 20"></label>
+        </div>
+        <button class="btn btn-v" type="submit">Preparar mensagem</button>
+        <p class="resposta" id="t-res" aria-live="polite"></p>
+      </form>
+    </div>
+    <div>
+      <h2>Qual casa <em>combina</em> com você?</h2>
+      <p class="sub">Comece pelo que mais importa na sua rotina.</p>
+      <ul class="combina" id="combina">
+        <li><button type="button" data-casa="livia"><span>Trabalho em casa e preciso de um canto só meu</span><b>Lívia<i>escritório</i></b></button></li>
+        <li><button type="button" data-casa="thiago"><span>Quero lugar para guardar coisas</span><b>Thiago<i>depósito</i></b></button></li>
+        <li><button type="button" data-casa="cecilia"><span>Gosto de verde dentro de casa</span><b>Cecília<i>jardim de inverno</i></b></button></li>
+        <li><button type="button" data-casa="afonso"><span>Quero a casa mais compacta</span><b>Afonso<i>60,20 m²</i></b></button></li>
+        <li><button type="button" data-casa="clara"><span>Quero jardim lateral e quintal</span><b>Clara<i>o Afonso também tem</i></b></button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. FINANCIAMENTO ================= -->
+<section class="secao esboco borda" id="financiamento" aria-labelledby="t-fin">
+  <div class="wrap duas">
+    <div>
+      <h2 id="t-fin">Quanto vou investir? <em>Consigo financiar?</em></h2>
+      <p class="sub">Ainda estamos confirmando as regras do Minha Casa Minha Vida para 2026/2027. Por isso os valores ao lado estão em aberto, e nada aqui é promessa de aprovação de crédito.</p>
+      <p style="margin-top:22px"><a class="btn btn-v wpp" data-msg="fin" href="https://wa.me/5587981713987" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Pedir uma simulação</a></p>
+    </div>
+    <dl class="tabela">
+      <div><dt>Renda familiar por faixa</dt><dd><span class="aconf">[valor a confirmar]</span></dd></div>
+      <div><dt>Valor máximo do imóvel em Jupi</dt><dd><span class="aconf">[valor a confirmar]</span></dd></div>
+      <div><dt>Parcela estimada da casa escolhida</dt><dd><span class="aconf">[valor a confirmar]</span></dd></div>
+      <div><dt>Preço de cada modelo</dt><dd><span class="aconf">[valor a confirmar]</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= 6. OBRAS REAIS E CONFIANÇA ================= -->
+<section class="secao esboco borda" id="obras" aria-labelledby="t-obras">
+  <div class="wrap">
+    <h2 id="t-obras">Posso <em>confiar</em> na EDR?</h2>
+    <div class="obra">
+      <figure>
+        <div class="fv"><img src="../../img/hero-casa.jpg" width="900" height="1612" alt="Casa Vinícius, casa de 119 m² entregue pela EDR em Jupi-PE" loading="lazy"></div>
+        <figcaption><b>Casa Vinícius · 119 m²</b>Entregue em 8 meses · Jupi-PE</figcaption>
+      </figure>
+      <div>
+        <figure class="depo">
+          <blockquote>Vocês são muito competentes, planejam cada detalhe, tudo com muita responsabilidade e dedicação. Estamos muito felizes e realizados. Indico de olhos fechados.</blockquote>
+          <figcaption><b>Marcos Vinícius</b> · Casa 119 m² · Jupi-PE</figcaption>
+        </figure>
+        <figure class="depo">
+          <blockquote>Quero expressar minha imensa gratidão a esses profissionais incríveis que transformaram minha casa com tanto capricho, dedicação e talento. (…) Cada detalhe da reforma reflete não só competência, mas também coração.</blockquote>
+          <figcaption><b>Alessandra Andrade</b> · Reforma residencial · Jupi-PE</figcaption>
+        </figure>
+        <div class="nums2">
+          <div><b>116</b>projetos entregues</div>
+          <div><b>25</b>casas concluídas</div>
+          <div><b>5+</b>anos no mercado</div>
+        </div>
+        <div class="falta" style="margin-top:28px;min-height:130px">[foto real a enviar: obra em andamento da EDR]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. QUEM ESTÁ POR TRÁS ================= -->
+<section class="secao esboco borda" id="quem" aria-labelledby="t-quem">
+  <div class="wrap duas">
+    <div>
+      <h2 id="t-quem">Quem está por trás da EDR</h2>
+      <p class="sub">Uma engenheira e um gestor, sócios da EDR Engenharia, em Jupi-PE.</p>
+    </div>
+    <div class="socios">
+      <div><div class="falta">[foto real a enviar: Elyda]</div><h3>Elyda Renatyelle</h3><p>Engenheira responsável</p></div>
+      <div><div class="falta">[foto real a enviar: Duam]</div><h3>Duam Rodrigues</h3><p>Gestão e operações</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. CONTATO ================= -->
+<section class="secao esboco contato" id="contato" aria-labelledby="t-contato">
+  <div class="wrap duas">
+    <div>
+      <h2 id="t-contato"><span>Vamos conversar</span> <span><em>sobre a sua casa.</em></span></h2>
+      <p class="sub" id="c-sub">Se você escolheu uma casa aqui na página, a mensagem já vai com ela, para a conversa começar do ponto certo.</p>
+      <p style="margin-top:26px"><a class="btn btn-v wpp" data-msg="contato" href="https://wa.me/5587981713987" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a></p>
+    </div>
+    <dl>
+      <div><dt>WhatsApp</dt><dd><a class="wpp" data-msg="contato" href="https://wa.me/5587981713987" target="_blank" rel="noopener">(87) 98171-3987</a></dd></div>
+      <div><dt>Cidade</dt><dd>Jupi-PE</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <img src="../../img/logo-edr-branco.svg" alt="EDR Engenharia" width="34" height="34" loading="lazy">
+    <span>EDR Engenharia · Jupi-PE · Prévia B “Prancheta” — protótipo, não publicado</span>
+  </div>
+</footer>
+
+<div class="barra" id="barra" aria-label="Atalhos da casa escolhida">
+  <div class="q"><b id="b-nome">Escolha uma casa</b><span id="b-m2">5 projetos · 360°</span></div>
+  <a class="btn btn-o" id="b-360" href="../../passeio/" aria-label="Abrir o passeio 360°"><svg aria-hidden="true"><use href="#i-360"/></svg>360°</a>
+  <a class="btn btn-v wpp" data-msg="ficha" href="https://wa.me/5587981713987" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wpp"/></svg>WhatsApp</a>
+</div>
+
+<script>
+(()=>{'use strict';
+const WPP='5587981713987', PAS='../../passeio/';
+/* Dados reais: nomes, códigos e m² do briefing; cômodos e pontos lidos do próprio
+   passeio 360° (passeio/<casa>/casa.json). Nenhuma medida de cômodo é exibida. */
+const CASAS={
+ afonso:{nome:'Afonso',cod:'EDR 60',m2:'60,20',n:60.20,q:'2 quartos',qq:'2',dif:'A menor das cinco, com jardim lateral e quintal.',curto:'A mais compacta',
+  topo:[['sala',28,70],['cozinha',41,44],['quarto1',63.7,52],['quarto2',77.8,68.7]],
+  r:[['fachada','Fachada','na'],['garagem','Garagem','na'],['sala','Sala','na'],['jantar','Jantar','no'],['cozinha','Cozinha','na'],['hall','Circulação','na'],['banheiro','Banheiro','no'],['quarto1','Quarto 1','no'],['quarto2','Quarto 2','no'],['servico','Área de serviço','na'],['lateral','Jardim lateral','no'],['quintal','Quintal','no']]},
+ clara:{nome:'Clara',cod:'EDR 61',m2:'60,97',n:60.97,q:'2 quartos',qq:'2',dif:'Dois quartos, jardim lateral e quintal.',curto:'Jardim lateral',
+  topo:[['sala',38,62],['cozinha',48,27.7],['quarto1',56.2,55],['quarto2',76.7,63]],
+  r:[['fachada','Fachada','na'],['garagem','Garagem','na'],['sala','Sala','na'],['jantar','Jantar','no'],['cozinha','Cozinha','na'],['servico','Área de serviço','na'],['lateral','Jardim lateral','no'],['quintal','Quintal','no'],['hall','Circulação','na'],['quarto1','Quarto 1','no'],['banheiro','Banheiro','no'],['quarto2','Quarto 2','no']]},
+ cecilia:{nome:'Cecília',cod:'EDR 65',m2:'64,85',n:64.85,q:'2 quartos',qq:'2',dif:'Tem jardim de inverno e quintal nos fundos.',curto:'Jardim de inverno',
+  topo:[['sala',38,32],['cozinha',64,32],['quarto2',69,71],['hall',50.4,82]],
+  r:[['fachada','Fachada','na'],['garagem','Garagem','na'],['sala','Sala','na'],['jantar','Jantar','no'],['cozinha','Cozinha','na'],['hall','Jardim de inverno','no'],['quarto1','Quarto 1','no'],['quarto2','Quarto 2','no'],['banheiro','Banheiro','no'],['servico','Área de serviço','na'],['quintal','Quintal','no']]},
+ livia:{nome:'Lívia',cod:'EDR 68',m2:'67,81',n:67.81,q:'2 quartos + escritório',qq:'2 + escritório',dif:'Escritório na frente, varanda com pergolado de madeira e jardim.',curto:'Escritório e pergolado',
+  topo:[['sala',55,28],['cozinha',73,28],['escritorio',45,71.5],['quarto1',77,71.5]],
+  r:[['fachada','Fachada','na'],['garagem','Garagem','na'],['varanda','Varanda','na'],['sala','Sala','na'],['cozinha','Cozinha','na'],['jardim','Jardim interno','no'],['banheiro','Banheiro','no'],['quarto1','Quarto 1','no'],['quarto2','Quarto 2','no'],['servico','Área de serviço','na'],['escritorio','Escritório','no']]},
+ thiago:{nome:'Thiago',cod:'EDR 70',m2:'69,81',n:69.81,q:'2 quartos',qq:'2',dif:'A maior das cinco e a única com depósito.',curto:'Com depósito',
+  topo:[['sala',40,42],['deposito',59.8,61],['quarto1',77,56],['quarto2',90.7,63.7]],
+  r:[['fachada','Fachada','na'],['garagem','Garagem','na'],['sala','Sala','na'],['jantar','Jantar','no'],['cozinha','Cozinha','na'],['servico','Área de serviço','na'],['quintal','Quintal','no'],['hall','Circulação','na'],['deposito','Depósito','no'],['banheiro','Banheiro','no'],['quarto1','Quarto 1','no'],['quarto2','Quarto 2','no']]}
+};
+/* Cômodos de dentro (casa.json → comodos com d:1), em % da planta horizontal [x1,y1,x2,y2] */
+const DENTRO={"cecilia":[[33.26,9.88,76.11,50.7],[48.01,50.7,61.36,66.89],[48.01,66.89,52.69,73.93],[33.26,52.82,47.31,90.12],[62.06,52.82,76.11,90.12],[53.4,69.01,61.36,90.12]],"afonso":[[22.95,47.18,37.49,90.14],[37.49,30.99,49.35,90.14],[49.35,75.35,70.38,90.14],[50.02,30.99,56.29,73.24],[56.96,30.99,70.38,73.24],[71.05,47.18,84.47,90.14]],"thiago":[[33.91,9.44,46.44,74.93],[46.44,49.3,46.98,74.93],[46.98,9.44,55.93,74.93],[40.18,74.93,55.93,90.56],[55.93,76.48,83.94,90.56],[56.47,46.76,63.18,74.93],[63.71,36.76,69.98,74.93],[70.51,36.76,83.94,74.93],[84.47,36.76,97.0,90.56]],"livia":[[49.22,9.44,83.62,50.84],[61.83,50.84,69.66,69.58],[35.26,52.53,54.94,90.56],[55.48,52.53,61.3,90.56],[70.2,52.53,83.62,90.56],[84.16,38.17,97.05,90.56]],"clara":[[31.32,9.86,48.77,90.14],[48.77,9.86,54.14,33.8],[48.77,76.05,69.8,90.14],[49.44,35.92,62.86,73.94],[63.53,35.92,69.8,73.94],[70.47,35.92,83.0,90.14]]};
+const ORDEM=['afonso','clara','cecilia','livia','thiago']; // da menor para a maior
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const sala=(c,id)=>CASAS[c].r.find(r=>r[0]===id);
+const vista=(c,id)=>`vistas/${c}-${id}.webp`, mini=(c,id)=>`mini/${c}-${id}.webp`;
+const planH=c=>`${PAS}${c}/planta_p.webp`;
+const low=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const entrar=(c,id)=>{const r=sala(c,id);return `Entrar ${r[2]} ${low(r[1])}`};
+const aviso=t=>{const a=$('#aviso');a.textContent='';setTimeout(()=>a.textContent=t,60)};
+let atual='livia', tocou=false, viu=null; // tocou: a pessoa escolheu uma casa; viu: último cômodo aberto
+const pc=matchMedia('(min-width:960px)');
+
+/* ---------- véu sobre a planta: realça os cômodos de dentro ---------- */
+let nv=0;
+function veu(c,vert,cor){const id='v'+(++nv);
+  const tr=r=>vert?[r[1],100-r[2],r[3]-r[1],r[2]-r[0]]:[r[0],r[1],r[2]-r[0],r[3]-r[1]];
+  const f=n=>n.toFixed(2);
+  const holes=DENTRO[c].map(r=>{const[x,y,w,h]=tr(r);return `<rect x="${f(x-.25)}" y="${f(y-.25)}" width="${f(w+.5)}" height="${f(h+.5)}"/>`}).join('');
+  return `<svg class="veu" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><g fill="#000">${holes}</g></mask><rect width="100" height="100" fill="${cor}" fill-opacity=".72" mask="url(#${id})"/></svg>`}
+
+/* ---------- WhatsApp com contexto (só cita casa se a pessoa escolheu) ---------- */
+function msg(tipo){const C=CASAS[atual], n=C.nome, t=`a casa ${n} (${C.cod}, ${C.m2} m²)`;
+  const v=viu?`, olhei ${viu[2]==='no'?'o':'a'} ${low(viu[1])},`:'';
+  if(!tocou)return tipo==='fin'?'Olá! Vim pelo site da EDR e quero uma simulação de financiamento.':'Olá! Vim pelo site da EDR e quero conversar sobre a minha casa.';
+  switch(tipo){
+   case 'fin':return `Olá! Vi ${t} no site da EDR${v} e quero uma simulação de financiamento.`;
+   case 'topo':return `Olá! Vi a planta da casa ${n} no site da EDR${v} e quero saber mais.`;
+   default:return `Olá! Vi ${t} no site da EDR${v} e quero saber mais.`;}}
+function wpps(){$$('a.wpp').forEach(a=>{a.href=`https://wa.me/${WPP}?text=${encodeURIComponent(msg(a.dataset.msg))}`})}
+document.addEventListener('click',e=>{const a=e.target.closest('a.wpp');if(a)a.href=`https://wa.me/${WPP}?text=${encodeURIComponent(msg(a.dataset.msg))}`},true);
+
+/* ---------- chips de casa ---------- */
+$$('[data-chips]').forEach(g=>{g.innerHTML=ORDEM.map(c=>`<button type="button" class="chip" data-casa="${c}" aria-pressed="${c===atual}"><b>${CASAS[c].nome}</b><small>${CASAS[c].m2} m²</small></button>`).join('');
+  g.addEventListener('click',e=>{const b=e.target.closest('[data-casa]');if(b)escolhe(b.dataset.casa,{origem:g.dataset.chips})})});
+
+/* ---------- 1. TOPO: planta com pontos ---------- */
+const hPts=$('#h-pts'), hLeg=$('#h-leg'), jImg=$('#j-img'), janela=$('#janela'), guia=$('#guia'), corpo=$('.pr-corpo'), lado=$('.lado');
+let ativo=0;
+function topo(){const C=CASAS[atual];
+  const pic=$('#h-pl picture');pic.querySelector('source').srcset=`plantas/${atual}-v.webp`;
+  pic.querySelector('source').setAttribute('width',atual==='cecilia'?466:445);
+  const im=pic.querySelector('img');im.src=planH(atual);im.height=atual==='cecilia'?466:445;
+  im.alt=`Planta da casa ${C.nome} vista de cima, da garagem (frente) até os fundos.`;
+  const dup=!pc.matches; // no celular a legenda é o controle principal; os pontos repetem o toque
+  hPts.innerHTML=C.topo.map((t,i)=>{const r=sala(atual,t[0]);return `<button type="button" class="pt" style="--x:${t[1]}%;--y:${t[2]}%" data-i="${i}" aria-pressed="false" ${dup?'tabindex="-1" aria-hidden="true"':''} aria-label="${r[1]}: ver por dentro"><span>${i+1}</span></button>`}).join('');
+  hLeg.innerHTML=C.topo.map((t,i)=>`<button type="button" class="lg" data-i="${i}" aria-pressed="false"><span aria-hidden="true">${i+1}</span>${sala(atual,t[0])[1]}</button>`).join('');
+  $$('[data-h="nome"]').forEach(e=>e.textContent=C.nome);
+  $$('[data-h="cod"]').forEach(e=>e.textContent=C.cod);
+  $$('[data-h="m2"]').forEach(e=>e.textContent=C.m2+' m²');
+  $$('[data-h="q"]').forEach(e=>e.textContent=C.q);
+  $$('[data-h="resumo"]').forEach(e=>e.textContent=`${C.m2} m² · ${C.q}`);
+  ativa(0);
+  setTimeout(()=>C.topo.forEach(t=>{const i=new Image();i.src=vista(atual,t[0])}),600);
+}
+function ativa(i){const C=CASAS[atual],t=C.topo[i],r=sala(atual,t[0]);ativo=i;
+  $$('#h-pts .pt,#h-leg .lg').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+  if(!jImg.src.endsWith(vista(atual,t[0])))jImg.src=vista(atual,t[0]);
+  jImg.alt=`${r[1]} da casa ${C.nome}, imagem do passeio 360°`;
+  $('#j-nome').textContent=r[1];
+  $('#j-med').textContent=`Casa ${C.nome} · ${C.m2} m²`;
+  $('#j-link').href=`${PAS}#${atual}-${t[0]}`;
+  $('#j-lt').textContent=entrar(atual,t[0])+' em 360°';
+  posiciona();
+}
+function posiciona(){
+  if(!pc.matches){janela.style.removeProperty('--jt');return}
+  const b=hPts.children[ativo];if(!b)return;
+  const cr=corpo.getBoundingClientRect(),br=b.getBoundingClientRect(),lr=lado.getBoundingClientRect();
+  const y=br.top+br.height/2-cr.top, jh=janela.offsetHeight, carH=$('.carimbo').offsetHeight;
+  const max=Math.max(0,lado.offsetHeight-carH-jh-22);
+  const top=Math.min(Math.max(0,y-jh*.32),max);
+  janela.style.setProperty('--jt',top+'px');
+  const x0=br.left+br.width/2-cr.left+14, x1=lr.left-cr.left-8;
+  guia.style.cssText=`left:${x0}px;width:${Math.max(0,x1-x0)}px;top:${y}px`;
+}
+function toca(i){ativa(i);tocou=true;viu=sala(atual,CASAS[atual].topo[i][0]);barra();wpps();aviso(`${viu[1]} da casa ${CASAS[atual].nome}`)}
+hPts.addEventListener('mouseover',e=>{const b=e.target.closest('.pt');if(b&&pc.matches)ativa(+b.dataset.i)});
+hPts.addEventListener('focusin',e=>{const b=e.target.closest('.pt');if(b)ativa(+b.dataset.i)});
+hPts.addEventListener('click',e=>{const b=e.target.closest('.pt');if(b)toca(+b.dataset.i)});
+hLeg.addEventListener('click',e=>{const b=e.target.closest('.lg');if(b)toca(+b.dataset.i)});
+addEventListener('resize',posiciona);pc.addEventListener('change',()=>{topo();posiciona()});
+document.fonts&&document.fonts.ready.then(posiciona);
+jImg.addEventListener('load',posiciona);
+
+/* ---------- 2. AS 5 CASAS ---------- */
+const lado5=$('#lado'), lista=$('#lista');
+lado5.innerHTML=ORDEM.map(c=>{const C=CASAS[c],w=c==='cecilia'?466:445;return `<button type="button" class="col" data-casa="${c}" aria-pressed="false" aria-controls="ficha">
+  <span class="col-pl"><span class="pw"><img src="plantas/${c}-v.webp" width="${w}" height="1400" alt="" loading="lazy">${veu(c,true,'#f5f0e8')}</span></span>
+  <span class="fach"><img src="fachadas/${c}-480.webp" width="480" height="270" alt="" loading="lazy"></span>
+  <span class="nm">${C.nome}</span>
+  <span class="m2">${C.m2} m² <span>· ${C.cod}</span></span>
+  <span class="am">${C.q}</span>
+  <span class="df">${C.curto}</span>
+  <span class="ver">Abrir ficha</span></button>`}).join('');
+lista.innerHTML=ORDEM.map(c=>{const C=CASAS[c];return `<li><button type="button" class="faixa" data-casa="${c}" aria-pressed="false" aria-controls="ficha">
+  <span class="l1"><span class="nm">${C.nome}</span><span class="m2">${C.m2} m²</span></span>
+  <span class="pl-h${c==='cecilia'?' cec':''}"><span class="pw"><img src="${planH(c)}" width="1400" height="${c==='cecilia'?466:445}" alt="" loading="lazy">${veu(c,false,'#f5f0e8')}</span></span>
+  <span class="l3"><span>${C.q} · ${C.cod}</span><i>${C.curto}</i></span></button></li>`}).join('');
+[lado5,lista].forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('[data-casa]');if(!b)return;escolhe(b.dataset.casa,{origem:'casas'});
+  $('#ficha').scrollIntoView({block:'start'})}));
+/* régua de m² (60 a 70) */
+const rEixo=$('#r-eixo');
+rEixo.insertAdjacentHTML('beforeend',ORDEM.map((c,i)=>{const C=CASAS[c],x=(C.n-60)*10;
+  const lado=x<14?' esq':x>86?' dir':'';return `<span class="r-m ${i%2?'baixo':'cima'}${lado}" data-casa-r="${c}" style="--x:${x.toFixed(2)}%"><i></i><span><b>${C.nome}</b>${C.m2} m²</span></span>`}).join(''));
+$('#r-sr').textContent='Da menor para a maior: '+ORDEM.map(c=>`${CASAS[c].nome}, ${CASAS[c].m2} m²`).join('; ')+'.';
+function mede(){const im=$('#lado .col-pl'), li=$('#lista .pl-h');let m;
+  if(pc.matches&&im)m=im.getBoundingClientRect().width/7.1;else if(li)m=li.getBoundingClientRect().width/22.35;
+  if(m)$('#casas').style.setProperty('--m',m.toFixed(2)+'px')}
+addEventListener('resize',mede);
+
+function ficha(){const C=CASAS[atual],f=$('#f-fach');
+  f.srcset=`fachadas/${atual}-480.webp 480w, fachadas/${atual}-1200.webp 1200w`;f.src=`fachadas/${atual}-1200.webp`;f.alt=`Fachada da casa ${C.nome}`;
+  $('#f-fcap').textContent=`Fachada · Casa ${C.nome} · ${C.cod} · Projeto modelo, entregue`;
+  $('#f-nome').innerHTML=`Casa <em>${C.nome}</em>`;
+  $('#f-cod').textContent=`${C.cod} · Projeto modelo`;
+  $('#f-m2').textContent=C.m2+' m²';$('#f-q').textContent=C.qq;
+  $('#f-dif').textContent=C.dif;
+  $('#f-360').href=`${PAS}#${atual}`;$('#f-pl').href=`${PAS}#${atual}-planta`;
+  $('#f-wt').textContent=`Conversar sobre a ${C.nome}`;
+  $('#e-nome').textContent=C.nome;
+  $('#portas').innerHTML=C.r.map(r=>`<li><a href="${PAS}#${atual}-${r[0]}" data-sala="${r[0]}">
+    <span class="im"><img src="${mini(atual,r[0])}" srcset="${mini(atual,r[0])} 480w, ${vista(atual,r[0])} 960w" sizes="(min-width: 960px) 200px, 44vw" width="480" height="300" alt="" loading="lazy"></span>
+    <b>${r[1]}</b><small>${entrar(atual,r[0])} em 360°</small></a></li>`).join('');
+}
+$('#portas').addEventListener('click',e=>{const a=e.target.closest('a[data-sala]');if(a){tocou=true;viu=sala(atual,a.dataset.sala);wpps()}});
+
+/* ---------- 3. PASSEIO ---------- */
+function passeio(){const C=CASAS[atual];
+  $('#pano').src=`pano/${atual}-sala.webp`;$('#pano').alt=`As quatro paredes da sala da casa ${C.nome}, lado a lado`;
+  $('#pano-a').href=`${PAS}#${atual}-sala`;$('#pano-a').setAttribute('aria-label',`Abrir a sala da casa ${C.nome} no passeio 360°`);
+  $('#pano-t').textContent=`Sala da casa ${C.nome}`;
+  $('#p-ini').href=`${PAS}#${atual}`;$('#p-it').textContent=`Entrar na casa ${C.nome} em 360°`;
+  $$('[data-part] span').forEach(s=>s.textContent=`Compartilhar a casa ${C.nome}`);
+}
+/* compartilhar: menu do aparelho, ou copia o link */
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-part]');if(!b)return;
+  const C=CASAS[atual],url=`https://edreng.com.br/casa/${atual}/`,s=b.querySelector('span');
+  try{if(navigator.share){await navigator.share({title:`Casa ${C.nome} · EDR Engenharia`,text:`Veja a casa ${C.nome} (${C.m2} m²) em 360°`,url});return}
+    await navigator.clipboard.writeText(url);s.textContent='Link copiado';aviso('Link copiado');}
+  catch(_){s.textContent=url}
+  setTimeout(()=>s.textContent=`Compartilhar a casa ${C.nome}`,2600)});
+
+/* ---------- estado ---------- */
+function barra(){if(!tocou)return;const C=CASAS[atual];
+  $('#b-nome').textContent='Casa '+C.nome;$('#b-m2').textContent=`${C.m2} m² · ${C.cod}`;
+  $('#b-360').href=`${PAS}#${atual}`;$('#b-360').setAttribute('aria-label',`Passeio 360° da casa ${C.nome}`)}
+function escolhe(c,{origem}={}){if(!CASAS[c])return;if(c!==atual)viu=null;atual=c;if(origem)tocou=true;
+  $$('[data-casa]').forEach(b=>{if(b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed',b.dataset.casa===c)});
+  $$('[data-casa-r]').forEach(m=>m.classList.toggle('sel',m.dataset.casaR===c));
+  topo();ficha();passeio();barra();
+  const C=CASAS[c];
+  if(tocou)$('#c-sub').textContent=`A mensagem já vai dizendo que você olhou a casa ${C.nome}, para a conversa começar do ponto certo.`;
+  if(origem)aviso(`Casa ${C.nome}, ${C.m2} metros quadrados, ${C.q}. Ficha atualizada.`);
+  wpps();requestAnimationFrame(()=>{mede();posiciona()});
+}
+$('#combina').addEventListener('click',e=>{const b=e.target.closest('[data-casa]');if(!b)return;escolhe(b.dataset.casa,{origem:'combina'});$('#ficha').scrollIntoView({block:'start'})});
+
+/* ---------- 4. terreno (sem veredito: a engenheira avalia) ---------- */
+const num=v=>parseFloat(String(v).replace(',','.'));
+$('#form-t').addEventListener('submit',e=>{e.preventDefault();const fr=num($('#t-fr').value),fu=num($('#t-fu').value),res=$('#t-res');
+  if(!(fr>0)||!(fu>0)){res.textContent='Coloque a frente e o fundo em metros, por exemplo 6 e 20.';return}
+  const med=`${String(fr).replace('.',',')} m de frente por ${String(fu).replace('.',',')} m de fundo`;
+  const casa=tocou?`a casa ${CASAS[atual].nome} (ou outro modelo da EDR)`:'algum modelo da EDR';
+  const w=`Olá! Meu terreno tem ${med}. Queria saber se ${casa} cabe nele.`;
+  res.innerHTML=`Terreno de ${med}. Os modelos foram pensados para cerca de 6 m de frente (a confirmar); quem diz se cabe é a engenheira, olhando o seu terreno. <a class="lnk" href="https://wa.me/${WPP}?text=${encodeURIComponent(w)}" target="_blank" rel="noopener">Mandar as medidas no WhatsApp</a>`;});
+
+/* ---------- menu e barra ---------- */
+const bm=$('.abre-menu'),menu=$('#menu');
+bm.addEventListener('click',()=>{const a=bm.getAttribute('aria-expanded')!=='true';bm.setAttribute('aria-expanded',a);menu.classList.toggle('aberto',a)});
+menu.addEventListener('click',e=>{if(e.target.closest('a')){bm.setAttribute('aria-expanded','false');menu.classList.remove('aberto')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('aberto')){bm.setAttribute('aria-expanded','false');menu.classList.remove('aberto');bm.focus()}});
+const bar=$('#barra');let vTopo=true,vCont=false;
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.target.classList.contains('topo'))vTopo=en.isIntersecting;else vCont=en.isIntersecting});bar.classList.toggle('ver',!vTopo&&!vCont)},{threshold:0});
+io.observe($('.topo'));io.observe($('#contato'));
+
+escolhe('livia');mede();
+})();
+</script>
+</body>
+</html>
