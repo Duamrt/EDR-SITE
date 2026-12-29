@@ -290,7 +290,7 @@
   .edr-card__cta:hover { color: #5cb870; }
   .edr-card__tour { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-bottom: 16px; padding: 10px 16px; background: var(--edr-green); color: #fff; border-radius: 2px; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: background .2s; }
   .edr-card__tour:hover { background: #1a6b35; }
-  .flutua-recolhe :is(.float-wpp,.edr-chat-btn) { opacity: 0 !important; pointer-events: none !important; transition: opacity .2s; }
+  .flutua-recolhe :is(.float-wpp,.edr-chat-btn) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transition: opacity .2s, visibility 0s .2s; }
   .edr-card__tour svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
   .edr-card__tour span { color: #cfe8d5; font-weight: 600; }
   .edr-lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }

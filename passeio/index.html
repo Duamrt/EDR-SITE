@@ -104,6 +104,11 @@ a{color:inherit;text-decoration:none}
 #wpp svg{width:26px;height:26px;fill:currentColor}#wpp span{display:none}
 @media (min-width:760px){#wpp{top:calc(68px + var(--st));width:auto;padding:0 18px 0 14px;display:flex;gap:8px;align-items:center;font-weight:500;font-size:15.5px}#wpp svg{width:22px;height:22px}#wpp span{display:inline}}
 @media (max-height:480px){#wpp{top:calc(68px + var(--st));right:auto;left:calc(14px + var(--sl))}}
+#enviar{right:calc(14px + var(--sr));top:calc(180px + var(--st));width:48px;height:48px;border-radius:24px;display:grid;place-items:center;background:var(--vidro);color:var(--tinta);box-shadow:0 2px 14px rgba(42,37,25,.16)}
+#enviar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#enviar span{display:none}
+@media (min-width:760px){#enviar{top:calc(124px + var(--st));width:auto;padding:0 18px 0 14px;display:flex;gap:8px;align-items:center;font-weight:500;font-size:15.5px}#enviar svg{width:20px;height:20px}#enviar span{display:inline}}
+@media (max-height:480px){#enviar{top:calc(124px + var(--st));right:auto;left:calc(14px + var(--sl))}}
+@media (max-height:480px) and (max-width:599px){#enviar{top:calc(180px + var(--st));left:auto;right:calc(14px + var(--sr))}}
 #casas header a{display:flex;flex:none;border-radius:8px}
 @media (max-height:480px) and (max-width:599px){#som{top:calc(68px + var(--st));right:calc(14px + var(--sr))}#mapa{top:calc(74px + var(--st));left:calc(14px + var(--sl));right:auto}#mapa svg{width:190px}#wpp{top:calc(124px + var(--st));left:auto;right:calc(14px + var(--sr))}}
 #marca{max-width:calc(100% - 150px - var(--sl) - var(--sr))}#marca>span{min-width:0}#nome,#lugar{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -128,6 +133,7 @@ a{color:inherit;text-decoration:none}
   <button id="trocar" class="ui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg>Casas</button>
   <button id="som" class="ui" aria-pressed="true" aria-label="Som do ambiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z"/><path class="onda" d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="mudo" d="m15.6 9.8 4.6 4.4m0-4.4-4.6 4.4"/></svg></button>
   <a id="wpp" class="ui" href="https://wa.me/5587981713987" target="_blank" rel="noopener" aria-label="Falar com a EDR no WhatsApp sobre esta casa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41"/></svg><span>WhatsApp</span></a>
+  <button id="enviar" class="ui" aria-label="Enviar o link desta casa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Enviar esta casa</span></button>
   <button id="mapa" class="ui" aria-label="Abrir a planta da casa"></button>
   <div id="planta" class="sai" aria-label="Planta da casa vista de cima. Toque em um ambiente para entrar nele."><div id="folha"></div><div id="pinos"></div></div>
   <p id="dica" class="ui">Arraste para olhar em volta. Toque no círculo do chão para andar.</p>
@@ -136,10 +142,7 @@ a{color:inherit;text-decoration:none}
   <div id="capa"><p><b></b>Abrindo a casa…</p></div>
 </div>
 <div id="falha" hidden><p>Não consegui abrir a foto 360° desta casa.<br>Confira a internet e tente de novo, ou abra o link no Chrome ou no Safari atualizados.</p><a href="#">Voltar para as casas</a></div>
+<script src="site.js"></script>
 <script src="giro.js"></script>
-<script>
-// WhatsApp com o nome da casa aberta (mesmo numero dos cartoes do site)
-(()=>{const b=document.getElementById('wpp'),nome=document.getElementById('nome');const poe=()=>{const n=nome.textContent.trim();b.href='https://wa.me/5587981713987?text='+encodeURIComponent(n?`Olá! Fiz o passeio 360° da casa ${n} no site da EDR e quero saber mais.`:'Olá! Vim pelo passeio 360° das casas EDR e quero saber mais.')};poe();new MutationObserver(poe).observe(nome,{childList:true,characterData:true,subtree:true});b.addEventListener('click',poe)})();
-</script>
 </body>
 </html>
