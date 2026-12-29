@@ -21,6 +21,10 @@ const AC=self.AudioContext||self.webkitAudioContext;
 if(AC){class Alto extends AC{constructor(...a){super(...a);const g=this.createGain(),c=this.createDynamicsCompressor();g.gain.value=2.5;c.threshold.value=-12;c.knee.value=6;c.ratio.value=10;c.attack.value=.004;c.release.value=.25;g.connect(c);c.connect(super.destination);this.edrAlto=g}get destination(){return this.edrAlto||super.destination}}
  self.AudioContext=Alto;if(self.webkitAudioContext)self.webkitAudioContext=Alto}
 
+// quem tocou no alto-falante na versao anterior pode ter desligado o som sem querer (ele so comecava depois do primeiro toque):
+// limpa essa escolha uma unica vez
+try{if(!localStorage.getItem('edr-som-v2')){if(localStorage.getItem('edr-som')==='nao')localStorage.removeItem('edr-som');localStorage.setItem('edr-som-v2','1')}}catch(_){}
+
 // WhatsApp com o nome da casa aberta (mesmo numero dos cartoes do site)
 const wpp=$('#wpp'),nome=$('#nome'),casaAberta=()=>nome.textContent.trim();
 const poeWpp=()=>{const n=casaAberta();wpp.href='https://wa.me/'+WPP+'?text='+encodeURIComponent(n?`Olá! Fiz o passeio 360° da casa ${n} no site da EDR e quero saber mais.`:'Olá! Vim pelo passeio 360° das casas EDR e quero saber mais.')};
@@ -51,6 +55,9 @@ document.addEventListener('DOMContentLoaded',()=>{const G=self.GIRO;if(!G)return
 
  // iPhone so libera o som em toque completo: acorda tambem no fim do toque e no clique
  for(const k of['touchend','click'])addEventListener(k,()=>G.SOM.acorda(),{capture:true,passive:true});
+ // o alto-falante aparece ligado, mas o som so comeca no primeiro toque: enquanto ainda nao tocou nada,
+ // tocar no alto-falante liga o som em vez de desligar (e salvar "sem som" por engano)
+ addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#som'))return;const s=G.SOM.estado;if(s.quer&&!s.vivo){e.stopPropagation();G.SOM.acorda();G.SOM.busca()}},true);
 
  // com a planta aberta, setas e Enter nao giram nem andam na foto escondida por baixo
  addEventListener('keydown',e=>{if(G.PL.aberta&&e.target===tela&&/^(Arrow(Left|Right|Up|Down)|Enter| )$/.test(e.key))e.stopPropagation()},true);

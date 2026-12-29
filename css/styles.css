@@ -83,6 +83,8 @@ nav.scrolled {
   opacity:0; transition:opacity 0.35s;
 }
 .mobile-menu.open { opacity:1; }
+/* celular deitado: menu rola em vez de cortar itens */
+@media (max-height:560px){ .mobile-menu { justify-content:flex-start; overflow-y:auto; gap:1rem; padding:4.5rem 0 2rem; } .mobile-menu a { font-size:1.15rem; } }
 .mobile-menu a {
   text-decoration:none; font-family:'Fraunces',serif;
   font-size:1.4rem; font-weight:300; color:var(--texto);
