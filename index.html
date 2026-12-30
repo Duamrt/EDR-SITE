@@ -510,7 +510,7 @@ h2 + .lead{margin-top:20px}
     var sec = link.closest('#barra') ? 'barra' : link.closest('#nav') ? 'menu' : link.closest('.rodape') ? 'rodape' : ((link.closest('section[id]') || {}).id || 'outro');
     gtag('event', 'contato_whatsapp', {
       event_category: 'conversao',
-      event_label: link.textContent.trim() || link.getAttribute('aria-label') || 'WhatsApp',
+      event_label: link.textContent.trim() || 'WhatsApp',
       casa: m ? ids[m[1]] : 'nenhuma',
       local: sec,
       transport_type: 'beacon'
@@ -1155,26 +1155,20 @@ function atual(){try{return (JSON.parse(sessionStorage.getItem('edr-d')||'null')
 function casaDoLink(a){var c=a.dataset.casa;if(c)return c;var m=/#([a-z]+)/.exec(a.getAttribute('href')||'');return m&&ORD.indexOf(m[1])>-1?m[1]:''}
 var visor=document.getElementById('visor');
 
-/* modelo visto: de onde veio o interesse e a posição da casa na lista (1 = Afonso ... 5 = Thiago) */
-var avisado=0,origem='',quando=0;
-function viu(c,o){if(ORD.indexOf(c)<0)return;avisado=Date.now();ev('ver_modelo',{casa:c,origem:o,ordem:ordem(c)})}
+/* modelo visto: cada escolha da pessoa conta uma vez, mesmo que a casa já esteja aberta.
+   origem = de onde veio a escolha; ordem = posição da casa na lista (1 = Afonso ... 5 = Thiago) */
+function viu(c,o){if(ORD.indexOf(c)<0)return;ev('ver_modelo',{casa:c,origem:o,ordem:ordem(c)})}
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
   var a=t.closest('[data-ir]');if(a){viu(a.dataset.ir,'topo');return}
   a=t.closest('#lado [data-casa],#lista [data-casa]');if(a){viu(a.dataset.casa,'comparar');return}
   a=t.closest('#quiz [data-ver]');if(a){viu(a.dataset.ver,'quiz');return}
   a=t.closest('#detNomes [role=tab]');if(a){viu(a.dataset.casa,'abas');return}
-  if(t.closest('#quiz [data-q]')){origem='quiz';quando=Date.now()}
 },true);
-document.getElementById('detNomes').addEventListener('keydown',function(e){if(/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key))setTimeout(function(){viu(det(),'abas')},0)});
-/* trocas que não vêm de um clique: link direto (#casa-x), casa trocada dentro do passeio, resposta das perguntas */
-var ultimo='';
-function confere(){var c=det();if(!c||c===ultimo)return;var antes=ultimo;ultimo=c;if(!antes)return;
-  if(Date.now()-avisado<900)return;
-  var o=(Date.now()-quando<1500)?origem:(visor&&visor.classList.contains('ativo'))?'passeio':'outro';viu(c,o)}
-new MutationObserver(confere).observe(document.getElementById('detNomes'),{subtree:true,attributes:true,attributeFilter:['aria-selected']});
-function link(){var m=/^#casa-([a-z]+)$/.exec(location.hash);if(m&&ORD.indexOf(m[1])>-1){origem='link';quando=Date.now();if(!ultimo||ultimo===m[1]){ultimo=m[1];viu(m[1],'link')}}}
-addEventListener('hashchange',link);
-setTimeout(function(){ultimo=det();link()},0);
+document.getElementById('detNomes').addEventListener('keydown',function(e){var i=ORD.indexOf(det()),n=null;
+  if(e.key==='ArrowRight')n=(i+1)%5;else if(e.key==='ArrowLeft')n=(i+4)%5;else if(e.key==='Home')n=0;else if(e.key==='End')n=4;
+  if(n!==null&&i>-1)viu(ORD[n],'abas')},true);
+function link(){var m=/^#casa-([a-z]+)$/.exec(location.hash);if(m)viu(m[1],'link')}
+addEventListener('hashchange',link);link();
 
 /* fachada, por dentro ou planta; e qual cômodo nas fotos */
 document.querySelector('.det-vistas').addEventListener('click',function(e){var b=e.target.closest('[data-vista]');if(b)setTimeout(function(){ev('vista_modelo',{casa:det(),vista:b.dataset.vista})},0)});
@@ -1189,7 +1183,9 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.closest)retur
 
 /* perguntas: só a escolha (sim/não, menor/maior) */
 document.getElementById('quiz').addEventListener('click',function(e){var b=e.target.closest('[data-q]');
-  if(b){ev('quiz_resposta',{pergunta:b.dataset.q==='esc'?'escritorio':'tamanho',resposta:b.getAttribute('aria-pressed')==='true'?'desfez':b.dataset.v});return}
+  if(b){var perg=b.dataset.q==='esc'?'escritorio':'tamanho',resp=b.getAttribute('aria-pressed')==='true'?'desfez':b.dataset.v;
+    setTimeout(function(){var r=document.querySelector('#quizRes [data-ver]'),txt=(document.getElementById('quizRes')||{}).textContent||'';
+      ev('quiz_resposta',{pergunta:perg,resposta:resp,recomendou:r?r.dataset.ver:(txt.trim()?'varias':'nenhuma')})},0);return}
   if(e.target.closest('[data-limpa]'))ev('quiz_resposta',{pergunta:'todas',resposta:'limpar'})},true);
 
 /* financiamento: o envio abre o WhatsApp por fora do clique em link, então conta aqui. Renda e FGTS ficam só na mensagem da pessoa */
@@ -1197,15 +1193,18 @@ document.getElementById('finForm').addEventListener('submit',function(){var c=at
   ev('financiamento_enviado',{casa:c,local:'financiar'});
   ev('contato_whatsapp',{event_category:'conversao',event_label:'Enviar pelo WhatsApp',casa:c,local:'financiar'})},true);
 
+/* à vista = ocupa ao menos 40% da altura da tela, ou 30% da própria seção (seções altas no celular nunca cabem 30% na tela) */
+var DEG=[];for(var k=0;k<=20;k++)DEG.push(k/20);
+function boa(x){var h=x.intersectionRect.height;return x.isIntersecting&&(h>=.4*innerHeight||x.intersectionRatio>=.3)}
 /* seções que a pessoa chegou a ver (uma vez por visita, depois de 1 segundo à vista) */
 if('IntersectionObserver' in window){var timers={},vistas={};
   var io=new IntersectionObserver(function(en){en.forEach(function(x){var id=x.target.id;if(vistas[id])return;
-    if(x.isIntersecting){timers[id]=setTimeout(function(){vistas[id]=1;ev('secao_vista',{secao:id})},1000)}else clearTimeout(timers[id])})},{threshold:.3});
+    if(boa(x)){if(!timers[id])timers[id]=setTimeout(function(){vistas[id]=1;ev('secao_vista',{secao:id})},1000)}else{clearTimeout(timers[id]);timers[id]=0}})},{threshold:DEG});
   ['comparar','casa','quem','financiar','servicos','contato'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}
 
 /* tempo olhando cada casa na seção "Uma por uma" */
 var tempo={},naTela=false;
-if('IntersectionObserver' in window)new IntersectionObserver(function(en){naTela=en[0].isIntersecting},{threshold:.3}).observe(document.getElementById('casa'));
+if('IntersectionObserver' in window)new IntersectionObserver(function(en){naTela=boa(en[en.length-1])},{threshold:DEG}).observe(document.getElementById('casa'));
 setInterval(function(){if(naTela&&document.visibilityState==='visible'){var c=det();if(c)tempo[c]=(tempo[c]||0)+1}},1000);
 function manda(){for(var c in tempo){if(tempo[c]>=3)ev('tempo_modelo',{casa:c,segundos:tempo[c]})}tempo={}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')manda()});

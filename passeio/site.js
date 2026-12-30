@@ -39,7 +39,7 @@ const wpp=$('#wpp'),nome=$('#nome'),casaAberta=()=>nome.textContent.trim();
 const poeWpp=()=>{const n=casaAberta();wpp.href='https://wa.me/'+WPP+'?text='+encodeURIComponent(n?`Olá! Fiz o passeio 360° da casa ${n} no site da EDR e quero saber mais.`:'Olá! Vim pelo passeio 360° das casas EDR e quero saber mais.')};
 poeWpp();new MutationObserver(poeWpp).observe(nome,{childList:true,characterData:true,subtree:true});wpp.addEventListener('click',poeWpp);
 const casaId=()=>{const m=/^#([a-z]+)/.exec(location.hash);return m?m[1]:'nenhuma'};
-wpp.addEventListener('click',()=>mede('contato_whatsapp',{event_category:'conversao',event_label:'WhatsApp do passeio',casa:casaId(),local:'passeio'}));
+wpp.addEventListener('click',()=>mede('contato_whatsapp',{event_category:'conversao',event_label:'WhatsApp',casa:casaId(),local:'passeio'}));
 
 // o resto depende do motor, que carrega logo depois deste arquivo
 document.addEventListener('DOMContentLoaded',()=>{const G=self.GIRO;if(!G)return;
