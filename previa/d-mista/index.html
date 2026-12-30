@@ -468,12 +468,15 @@ h2 + .lead{margin-top:20px}
   .h-visor .visor,.h-visor .visor.ativo{flex:1;aspect-ratio:auto;height:auto;min-height:0}
   .visor-tela img{object-position:62% 60%}
   .visor-ctrl{padding:6px var(--pad) 6px 0}
-  .hero.ativo{grid-template-columns:minmax(0,1fr);grid-template-areas:"visor";height:100svh}
+  .hero.ativo{grid-template-columns:minmax(0,1fr);grid-template-areas:"visor";position:fixed;inset:0;z-index:60;height:auto;min-height:0;max-height:none;background:var(--areia)}
+  body.passeio-on{overflow:hidden}
+  .hero.ativo .h-visor{height:100%;min-width:0}
+  .hero.ativo .visor{min-width:0}
   .hero.ativo .h-txt{display:none}
   /* passeio aberto com o celular deitado: o menu do site sai e Tela cheia / Fechar viram uma coluna estreita à direita */
   body.passeio-on .nav{display:none}
   .hero.ativo .h-visor{flex-direction:row;padding-left:env(safe-area-inset-left)}
-  .hero.ativo .visor-ctrl{order:2;flex-direction:column;justify-content:center;gap:8px;width:calc(88px + env(safe-area-inset-right));padding:8px calc(8px + env(safe-area-inset-right)) 8px 8px}
+  .hero.ativo .visor-ctrl{order:2;flex:none;flex-direction:column;justify-content:center;gap:8px;width:calc(88px + env(safe-area-inset-right));padding:8px calc(8px + env(safe-area-inset-right)) 8px 8px}
   .hero.ativo .visor-ctrl a,.hero.ativo .visor-ctrl button{flex:none;flex-direction:column;justify-content:center;gap:4px;width:100%;min-height:64px;padding:6px 4px;font-size:.8rem;line-height:1.15;text-align:center;white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){
@@ -835,10 +838,13 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-wa]
 /* todo link para o passeio registra que a pessoa entrou */
 document.addEventListener('click',function(e){var a=e.target.closest('a.js-360');if(a&&a.dataset.casa)marca(a.dataset.casa,'passeio')},true);
 
-function atualizaBarra(){var c=est.atual,C=CASAS[c||'livia'];
+var padrao='livia';
+function atualizaBarra(){var c=est.atual,g=c||padrao,C=CASAS[g];
+  if(!C){$('#bRot').textContent='5 casas · 60 a 70 m²';$('#bNome').textContent='Escolha a sua casa';var e0=$('#bEntrar');e0.href=P;delete e0.dataset.casa;e0.setAttribute('aria-label','Entrar no passeio 360° das casas');
+    $('#bWpp').setAttribute('aria-label','Conversar com a EDR no WhatsApp');$('#contWaTxt').textContent='Falar com a EDR no WhatsApp';$('#finCasa').hidden=true;return}
   $('#bRot').textContent=C.cod+' · '+C.m2+' m²';
   $('#bNome').textContent='Casa '+C.nome;
-  var e=$('#bEntrar');e.href=P+(c?'#'+c:'#livia-varanda');e.dataset.casa=c||'livia';e.setAttribute('aria-label','Entrar na casa '+C.nome+' em 360°');
+  var e=$('#bEntrar');e.href=P+(c?'#'+c:'#livia-varanda');e.dataset.casa=g;e.setAttribute('aria-label','Entrar na casa '+C.nome+' em 360°');
   $('#bWpp').setAttribute('aria-label',c?'Conversar sobre a casa '+C.nome+' no WhatsApp':'Conversar com a EDR no WhatsApp');
   $('#contWaTxt').textContent=c?'Conversar sobre a casa '+C.nome:'Falar com a EDR no WhatsApp';
   var fc=$('#finCasa');if(c){fc.hidden=false;fc.innerHTML='A mensagem vai citar a casa que você escolheu: <b>'+C.nome+' ('+C.cod+', '+C.m2+' m²)</b>.'}else fc.hidden=true}
@@ -863,7 +869,8 @@ play.addEventListener('click',function(e){
   var f=document.createElement('iframe');
   f.src=P+'#livia-varanda';f.title='Passeio 360° da casa Lívia';
   f.setAttribute('allow','fullscreen; accelerometer; gyroscope');f.setAttribute('allowfullscreen','');
-  tela.appendChild(f);visor.classList.add('ativo');$('#topo').classList.add('ativo');document.body.classList.add('passeio-on');ctrl.hidden=false;
+  liga(f);tela.appendChild(f);visor.classList.add('ativo');$('#topo').classList.add('ativo');document.body.classList.add('passeio-on');ctrl.hidden=false;
+  abriuDeitado=curto.matches;trava();
   marca('livia','passeio');setCasa('livia');escolhe('livia',false);
   aviso.textContent='Passeio da casa Lívia aberto. Para sair, use o botão Fechar o passeio.';
   if(cel.matches&&innerHeight>500)requestAnimationFrame(function(){rolar(ctrl)});
@@ -872,12 +879,39 @@ play.addEventListener('click',function(e){
 });
 /* "Tela cheia" leva ao cômodo em que a pessoa está dentro do passeio */
 cheia.addEventListener('click',function(){var f=$('iframe',tela);try{var h=f&&f.contentWindow.location.hash;if(h)cheia.href=P+h}catch(e){}});
-$('#visorFechar').addEventListener('click',function(){
-  var f=$('iframe',tela);if(f)f.remove();
+var ronda=null,ultimo='',abriuDeitado=false;
+/* casa em que a pessoa está dentro do passeio. Só age quando o endereço do passeio MUDA,
+   para não desfazer uma casa escolhida no resto da página com o passeio aberto */
+function segue(f){try{var h=f.contentWindow.location.hash;if(!h||h===ultimo)return;ultimo=h;
+  var m=/^#([a-z]+)/.exec(h);if(m&&CASAS[m[1]]){marca(m[1],'passeio');if(m[1]!==est.atual){setCasa(m[1]);escolhe(m[1],false)}}}catch(e){}}
+/* liga o quadro assim que o passeio começa a existir (sem esperar as imagens):
+   links que saem do passeio fecham o passeio, e se o quadro sair do passeio por outro caminho ele fecha na hora */
+function vigia(f){try{var w=f.contentWindow;if(!w||w.__edr)return;
+  if(!/\/passeio\//.test(w.location.pathname)){if(w.location.href!=='about:blank')fecha();return}
+  w.__edr=1;
+  w.addEventListener('pagehide',function(){setTimeout(function(){if(f.isConnected)fecha()},0)});
+  w.document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.getAttribute('href'),w.location.href)}catch(x){return}
+    if(u.origin===location.origin&&!/\/passeio\//.test(u.pathname)){e.preventDefault();e.stopPropagation();fecha()}},true)}catch(e){}}
+function liga(f){ultimo=f.getAttribute('src').replace(/^[^#]*/,'');
+  f.addEventListener('load',function(){vigia(f);segue(f)});
+  clearInterval(ronda);ronda=setInterval(function(){vigia(f);segue(f)},250)}
+function fecha(){
+  var f=$('iframe',tela);clearInterval(ronda);if(f){segue(f);f.remove()}
   visor.classList.remove('ativo');$('#topo').classList.remove('ativo');document.body.classList.remove('passeio-on');ctrl.hidden=true;aviso.textContent='Passeio fechado.';
-  play.focus({preventScroll:true});
-  if(cel.matches)rolar($('#topo'));
-});
+  trava();play.focus({preventScroll:true});
+  if(cel.matches&&innerHeight>500)rolar($('#topo'));
+}
+$('#visorFechar').addEventListener('click',fecha);
+/* celular deitado com o passeio aberto: o passeio cobre a tela, então o resto da página sai do alcance do teclado */
+var curto=matchMedia('(max-height:500px) and (orientation:landscape) and (max-width:1000px)');
+function trava(){var on=visor.classList.contains('ativo')&&curto.matches;
+  $$('#conteudo > section:not(#topo), .rodape, #nav').forEach(function(el){if(on)el.setAttribute('inert','');else el.removeAttribute('inert')});
+  $('#topo .h-txt')&&($('#topo .h-txt').inert=on);if(!on)barraOn()}
+/* girar o celular com o passeio aberto: a página fica onde estava; só quem abriu deitado é levado aos botões ao ficar em pé */
+var deitado=matchMedia('(orientation:landscape)');
+function gira(){trava();if(!visor.classList.contains('ativo'))return;
+  setTimeout(function(){if(abriuDeitado&&!curto.matches&&cel.matches){abriuDeitado=false;ctrl.scrollIntoView({block:'start'})}},250)}
+curto.addEventListener?curto.addEventListener('change',gira):curto.addListener(gira);
 /* miniaturas do topo levam ao detalhe da casa */
 $$('[data-ir]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();abreDetalhe(a.dataset.ir,'fachada')})});
 
@@ -915,6 +949,9 @@ function quiz(){var q=est.quiz,res=$('#quizRes'),alvo=[],txt='';
   else if(q.tam==='maior'){alvo=['thiago'];txt='A maior das cinco: 69,81 m², e a única com depósito.'}
   else if(q.esc==='nao'){alvo=['afonso','clara','cecilia','thiago'];txt=''}
   $$('#lado .col,#lista .faixa').forEach(function(b){b.classList.toggle('combina',alvo.indexOf(b.dataset.casa)>-1)});
+  padrao=alvo.length>1&&alvo.indexOf('livia')<0?null:'livia';
+  if(alvo.length>1&&est.atual&&alvo.indexOf(est.atual)<0){est.atual=null;salva();$$('[data-casa-r]').forEach(function(m){m.classList.remove('sel')});$$('#lado .col,#lista .faixa').forEach(function(b){b.setAttribute('aria-pressed','false')})}
+  atualizaWA();
   if(!alvo.length){res.innerHTML='';return}
   if(alvo.length>1){res.innerHTML='<p>Sem escritório, quatro casas servem: Afonso, Clara, Cecília e Thiago. Responda a segunda pergunta para afinar.</p><div class="acoes"><button type="button" data-limpa>Limpar respostas</button></div>';return}
   var c=alvo[0],C=CASAS[c];
@@ -932,9 +969,10 @@ nomes.addEventListener('click',function(e){var b=e.target.closest('[role=tab]');
 nomes.addEventListener('keydown',function(e){var i=ORDEM.indexOf(est.det),n=null;
   if(e.key==='ArrowRight')n=(i+1)%5;else if(e.key==='ArrowLeft')n=(i+4)%5;else if(e.key==='Home')n=0;else if(e.key==='End')n=4;
   if(n===null)return;e.preventDefault();escolhe(ORDEM[n],true);$('#tab-'+ORDEM[n]).focus()});
-$('.det-vistas').addEventListener('click',function(e){var b=e.target.closest('[data-vista]');if(!b)return;est.vista=b.dataset.vista;est.foto=0;desenha();
+$('.det-vistas').addEventListener('click',function(e){var b=e.target.closest('[data-vista]');if(!b)return;est.vista=b.dataset.vista;est.foto=0;setCasa(est.det);desenha();
   if(est.vista!=='fachada')marca(est.det,est.vista)});
-thumbs.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b){est.foto=+b.dataset.i;desenha()}});
+thumbs.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;var foco=thumbs.contains(document.activeElement);est.foto=+b.dataset.i;setCasa(est.det);desenha();
+  if(foco){var n=thumbs.querySelector('[data-i="'+est.foto+'"]');if(n)n.focus({preventScroll:true})}});
 
 function escolhe(c,usuario){if(!CASAS[c])return;var mudou=c!==est.det;est.det=c;est.foto=0;
   if(usuario)setCasa(c);salva();
