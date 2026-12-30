@@ -700,7 +700,7 @@
 // Botoes flutuantes (WhatsApp e chat) somem enquanto um "Entrar na casa" passa por baixo deles, para o toque nao abrir o atendimento por engano
 (function(){var raiz=document.documentElement,fila=0;function cruza(a,b){return a.left<b.right+8&&b.left<a.right+8&&a.top<b.bottom+8&&b.top<a.bottom+8}
 function confere(){fila=0;var f=[].slice.call(document.querySelectorAll('.float-wpp,.edr-chat-btn')).map(function(e){return e.getBoundingClientRect()}).filter(function(r){return r.width}),bate=false;
-document.querySelectorAll('.edr-card__tour').forEach(function(t){var r=t.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)f.forEach(function(q){if(cruza(r,q))bate=true})});raiz.classList.toggle('flutua-recolhe',bate)}
+document.querySelectorAll('.edr-card__tour,.hero-badge').forEach(function(t){var r=t.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)f.forEach(function(q){if(cruza(r,q))bate=true})});raiz.classList.toggle('flutua-recolhe',bate)}
 function pede(){if(!fila)fila=requestAnimationFrame(confere)}addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);addEventListener('load',pede)})();
 </script>
 
