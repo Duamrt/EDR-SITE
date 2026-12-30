@@ -870,7 +870,7 @@ play.addEventListener('click',function(e){
   f.src=P+'#livia-varanda';f.title='Passeio 360° da casa Lívia';
   f.setAttribute('allow','fullscreen; accelerometer; gyroscope');f.setAttribute('allowfullscreen','');
   liga(f);tela.appendChild(f);visor.classList.add('ativo');$('#topo').classList.add('ativo');document.body.classList.add('passeio-on');ctrl.hidden=false;
-  abriuDeitado=curto.matches;trava();
+  trava();
   marca('livia','passeio');setCasa('livia');escolhe('livia',false);
   aviso.textContent='Passeio da casa Lívia aberto. Para sair, use o botão Fechar o passeio.';
   if(cel.matches&&innerHeight>500)requestAnimationFrame(function(){rolar(ctrl)});
@@ -879,7 +879,7 @@ play.addEventListener('click',function(e){
 });
 /* "Tela cheia" leva ao cômodo em que a pessoa está dentro do passeio */
 cheia.addEventListener('click',function(){var f=$('iframe',tela);try{var h=f&&f.contentWindow.location.hash;if(h)cheia.href=P+h}catch(e){}});
-var ronda=null,ultimo='',abriuDeitado=false;
+var ronda=null,ultimo='';
 /* casa em que a pessoa está dentro do passeio. Só age quando o endereço do passeio MUDA,
    para não desfazer uma casa escolhida no resto da página com o passeio aberto */
 function segue(f){try{var h=f.contentWindow.location.hash;if(!h||h===ultimo)return;ultimo=h;
@@ -896,21 +896,40 @@ function liga(f){ultimo=f.getAttribute('src').replace(/^[^#]*/,'');
   f.addEventListener('load',function(){vigia(f);segue(f)});
   clearInterval(ronda);ronda=setInterval(function(){vigia(f);segue(f)},250)}
 function fecha(){
-  var f=$('iframe',tela);clearInterval(ronda);if(f){segue(f);f.remove()}
+  var f=$('iframe',tela),fixo=curto.matches;clearInterval(ronda);if(f){segue(f);f.remove()}
   visor.classList.remove('ativo');$('#topo').classList.remove('ativo');document.body.classList.remove('passeio-on');ctrl.hidden=true;aviso.textContent='Passeio fechado.';
   trava();play.focus({preventScroll:true});
-  if(cel.matches&&innerHeight>500)rolar($('#topo'));
+  if(fixo)volta(false);else if(cel.matches&&innerHeight>500)rolar($('#topo'));
 }
 $('#visorFechar').addEventListener('click',fecha);
 /* celular deitado com o passeio aberto: o passeio cobre a tela, então o resto da página sai do alcance do teclado */
 var curto=matchMedia('(max-height:500px) and (orientation:landscape) and (max-width:1000px)');
 function trava(){var on=visor.classList.contains('ativo')&&curto.matches;
-  $$('#conteudo > section:not(#topo), .rodape, #nav').forEach(function(el){if(on)el.setAttribute('inert','');else el.removeAttribute('inert')});
+  $$('#conteudo > section:not(#topo), .rodape, #nav, .pular').forEach(function(el){if(on)el.setAttribute('inert','');else el.removeAttribute('inert')});
   $('#topo .h-txt')&&($('#topo .h-txt').inert=on);if(!on)barraOn()}
-/* girar o celular com o passeio aberto: a página fica onde estava; só quem abriu deitado é levado aos botões ao ficar em pé */
-var deitado=matchMedia('(orientation:landscape)');
-function gira(){trava();if(!visor.classList.contains('ativo'))return;
-  setTimeout(function(){if(abriuDeitado&&!curto.matches&&cel.matches){abriuDeitado=false;ctrl.scrollIntoView({block:'start'})}},250)}
+/* lugar de leitura: o trecho da página logo abaixo do menu. Com o passeio deitado na tela toda a página fica parada,
+   então o lugar guardado é o de antes de deitar; ao fechar ou ficar em pé de novo a pessoa volta para ele */
+var ancora=null,segura=0;
+function fixo(){return document.body.classList.contains('passeio-on')&&curto.matches}
+function topoNav(){return nav.getBoundingClientRect().bottom>0?nav.getBoundingClientRect().bottom:0}
+function guarda(){if(fixo()||Date.now()<segura)return;var y=topoNav(),el=null;
+  if($('#topo').getBoundingClientRect().bottom>y+40){ancora={noTopo:true};return}
+  $$('main h2,main h3,main p,main li,main img,main label,main button,.rodape p,.rodape li').some(function(e){var b=e.getBoundingClientRect();if(b.height&&b.top>=y-1&&b.top<innerHeight){el=e;return true}});
+  if(el){var sec=el.closest('section,footer')||el;ancora={el:el,top:el.getBoundingClientRect().top-y,sec:sec,dSec:el.getBoundingClientRect().top-sec.getBoundingClientRect().top,noTopo:false}}}
+var guardaPedido=false;
+addEventListener('scroll',function(){if(guardaPedido)return;guardaPedido=true;requestAnimationFrame(function(){guardaPedido=false;guarda()})},{passive:true});
+/* depois de um giro ou de a barra do navegador aparecer/sumir, guarda de novo o lugar quando a tela assenta */
+var tGuarda=null;function seguraUm(){segura=Date.now()+700;clearTimeout(tGuarda);tGuarda=setTimeout(guarda,760)}
+addEventListener('resize',seguraUm,{passive:true});
+function volta(aberto){var a=ancora;seguraUm();
+  if(a&&!a.noTopo&&!a.el.isConnected&&a.sec.isConnected){var b=a.sec.getBoundingClientRect().top+a.dSec;scrollBy({top:b-topoNav()-Math.min(a.top,Math.max(0,innerHeight-topoNav()-120)),behavior:'instant'});return}
+  if(!a||a.noTopo||!a.el.isConnected){
+    if(aberto){if(cel.matches)ctrl.scrollIntoView({block:'start',behavior:'instant'})}
+    else scrollTo({top:Math.max(0,$('#topo').getBoundingClientRect().top+scrollY-topoNav()),behavior:'instant'});
+    return}
+  var alvo=Math.min(a.top,Math.max(0,innerHeight-topoNav()-120));scrollBy({top:a.el.getBoundingClientRect().top-topoNav()-alvo,behavior:'instant'})}
+/* girar o celular com o passeio aberto: deitado, o passeio ocupa a tela; em pé de novo, a pessoa volta ao lugar onde estava */
+function gira(){trava();if(!visor.classList.contains('ativo')||curto.matches)return;volta(true)}
 curto.addEventListener?curto.addEventListener('change',gira):curto.addListener(gira);
 /* miniaturas do topo levam ao detalhe da casa */
 $$('[data-ir]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();abreDetalhe(a.dataset.ir,'fachada')})});
