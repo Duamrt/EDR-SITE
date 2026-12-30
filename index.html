@@ -29,7 +29,8 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 
 <!-- Preload hero image -->
-<link rel="preload" as="image" href="img/hero-casa.jpg">
+<link rel="preload" as="image" type="image/webp" href="img/capa-livia-v800.webp" imagesrcset="img/capa-livia-v800.webp 800w, passeio/livia/capa-vertical.webp 1440w" imagesizes="50vw" media="(min-width:901px)">
+<link rel="preload" as="image" type="image/webp" href="img/capa-livia-h1280.webp" imagesrcset="img/capa-livia-h1280.webp 1280w, passeio/livia/capa-horizontal.webp 2560w" imagesizes="100vw" media="(max-width:900px)">
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G59WQ0F641"></script>
@@ -183,11 +184,16 @@
     </div>
   </div>
   <div class="hero-right">
-    <img src="img/hero-casa.jpg" alt="Casa Vinícius, projeto residencial de 119m² entregue pela EDR Engenharia em Jupi-PE" width="900" height="1612" fetchpriority="high">
-    <div class="hero-badge">
-      <div class="badge-t">Casa Vinícius · 119m²</div>
-      <div class="badge-s">Entregue em 8 meses</div>
-    </div>
+    <a class="hero-capa" href="passeio/#livia-varanda" aria-label="Entrar na Casa Lívia em 360°, começando pela varanda com pergolado">
+      <picture>
+        <source media="(max-width:900px)" type="image/webp" srcset="img/capa-livia-h1280.webp 1280w, passeio/livia/capa-horizontal.webp 2560w" sizes="100vw" width="2560" height="1280">
+        <img src="img/capa-livia-v800.webp" srcset="img/capa-livia-v800.webp 800w, passeio/livia/capa-vertical.webp 1440w" sizes="50vw" alt="Varanda com pergolado de madeira do modelo Lívia (EDR 68), imagem do projeto" width="1440" height="2560" fetchpriority="high">
+      </picture>
+      <span class="hero-badge">
+        <span class="badge-t">Modelo Lívia · 67,81m²</span>
+        <span class="badge-s">Imagem do projeto · veja em 360°</span>
+      </span>
+    </a>
   </div>
 </section>
 
