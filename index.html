@@ -1,37 +1,497 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="no-js">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EDR Engenharia — Do projeto à entrega das chaves.</title>
-<meta name="description" content="Projetos e gestão de obras residenciais em Jupi-PE. 116 projetos entregues. Do projeto à entrega, cuidamos de cada detalhe.">
-<meta name="theme-color" content="#0a3d18">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EDR Engenharia — Escolha sua casa andando por dentro dela</title>
+<meta name="description" content="Cinco projetos prontos da EDR Engenharia em Jupi-PE: entre na casa em 360°, compare as plantas na mesma escala e converse com a gente pelo WhatsApp.">
 <link rel="canonical" href="https://edreng.com.br/">
-
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="EDR Engenharia — Do projeto à entrega das chaves.">
-<meta property="og:description" content="Projetos e gestão de obras residenciais em Jupi-PE. 116 projetos entregues. Do projeto à entrega, cuidamos de cada detalhe.">
+<meta property="og:title" content="EDR Engenharia — Escolha sua casa andando por dentro dela">
+<meta property="og:description" content="Cinco projetos prontos da EDR Engenharia em Jupi-PE: entre na casa em 360°, compare as plantas na mesma escala e converse com a gente pelo WhatsApp.">
 <meta property="og:image" content="https://edreng.com.br/img/hero-casa.jpg">
 <meta property="og:url" content="https://edreng.com.br/">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="EDR Engenharia">
-
-<!-- Favicon -->
+<meta name="theme-color" content="#f5f0e8">
 <link rel="icon" type="image/png" href="img/logo-edr.png">
 <link rel="apple-touch-icon" href="img/logo-edr.png">
-
-<!-- Fonts (non-blocking) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=DM+Sans:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=DM+Sans:wght@400;500&display=swap"></noscript>
+<!-- Capa nova da Lívia: vertical no computador, versão leve no celular em pé, horizontal no celular deitado -->
+<link rel="preload" as="image" type="image/webp" href="img/capa-livia-v800.webp" imagesrcset="img/capa-livia-v800.webp 800w, passeio/livia/capa-vertical.webp 1440w" imagesizes="55vw" media="(min-width:861px) and (min-height:501px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="img/capa-livia-v800.webp" media="(max-width:599px) and (orientation:portrait)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="img/capa-livia-v800.webp" imagesrcset="img/capa-livia-v800.webp 800w, passeio/livia/capa-vertical.webp 1440w" imagesizes="100vw" media="(min-width:600px) and (max-width:860px) and (orientation:portrait)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="img/capa-livia-h1280.webp" media="(max-height:500px) and (orientation:landscape)" fetchpriority="high">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --verde:#0a3d18; --verde2:#0f5222; --ouro:#c9a84c; --ouro-c:#dfc070; --ouro-t:#755b16;
+  --areia:#f5f0e8; --areia2:#ede7d9; --areia3:#e3dac8; --texto:#2a2519; --cinza:#695f51;
+  --linha:rgba(42,37,25,.14);
+  --pad:clamp(20px,5vw,80px);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --navh:72px;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--navh) + 12px)}
+body{background:var(--areia);color:var(--texto);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.escuro :focus-visible{outline-color:var(--ouro-c)}
+.pular{position:fixed;top:10px;left:10px;z-index:999;background:var(--verde);color:var(--areia);padding:12px 16px;transform:translateY(-200%);text-decoration:none}
+.pular:focus{transform:none}
+.wrap{padding-left:var(--pad);padding-right:var(--pad);max-width:1560px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico-f{fill:currentColor;stroke:none}
 
-<!-- Preload hero image -->
-<link rel="preload" as="image" type="image/webp" href="img/capa-livia-v800.webp" imagesrcset="img/capa-livia-v800.webp 800w, passeio/livia/capa-vertical.webp 1440w" imagesizes="50vw" media="(min-width:901px)">
-<link rel="preload" as="image" type="image/webp" href="img/capa-livia-h1280.webp" imagesrcset="img/capa-livia-h1280.webp 1280w, passeio/livia/capa-horizontal.webp 2560w" imagesizes="100vw" media="(max-width:900px)">
+/* Títulos e texto */
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.08;letter-spacing:-.01em;font-variation-settings:"opsz" 96;text-wrap:balance}
+h2{font-size:clamp(2rem,4vw,3.4rem)}
+h1 em,h2 em{display:block;font-style:italic;color:var(--verde)}
+.escuro h2 em{color:var(--ouro-c)}
+.lead{font-size:1.06rem;color:var(--cinza);max-width:34em}
+h2 + .lead{margin-top:20px}
+.rotulo{display:flex;align-items:center;gap:12px;font-size:.92rem;color:var(--ouro-t);margin-bottom:20px;letter-spacing:.02em}
+.rotulo::before{content:"";width:28px;height:1px;background:var(--ouro)}
+.bloco{padding:clamp(64px,8vw,120px) 0}
+.bloco-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(36px,4vw,56px)}
+.projeto{color:var(--ouro-t)}
 
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:2px;font-weight:500;font-size:.98rem;text-decoration:none;transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn-v{background:var(--verde);color:var(--areia)}
+.btn-v:hover{background:var(--verde2)}
+.btn-l{border:1px solid rgba(42,37,25,.35);color:var(--texto)}
+.btn-l:hover{border-color:var(--verde);color:var(--verde)}
+.link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;color:var(--verde);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:rgba(10,61,24,.35)}
+.link:hover{text-decoration-color:var(--verde)}
+
+/* ============ MENU ============ */
+.nav{position:sticky;top:0;z-index:50;height:var(--navh);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--pad);background:var(--areia);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.rolou{border-bottom-color:var(--linha)}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.marca img{width:42px;height:42px}
+.marca span{font-family:var(--serif);font-size:1.15rem;font-weight:600;letter-spacing:.06em;white-space:nowrap}
+.marca span i{font-style:normal;font-weight:400;color:var(--ouro-t)}
+.nav nav{display:flex;align-items:center;gap:6px}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none}
+.nav-links a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:.95rem;color:var(--texto)}
+.nav-links a:hover{color:var(--verde)}
+.nav-wpp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;background:var(--verde);color:var(--areia)!important;border-radius:2px}
+.nav-wpp:hover{background:var(--verde2)}
+.nav-menu,.nav-wa{display:none;min-width:44px;min-height:44px;align-items:center;justify-content:center;gap:8px;font-size:.95rem;font-weight:500}
+.nav-wa{color:#1e7a3c;text-decoration:none}
+.nav-wa .ico{width:22px;height:22px}
+.nav-menu .barras{display:grid;gap:5px}
+.nav-menu .barras i{display:block;width:20px;height:1.6px;background:currentColor;transition:transform .25s}
+.nav-menu[aria-expanded="true"] .barras i:first-child{transform:translateY(3.3px) rotate(45deg)}
+.nav-menu[aria-expanded="true"] .barras i:last-child{transform:translateY(-3.3px) rotate(-45deg)}
+
+/* ============ TOPO ============ */
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"txt visor" "casas visor";grid-template-rows:1fr auto;height:calc(100svh - var(--navh));min-height:600px;max-height:900px}
+.h-txt{grid-area:txt;align-self:center;padding:clamp(24px,4vh,56px) clamp(24px,4vw,64px) 0 var(--pad)}
+.h-casas{grid-area:casas;padding:24px clamp(24px,4vw,64px) clamp(24px,5vh,56px) var(--pad)}
+.h-visor{grid-area:visor;display:flex;flex-direction:column;min-height:0}
+.hero h1{font-size:clamp(2.5rem,4.6vw,4.7rem);margin-bottom:24px}
+.hero .lead{margin-bottom:30px;max-width:29em}
+.lead-curto{display:none}
+.h-acoes{display:flex;flex-wrap:wrap;gap:12px}
+.h-casas p{font-size:.92rem;color:var(--cinza);margin-bottom:10px}
+.minirua{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;max-width:560px}
+.minirua a{display:block;text-decoration:none;padding-bottom:2px}
+.minirua img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--areia3);border-bottom:2px solid var(--ouro);transition:opacity .2s}
+.minirua b{display:block;font-family:var(--serif);font-weight:400;font-size:1rem;margin-top:8px;line-height:1.2}
+.minirua small{display:block;font-size:.84rem;color:var(--cinza)}
+.minirua a:hover b{color:var(--verde)}
+.minirua a:hover img{opacity:.85}
+
+/* Visor 360° */
+.visor{position:relative;flex:1;min-height:0;background:#d8cfbd;overflow:hidden;isolation:isolate}
+.visor-tela{position:absolute;inset:0}
+.visor-tela picture,.visor-tela img{display:block;width:100%;height:100%}
+.visor-tela img{object-fit:cover;object-position:50% 56%;width:calc(100% + 4px);max-width:none;margin-left:-2px}
+.visor-tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#1d1a15}
+.visor-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;min-height:68px;padding:10px 26px 10px 14px;background:var(--areia);color:var(--verde);text-decoration:none;border-radius:2px;box-shadow:0 10px 40px rgba(20,18,16,.24);transition:transform .25s,box-shadow .25s;width:max-content;max-width:calc(100% - 24px)}
+.visor-play:hover{transform:translate(-50%,-52%);box-shadow:0 14px 48px rgba(20,18,16,.3)}
+.visor-play .roda{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--verde);color:var(--areia)}
+.visor-play .roda .ico{width:24px;height:24px}
+.visor-play b{display:block;font-weight:500;font-size:1.06rem;line-height:1.25}
+.visor-play small{display:block;font-size:.86rem;color:var(--cinza);line-height:1.3}
+.visor-leg{position:absolute;left:0;bottom:0;padding:13px 20px;background:var(--areia);font-size:.88rem;color:var(--texto);max-width:calc(100% - 20px);line-height:1.45}
+.visor-leg b{font-family:var(--serif);font-weight:400;font-size:1.02rem}
+.visor-ctrl{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:10px var(--pad) 10px 0}
+.visor-ctrl p{font-size:.92rem;color:var(--cinza);margin-right:auto;padding-left:24px}
+.visor-ctrl[hidden]{display:none}
+.visor-ctrl a,.visor-ctrl button{display:inline-flex;align-items:center;gap:8px;flex:none;white-space:nowrap;min-height:44px;padding:0 14px;border:1px solid rgba(42,37,25,.3);color:var(--texto);text-decoration:none;font-size:.9rem;font-weight:500;border-radius:2px;background:var(--areia)}
+.visor-ctrl a:hover,.visor-ctrl button:hover{border-color:var(--verde);color:var(--verde)}
+.visor.ativo .visor-play,.visor.ativo .visor-leg,.visor.ativo picture,.visor.ativo img{display:none}
+
+/* ============ COMPARAR (escala) ============ */
+.comparar{background:var(--areia2)}
+.cmp-grade{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px 56px;align-items:start}
+.cmp-tit{grid-row:1 / span 2}
+.cmp-tit h2{font-size:clamp(2rem,3vw,2.7rem)}
+.cmp-tit h2 + p{margin-top:18px;color:var(--cinza)}
+.legv{display:flex;gap:10px;align-items:flex-start;margin-top:22px;font-size:.84rem;line-height:1.45;color:var(--cinza)}
+.legv i{flex:none;width:26px;height:18px;margin-top:1px;border:1px solid var(--linha);background:linear-gradient(90deg,#ece6d9 0 50%,#a99f8c 50%)}
+.escala{margin-top:22px;font-size:.82rem;color:var(--ouro-t)}
+.escala .barra-esc{position:relative;width:calc(5 * var(--m,20px));height:9px;margin:8px 0 22px;border:1px solid var(--ouro-t);border-top:0;background:linear-gradient(90deg,var(--ouro-t) 0 20%,transparent 20% 40%,var(--ouro-t) 40% 60%,transparent 60% 80%,var(--ouro-t) 80%) bottom/100% 3px no-repeat}
+.escala .barra-esc span{position:absolute;top:13px;font-size:.75rem}
+.escala .barra-esc span:last-child{right:-4px}
+
+/* perguntas */
+.quiz{margin-top:30px;padding-top:24px;border-top:1px solid var(--linha)}
+.quiz-t{font-family:var(--serif);font-size:1.2rem;line-height:1.25;margin-bottom:4px}
+.quiz-s{font-size:.88rem;color:var(--cinza);margin-bottom:14px}
+.quiz fieldset{border:0;margin:0 0 14px}
+.quiz legend{font-size:.92rem;font-weight:500;margin-bottom:8px}
+.opc{display:flex;gap:6px;flex-wrap:wrap}
+.opc button{min-height:44px;padding:0 18px;border:1px solid rgba(42,37,25,.3);border-radius:2px;font-size:.93rem;background:var(--areia)}
+.opc button:hover{border-color:var(--verde)}
+.opc button[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:var(--areia)}
+.opc-r label{position:relative;display:block;margin:0!important;font-weight:400!important}
+.opc-r input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opc-r span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid rgba(42,37,25,.3);border-radius:2px;font-size:.93rem;background:var(--areia)}
+.opc-r label:hover span{border-color:var(--verde)}
+.opc-r input:checked + span{background:var(--verde);border-color:var(--verde);color:var(--areia)}
+.opc-r input:focus-visible + span{outline:3px solid var(--verde);outline-offset:3px}
+.quiz-res:empty{display:none}
+.quiz-res{margin-top:6px;padding:16px 18px;background:var(--areia);border-left:3px solid var(--ouro)}
+.quiz-res p{font-size:.95rem;line-height:1.5}
+.quiz-res p b{font-family:var(--serif);font-weight:400;font-size:1.15rem;color:var(--verde)}
+.quiz-res .acoes{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.quiz-res .acoes button{min-height:44px;font-size:.9rem;color:var(--cinza);text-decoration:underline;text-underline-offset:4px}
+
+/* régua de m² */
+.regua{grid-column:2;grid-row:1;padding-bottom:6px;border-bottom:1px solid var(--linha)}
+.r-tit{font-size:.88rem;color:var(--cinza)}
+.r-tit b{font:400 1.1rem var(--serif);color:var(--texto);margin-right:6px}
+.r-eixo{position:relative;height:128px;margin:6px 14px 0}
+.r-eixo::before{content:"";position:absolute;left:0;right:0;top:64px;border-top:1px solid var(--ouro)}
+.r-tk{position:absolute;left:0;right:0;top:59px;height:11px;background:linear-gradient(90deg,var(--ouro) 1px,transparent 1px) 0 0/10% 100% repeat-x;border-right:1px solid var(--ouro)}
+.r-m{position:absolute;left:var(--x);top:0;bottom:0;width:0}
+.r-m i{position:absolute;left:-6px;top:58px;width:12px;height:12px;border-radius:50%;background:var(--areia2);border:1.5px solid var(--ouro-t)}
+.r-m::before{content:"";position:absolute;left:0;width:1px;height:12px;background:var(--ouro-t)}
+.r-m.cima::before{top:44px}.r-m.baixo::before{top:72px}
+.r-m span{position:absolute;white-space:nowrap;transform:translateX(-50%);font-size:.8rem;line-height:1.25;color:var(--cinza);text-align:center}
+.r-m span b{display:block;font:400 1.02rem/1.15 var(--serif);color:var(--texto)}
+.r-m.cima span{bottom:86px}.r-m.baixo span{top:86px}
+.r-m.esq span{transform:translateX(-10px);text-align:left}
+.r-m.dir span{transform:translateX(calc(-100% + 10px));text-align:right}
+.r-m.sel i{background:var(--verde);border-color:var(--verde);box-shadow:0 0 0 4px rgba(15,82,34,.16)}
+.r-m.sel span b{color:var(--verde2);font-style:italic}
+.r-esc{position:relative;height:18px;margin:0 14px;font-size:.76rem;color:var(--ouro-t)}
+.r-esc span{position:absolute;top:0;left:0;white-space:nowrap}
+.r-esc span:nth-child(2){left:50%;transform:translateX(-50%)}
+.r-esc span:nth-child(3){left:auto;right:0}
+
+/* cinco colunas (computador) */
+.lado-a-lado{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;align-items:start}
+.col{position:relative;display:flex;flex-direction:column;text-align:left;padding:10px 10px 14px;margin:-10px;border:1px solid transparent;border-radius:2px;transition:border-color .2s,background .2s}
+.col:hover{border-color:var(--linha)}
+.col[aria-pressed="true"]{border-color:var(--verde2);background:rgba(255,255,255,.35)}
+.col.combina{background:rgba(201,168,76,.12)}
+.col-pl{aspect-ratio:445/1400;display:flex;align-items:flex-end}
+.pw{position:relative;display:block;width:100%}
+.pw img{width:100%;height:auto}
+.veu{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.col .fach{margin-top:12px;aspect-ratio:16/9;overflow:hidden;background:var(--areia3)}
+.col .fach img{width:100%;height:100%;object-fit:cover}
+.col .nm{font:400 1.45rem/1.1 var(--serif);margin-top:14px}
+.col .m2{font-size:.92rem;margin-top:4px;font-weight:500}
+.col .m2 span{color:var(--cinza);font-weight:400}
+.col .am{font-size:.86rem;color:var(--cinza);margin-top:2px;line-height:1.4}
+.col .df{font:italic 300 .92rem/1.35 var(--serif);color:var(--verde2);margin-top:6px}
+.col .ver{margin-top:10px;font-size:.86rem;font-weight:500;color:var(--verde);text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:4px}
+.tag-comb{display:none;position:absolute;top:-12px;left:10px;padding:2px 8px;background:var(--ouro);color:var(--texto);font-size:.75rem;font-weight:500;border-radius:2px;white-space:nowrap}
+.combina .tag-comb{display:block}
+.lista{display:none}
+.so-cel{display:none}
+.cmp-nota{grid-column:2;font-size:.84rem;color:var(--cinza)}
+
+/* ============ DETALHE (uma casa por vez) ============ */
+.det-nomes{display:flex;gap:clamp(16px,3vw,44px);padding:7px 7px 7px;margin:-7px -7px clamp(28px,3vw,40px);background:linear-gradient(var(--linha),var(--linha)) 7px 100%/calc(100% - 14px) 1px no-repeat;overflow-x:auto;scrollbar-width:none}
+.det-nomes::-webkit-scrollbar{display:none}
+.v-nome{position:relative;flex:none;display:flex;flex-direction:column;align-items:flex-start;min-height:44px;padding:4px 0 14px;text-align:left}
+.v-nome b{font:300 clamp(1.35rem,2.3vw,2rem)/1.1 var(--serif);color:var(--cinza);transition:color .2s}
+.v-nome small{font-size:.84rem;color:var(--cinza)}
+.v-nome::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--verde);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.v-nome[aria-selected="true"] b{color:var(--verde);font-style:italic}
+.v-nome[aria-selected="true"]::after{transform:none}
+.v-nome:hover b{color:var(--texto)}
+.det-painel{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(2rem,4vw,4.5rem);transition:opacity .25s}
+.det-painel.troca{opacity:0}
+.det-painel:focus{outline:none}
+.det-vistas{display:inline-flex;background:var(--areia2);padding:3px;margin-bottom:14px}
+.det-vistas button{min-height:44px;padding:0 20px;font-size:.93rem;font-weight:500;border-radius:2px;color:var(--texto)}
+.det-vistas button[aria-pressed="true"]{background:var(--verde);color:var(--areia)}
+.det-quadro{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--areia3)}
+.det-quadro img{width:100%;height:100%;object-fit:cover}
+.det-quadro.planta{background:#eeedea}
+.det-quadro.planta img{object-fit:contain}
+.det-leg{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font-size:.9rem;color:var(--cinza)}
+.det-leg em{font-family:var(--serif);font-style:italic;color:var(--texto);font-size:1.02rem}
+.det-thumbs{display:flex;gap:10px;margin-top:14px;overflow-x:auto;padding:4px 4px 6px;scrollbar-width:thin}
+.det-thumbs[hidden]{display:none}
+.det-thumbs button{flex:none;width:112px;display:flex;flex-direction:column;gap:6px;text-align:left;font-size:.84rem;line-height:1.3;color:var(--cinza);min-height:44px}
+.det-thumbs img{width:112px;height:70px;object-fit:cover;outline:2px solid transparent;outline-offset:2px}
+.det-thumbs button[aria-pressed="true"] img{outline-color:var(--verde)}
+.det-thumbs button[aria-pressed="true"]{color:var(--texto);font-weight:500}
+.det-cod{font-size:.9rem;color:var(--ouro-t);letter-spacing:.02em}
+.det-ficha h3{font-size:clamp(2.2rem,3.4vw,3.1rem);margin:8px 0 16px}
+.det-ficha h3 em{font-style:italic;color:var(--verde)}
+.det-frase{color:var(--cinza);margin-bottom:24px}
+.det-dados{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--linha);margin-bottom:28px}
+.det-dados div{padding:14px 0;border-bottom:1px solid var(--linha)}
+.det-dados div:nth-child(odd){padding-right:16px}
+.det-dados dt{font-size:.8rem;color:var(--cinza)}
+.det-dados dd{font-family:var(--serif);font-size:1.25rem;line-height:1.25}
+.det-acoes{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.det-acoes .btn{white-space:normal;text-align:center}
+.det-nota{margin-top:22px;font-size:.84rem;color:var(--cinza)}
+
+/* ============ FINANCIAMENTO ============ */
+.financiar{background:var(--areia2)}
+.fin-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.fin-grade .lead + .lead{margin-top:14px}
+.fin-form{background:var(--areia);padding:clamp(24px,3vw,40px);border-top:3px solid var(--ouro)}
+.fin-form label,.fin-form legend{display:block;font-weight:500;font-size:.95rem;margin-bottom:8px}
+.fin-form fieldset{border:0;margin:0 0 22px}
+.campo{display:flex;align-items:center;border:1px solid var(--cinza);border-radius:2px;background:#fffdf8;margin-bottom:6px}
+.campo span{padding:0 0 0 14px;color:var(--cinza)}
+.campo input{flex:1;min-width:0;min-height:50px;padding:0 14px 0 8px;border:0;background:none;font-size:1.05rem}
+.campo input:focus{outline:none}
+.campo:focus-within{outline:3px solid var(--verde);outline-offset:2px}
+.ajuda{font-size:.84rem;color:var(--cinza);margin-bottom:22px}
+.fin-casa{font-size:.9rem;color:var(--cinza);margin-bottom:18px}
+.fin-casa b{color:var(--texto);font-weight:500}
+.fin-form .btn{width:100%}
+.fin-priv{margin-top:14px;font-size:.84rem;color:var(--cinza)}
+
+/* ============ QUEM SOMOS ============ */
+.quem-grade{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.quem-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%}
+.quem-foto figcaption{margin-top:10px;font-size:.88rem;color:var(--cinza)}
+.quem-foto figcaption b{font-family:var(--serif);font-weight:400;color:var(--texto);font-size:1rem}
+.quem-txt p{color:var(--cinza);margin-top:16px;max-width:36em}
+.quem-txt p strong{color:var(--texto);font-weight:500}
+.socios{display:flex;gap:40px;flex-wrap:wrap;margin-top:28px;padding-top:22px;border-top:1px solid var(--linha)}
+.socios h3{font-size:1.25rem;font-weight:400}
+.socios p{margin:2px 0 0!important;font-size:.9rem}
+.numeros{display:flex;gap:clamp(24px,4vw,56px);flex-wrap:wrap;margin-top:32px}
+.numeros div{font-size:.9rem;color:var(--cinza)}
+.numeros b{display:block;font:300 2.6rem/1 var(--serif);color:var(--verde);margin-bottom:6px}
+.depos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(48px,6vw,80px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--linha)}
+.depos blockquote p{font:300 1.18rem/1.5 var(--serif);color:var(--texto)}
+.depos blockquote p::before{content:"“";color:var(--ouro);margin-right:2px}
+.depos blockquote p::after{content:"”";color:var(--ouro)}
+.depos figcaption{margin-top:12px;font-size:.88rem;color:var(--cinza)}
+.depos figcaption b{color:var(--texto);font-weight:500}
+
+/* ============ SERVIÇOS ============ */
+.servicos{border-top:1px solid var(--linha)}
+.serv-lista{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);counter-reset:s}
+.serv-lista li{padding:24px 0 28px;border-top:1px solid var(--linha);counter-increment:s}
+.serv-lista li::before{content:"0" counter(s);display:block;font-size:.8rem;color:var(--ouro-t);margin-bottom:10px;letter-spacing:.06em}
+.serv-lista h3{font-size:1.4rem;font-weight:400;margin-bottom:8px}
+.serv-lista p{font-size:.95rem;color:var(--cinza)}
+
+/* ============ CONTATO + RODAPÉ ============ */
+.contato{background:var(--verde);color:var(--areia)}
+.contato .lead{color:rgba(245,240,232,.82)}
+.cont-grade{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.cont-acao{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:30px}
+.cont-acao .btn{white-space:normal;text-align:center;max-width:100%;padding-top:10px;padding-bottom:10px}
+.btn-c{background:var(--areia);color:var(--verde)}
+.btn-c:hover{background:#fff}
+.cont-tel{font-size:1rem;color:rgba(245,240,232,.85);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.cont-pontos{list-style:none}
+.cont-pontos li{padding:16px 0;border-top:1px solid rgba(245,240,232,.18)}
+.cont-pontos b{display:block;font-family:var(--serif);font-weight:400;font-size:1.15rem;color:var(--ouro-c)}
+.cont-pontos span{font-size:.93rem;color:rgba(245,240,232,.78)}
+.rodape{background:#072e12;color:rgba(245,240,232,.78);font-size:.9rem;padding:clamp(48px,6vw,72px) 0 28px}
+.rod-grade{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+.rod-grade img{width:52px;height:52px;margin-bottom:16px}
+.rod-frase{font-family:var(--serif);font-style:italic;font-weight:300;font-size:1.05rem;color:var(--areia);max-width:24em;margin-bottom:14px}
+.rod-h{font-family:var(--sans);font-weight:500;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro-c);margin-bottom:10px}
+.rodape ul{list-style:none}
+.rodape li a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none}
+.rodape li a:hover{color:var(--areia);text-decoration:underline}
+.rodape address{font-style:normal}
+.rod-base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(245,240,232,.14);font-size:.84rem}
+.rod-base b{color:var(--ouro-c);font-weight:500}
+
+/* Barra fixa do celular */
+.barra{display:none}
+
+/* ============ RESPONSIVO ============ */
+@media (max-width:1365px){
+  .visor-ctrl p{display:none}
+}
+@media (max-width:1180px){
+  .nav-links li:not(:last-child){display:none}
+  .nav-menu{display:inline-flex}
+  .nav.aberto .nav-links{display:flex;position:fixed;top:var(--navh);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad) 24px;background:var(--areia);border-bottom:1px solid var(--linha);box-shadow:0 20px 40px rgba(42,37,25,.08);max-height:calc(100svh - var(--navh));overflow:auto}
+  .nav.aberto .nav-links li{display:block!important}
+  .nav.aberto .nav-links a{font-family:var(--serif);font-size:1.3rem;min-height:52px;border-bottom:1px solid var(--linha)}
+  .nav.aberto .nav-wpp{justify-content:center;margin-top:16px;font-family:var(--sans)!important;font-size:1rem!important;border-bottom:0!important}
+  .cmp-grade{grid-template-columns:minmax(0,1fr)}
+  .cmp-tit{grid-row:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}
+  .cmp-tit .quiz{grid-column:2;grid-row:1 / span 5;margin-top:0;padding-top:0;border-top:0}
+  .regua,.lado-a-lado,.cmp-nota{grid-column:1}
+  .regua{grid-row:auto}.lado-a-lado{grid-row:auto}
+}
+@media (min-width:861px) and (max-height:820px){
+  .hero h1{font-size:clamp(2.3rem,4vw,3.9rem);margin-bottom:18px}
+  .hero .lead{margin-bottom:22px}
+  .minirua{max-width:470px}
+  .h-casas{padding-top:18px}
+}
+@media (max-width:959px){
+  .lado-a-lado{display:none}
+  .so-pc{display:none}.so-cel{display:inline}
+  .regua{padding:16px 0 0;border-top:1px solid var(--linha);border-bottom:0}
+  .r-eixo{margin:4px 10px 0}
+  .r-esc{margin:0 10px}
+  .lista{display:block;margin:0;padding:0;list-style:none;border-top:1px solid var(--linha)}
+  .lista li{border-bottom:1px solid var(--linha)}
+  .faixa{position:relative;display:block;width:100%;padding:16px 0 14px;text-align:left}
+  .faixa .l1{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .faixa .nm{font:400 1.4rem/1.1 var(--serif)}
+  .faixa .m2{font-weight:500;font-size:.95rem;white-space:nowrap}
+  .faixa .pl-h{display:block;margin:8px 0 6px}
+  .faixa .pl-h.cec .pw{width:95.5%}
+  .faixa .l3{display:flex;justify-content:space-between;gap:12px;font-size:.88rem;color:var(--cinza);line-height:1.4}
+  .faixa .l3 i{font-family:var(--serif);font-weight:300;color:var(--verde2);text-align:right}
+  .faixa[aria-pressed="true"] .nm{color:var(--verde2);font-style:italic}
+  .faixa.combina{background:rgba(201,168,76,.12);box-shadow:-12px 0 0 rgba(201,168,76,.12),12px 0 0 rgba(201,168,76,.12)}
+  .faixa .tag-comb{position:static;display:none;margin-left:10px;vertical-align:middle}
+  .faixa.combina .tag-comb{display:inline-block}
+}
+@media (max-width:860px){
+  :root{--navh:64px}
+  html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .nav{gap:8px}
+  .nav-links{display:none}
+  .nav-wa{display:inline-flex}
+
+  .hero{display:block;height:auto;min-height:0;max-height:none}
+  .h-txt{padding:clamp(18px,4vh,32px) var(--pad) 20px}
+  .h-local{margin-bottom:14px}
+  .hero h1{font-size:clamp(2rem,8.6vw,2.9rem);margin-bottom:12px}
+  .hero .lead{margin-bottom:0;font-size:1rem}
+  .h-acoes{display:none}
+  .visor{flex:none;aspect-ratio:4/3.5}
+  .visor-tela img{object-position:50% 62%}
+  .visor-play{min-height:60px;padding:8px 20px 8px 10px;gap:12px}
+  .visor-play .roda{width:40px;height:40px}
+  .visor-play b{font-size:1rem}
+  .visor-play small{font-size:.82rem}
+  .visor-leg{top:0;bottom:auto;padding:7px 12px;font-size:.8rem}
+  .visor-leg b{font-size:.92rem}
+  .leg-x{display:none}
+  .h-visor .visor.ativo{aspect-ratio:auto;height:76svh;min-height:420px}
+  .visor-ctrl{justify-content:space-between;padding:0 var(--pad) 10px}
+  .visor-ctrl p{display:none}
+  .visor-ctrl a,.visor-ctrl button{flex:1;justify-content:center;font-size:.95rem}
+  .h-casas{padding:24px var(--pad) 8px}
+  .minirua{max-width:none;gap:8px}
+  .minirua b{font-size:.92rem}
+  .minirua small{font-size:.78rem}
+
+  .bloco-cab,.cmp-tit,.fin-grade,.quem-grade,.cont-grade,.depos{grid-template-columns:minmax(0,1fr)}
+  .cmp-tit .quiz{grid-column:auto;grid-row:auto;margin-top:26px;padding-top:22px;border-top:1px solid var(--linha)}
+  .det-painel{grid-template-columns:minmax(0,1fr);gap:24px}
+  .det-vistas{display:flex}
+  .det-vistas button{flex:1 1 0;padding:0 8px}
+  .det-quadro{aspect-ratio:4/3;margin:0 calc(-1 * var(--pad))}
+  .det-quadro.planta{aspect-ratio:auto;height:250px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  .det-quadro.planta img{height:100%;width:auto;max-width:none;margin:0 auto}
+  .det-ficha h3{font-size:2.1rem}
+  .det-nomes{gap:14px}
+  .v-nome b{font-size:1.18rem}
+  .v-nome small{font-size:.74rem}
+  .numeros{gap:22px}
+  .numeros b{font-size:2rem}
+  .det-acoes .btn{width:100%}
+  .serv-lista{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rod-grade{grid-template-columns:1fr 1fr}
+  .rod-grade > div:first-child{grid-column:1 / -1}
+  .quem-foto{max-width:420px}
+
+  .barra{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(245,240,232,.98);border-top:1px solid var(--linha);box-shadow:0 -8px 30px rgba(42,37,25,.08);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
+  .barra.on{transform:none;visibility:visible;transition:transform .3s,visibility 0s}
+  .barra-casa{flex:1;min-width:0;line-height:1.2}
+  .barra-casa small{display:block;font-size:.8rem;color:var(--cinza)}
+  .barra-casa b{font-family:var(--serif);font-weight:400;font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .barra a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 14px;border-radius:2px;text-decoration:none;font-weight:500;font-size:.93rem}
+  .barra-entrar{background:var(--verde);color:var(--areia)}
+  .barra-wpp{border:1px solid rgba(42,37,25,.3)}
+}
+@media (max-width:560px){
+  .serv-lista,.rod-grade{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){
+  .menu-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .barra-wpp{width:48px;padding:0!important}
+  .barra-wpp span{display:none}
+  .barra-wpp .ico{width:22px;height:22px;color:#1e7a3c}
+  .minirua small{display:none}
+}
+@media (max-width:360px){
+  .marca img{width:34px;height:34px}
+  .marca span{font-size:.95rem}
+  .lead-longo{display:none}.lead-curto{display:inline}
+  .hero h1{font-size:1.95rem}
+  .visor{aspect-ratio:16/12}
+  .visor-play{min-height:54px}
+  .visor-play small{display:none}
+  .visor-leg b,.visor-leg .leg-sep{display:none}
+  .visor-leg .projeto{display:inline-block}
+  .visor-leg .projeto::first-letter{text-transform:uppercase}
+  .barra a{padding:0 12px}
+  .det-vistas button{font-size:.86rem}
+  .det-nomes{gap:9px}
+  .v-nome b{font-size:1.04rem}
+  .v-nome small{font-size:.7rem}
+}
+/* Celular deitado: texto e visor lado a lado, o botão de entrar na primeira tela */
+@media (max-height:500px) and (orientation:landscape) and (max-width:1000px){
+  .hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"txt visor";grid-template-rows:1fr;height:calc(100svh - var(--navh));min-height:280px}
+  .h-txt{padding:14px 20px 14px var(--pad)}
+  .h-local{display:none}
+  .hero h1{font-size:1.75rem;margin-bottom:10px}
+  .hero .lead{font-size:.92rem}
+  .lead-longo{display:none}.lead-curto{display:inline}
+  .h-casas{display:none}
+  .h-visor .visor,.h-visor .visor.ativo{flex:1;aspect-ratio:auto;height:auto;min-height:0}
+  .visor-tela img{object-position:62% 60%}
+  .visor-ctrl{padding:6px var(--pad) 6px 0}
+  .hero.ativo{grid-template-columns:minmax(0,1fr);grid-template-areas:"visor";position:fixed;inset:0;z-index:60;height:auto;min-height:0;max-height:none;background:var(--areia)}
+  body.passeio-on{overflow:hidden}
+  .hero.ativo .h-visor{height:100%;min-width:0}
+  .hero.ativo .visor{min-width:0}
+  .hero.ativo .h-txt{display:none}
+  /* passeio aberto com o celular deitado: o menu do site sai e Tela cheia / Fechar viram uma coluna estreita à direita */
+  body.passeio-on .nav{display:none}
+  .hero.ativo .h-visor{flex-direction:row;padding-left:env(safe-area-inset-left)}
+  .hero.ativo .visor-ctrl{order:2;flex:none;flex-direction:column;justify-content:center;gap:8px;width:calc(88px + env(safe-area-inset-right));padding:8px calc(8px + env(safe-area-inset-right)) 8px 8px}
+  .hero.ativo .visor-ctrl a,.hero.ativo .visor-ctrl button{flex:none;flex-direction:column;justify-content:center;gap:4px;width:100%;min-height:64px;padding:6px 4px;font-size:.8rem;line-height:1.15;text-align:center;white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G59WQ0F641"></script>
 <script>
@@ -49,9 +509,6 @@
     });
   });
 </script>
-
-<!-- CSS -->
-<link rel="stylesheet" href="css/styles.css">
 
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -94,635 +551,586 @@
 </script>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-
-<!-- SVG Symbols (reusable icons) -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-  <symbol id="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-  </symbol>
-  <symbol id="icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
-  </symbol>
-  <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-    <polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
-  </symbol>
-  <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-  </symbol>
-  <symbol id="icon-ruler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-    <path d="M21 3H3v18h18V3zM3 9h6M3 15h6"/>
-  </symbol>
-  <symbol id="icon-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-    <path d="M2 4v16"/><path d="M22 4v16"/><path d="M2 12h20"/><path d="M2 20h20"/><path d="M6 12V8a2 2 0 012-2h8a2 2 0 012 2v4"/>
-  </symbol>
-  <symbol id="icon-droplet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-    <path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
-  </symbol>
-  <symbol id="icon-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-    <path d="M5 17h14M5 17a2 2 0 01-2-2V9a2 2 0 012-2h1l2-3h8l2 3h1a2 2 0 012 2v6a2 2 0 01-2 2M7 17a2 2 0 100 4 2 2 0 000-4zm10 0a2 2 0 100 4 2 2 0 000-4z"/>
-  </symbol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wpp" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41z"/></symbol>
+  <symbol id="i-360" viewBox="0 0 24 24"><path d="M19.5 12.5a7.5 7.5 0 1 1-2.2-5.8"/><path d="M19.6 3.8v3.6H16"/><circle cx="12" cy="12" r="1.6"/></symbol>
+  <symbol id="i-tela" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3.5 11.2L12 4l8.5 7.2V20h-17z"/></symbol>
+  <symbol id="i-planta" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 11h7V4M11 15v5M15 11h5"/></symbol>
 </svg>
 
-<!-- NAV -->
-<nav id="nav" role="navigation" aria-label="Menu principal">
-  <a href="/" class="nav-logo" aria-label="EDR Engenharia — Página inicial">
-    <img src="img/logo-edr-preto.svg" alt="Logo EDR Engenharia" class="nav-logo-img">
-    <span class="nav-nome">EDR<span> Engenharia</span></span>
+<!-- ================= MENU ================= -->
+<header class="nav" id="nav">
+  <a class="marca" href="#topo" aria-label="EDR Engenharia — início">
+    <img src="img/logo-edr-preto.svg" alt="" width="42" height="42">
+    <span>EDR <i>Engenharia</i></span>
   </a>
-  <div class="nav-links">
-    <a href="#sobre">A Empresa</a>
-    <a href="#servicos">Serviços</a>
-    <a href="#portfolio">Portfólio</a>
-    <a href="#mcmv">MCMV</a>
-    <a href="https://wa.me/5587981713987" class="nav-wpp" target="_blank" rel="noopener" aria-label="Falar agora no WhatsApp">
-      <svg width="14" height="14" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-      Falar Agora
-    </a>
-  </div>
-  <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu de navegação">
-  <a href="#sobre">A Empresa</a>
-  <a href="#servicos">Serviços</a>
-  <a href="#portfolio">Portfólio</a>
-  <a href="#depoimentos">Depoimentos</a>
-  <a href="#mcmv">MCMV</a>
-  <a href="https://wa.me/5587981713987" class="nav-wpp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-    <svg width="14" height="14" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-    Falar Agora
-  </a>
-</div>
+  <nav aria-label="Menu principal">
+    <a class="nav-wa" data-wa="geral" href="https://wa.me/5587981713987" target="_blank" rel="noopener" aria-label="Conversar com a EDR no WhatsApp"><svg class="ico ico-f" aria-hidden="true"><use href="#i-wpp"/></svg></a>
+    <button class="nav-menu" id="navMenu" type="button" aria-expanded="false" aria-controls="navLinks"><span class="barras" aria-hidden="true"><i></i><i></i></span><span class="menu-txt">Menu</span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#comparar">Comparar</a></li>
+      <li><a href="#casa">As casas</a></li>
+      <li><a href="#financiar">Financiamento</a></li>
+      <li><a href="#quem">Quem somos</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li><a class="nav-wpp" data-wa="geral" href="https://wa.me/5587981713987" target="_blank" rel="noopener"><svg class="ico ico-f" aria-hidden="true"><use href="#i-wpp"/></svg>WhatsApp</a></li>
+    </ul>
+  </nav>
+</header>
 
 <main id="conteudo">
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-left">
-    <div class="hero-tag">
-      <div class="hero-tag-dot" aria-hidden="true"></div>
-      <span class="hero-tag-txt">Jupi — Pernambuco · Engenharia Civil</span>
+<!-- ================= 1. TOPO: texto + passeio 360° que abre aqui mesmo ================= -->
+<section class="hero" id="topo" aria-labelledby="h1">
+  <div class="h-txt">
+    <p class="rotulo h-local">Jupi, Pernambuco</p>
+    <h1 id="h1">Escolha sua casa <em>andando por dentro dela.</em></h1>
+    <p class="lead"><span class="lead-longo">Cinco projetos prontos da EDR, de 60 a 70&nbsp;m², todos com garagem. Entre na casa aqui mesmo, olhe em volta e passe de um cômodo para o outro.</span><span class="lead-curto">Cinco projetos prontos, de 60 a 70&nbsp;m², todos com garagem.</span></p>
+    <div class="h-acoes">
+      <a class="btn btn-v" href="#comparar">Comparar as cinco casas</a>
+      <a class="btn btn-l" data-wa="geral" href="https://wa.me/5587981713987" target="_blank" rel="noopener"><svg class="ico ico-f" aria-hidden="true"><use href="#i-wpp"/></svg>Conversar com a EDR</a>
     </div>
-    <h1 class="hero-title">
-      <span class="l1">Sua casa própria</span>
-      <span class="l2">do zero,</span>
-      <span class="l3">sem dor de cabeça.</span>
-    </h1>
-    <p class="hero-frase">Cuidamos de tudo — projeto, obra e documentação — pra você só se preocupar em escolher a cor da parede.</p>
-    <p class="hero-autor">116 projetos entregues em Jupi-PE</p>
-    <div class="hero-btns">
-      <a href="https://wa.me/5587981713987?text=Olá!%20Vim%20pelo%20site%20da%20EDR%20e%20quero%20um%20orçamento." class="btn-v" target="_blank" rel="noopener">
-        <svg width="15" height="15" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-        Quero um Orçamento
+  </div>
+
+  <div class="h-visor">
+    <div class="visor-ctrl" id="visorCtrl" hidden>
+      <p>Arraste dentro da imagem para olhar em volta.</p>
+      <a id="visorTelaCheia" href="passeio/#livia-varanda"><svg class="ico" aria-hidden="true"><use href="#i-tela"/></svg>Tela cheia</a>
+      <button type="button" id="visorFechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span>Fechar<span class="leg-x"> o passeio</span></span></button>
+    </div>
+    <div class="visor" id="visor">
+      <div class="visor-tela" id="visorTela">
+        <picture>
+          <source media="(max-height:500px) and (orientation:landscape)" type="image/webp" srcset="img/capa-livia-h1280.webp" width="1280" height="640">
+          <source media="(min-width:861px)" type="image/webp" srcset="img/capa-livia-v800.webp 800w, passeio/livia/capa-vertical.webp 1440w" sizes="55vw" width="1440" height="2560">
+          <source media="(min-width:600px)" type="image/webp" srcset="img/capa-livia-v800.webp 800w, passeio/livia/capa-vertical.webp 1440w" sizes="100vw" width="1440" height="2560">
+          <img src="img/capa-livia-v800.webp" width="800" height="1422" fetchpriority="high" alt="Varanda com pergolado de madeira e duas poltronas da casa Lívia (EDR 68), imagem do projeto">
+        </picture>
+      </div>
+      <a class="visor-play" id="visorPlay" href="passeio/#livia-varanda" data-casa="livia">
+        <span class="roda" aria-hidden="true"><svg class="ico"><use href="#i-360"/></svg></span>
+        <span><b>Entrar na casa Lívia</b><small>passeio 360°, aqui mesmo</small></span>
       </a>
-      <a href="#portfolio" class="btn-o">Ver Obras →</a>
+      <p class="visor-leg"><b>Varanda da casa Lívia</b><span class="leg-x"> · EDR 68 · 67,81&nbsp;m²</span><span class="leg-sep"> · </span><span class="projeto">imagem do projeto</span></p>
     </div>
+    <p class="sr" id="visorAviso" aria-live="polite"></p>
   </div>
-  <div class="hero-right">
-    <a class="hero-capa" href="passeio/#livia-varanda" aria-label="Modelo Lívia, 67,81 m², imagem do projeto: entrar em 360° pela varanda com pergolado">
-      <picture>
-        <source media="(max-width:900px)" type="image/webp" srcset="img/capa-livia-h1280.webp 1280w, passeio/livia/capa-horizontal.webp 2560w" sizes="100vw" width="2560" height="1280">
-        <img src="img/capa-livia-v800.webp" srcset="img/capa-livia-v800.webp 800w, passeio/livia/capa-vertical.webp 1440w" sizes="50vw" alt="Varanda com pergolado de madeira do modelo Lívia (EDR 68), imagem do projeto" width="1440" height="2560" fetchpriority="high">
-      </picture>
-      <span class="hero-badge">
-        <span class="badge-t">Modelo Lívia · 67,81m²</span>
-        <span class="badge-s">Imagem do projeto · veja em 360°</span>
-      </span>
-    </a>
+
+  <div class="h-casas">
+    <p>As cinco casas, da menor para a maior:</p>
+    <ul class="minirua" aria-label="As cinco casas da EDR">
+      <li><a href="#casa" data-ir="afonso"><img src="img/casas/mini-afonso.webp" width="240" height="150" alt=""><b>Afonso</b><small>60,20 m²</small></a></li>
+      <li><a href="#casa" data-ir="clara"><img src="img/casas/mini-clara.webp" width="240" height="150" alt=""><b>Clara</b><small>60,97 m²</small></a></li>
+      <li><a href="#casa" data-ir="cecilia"><img src="img/casas/mini-cecilia.webp" width="240" height="150" alt=""><b>Cecília</b><small>64,85 m²</small></a></li>
+      <li><a href="#casa" data-ir="livia"><img src="img/casas/mini-livia.webp" width="240" height="150" alt=""><b>Lívia</b><small>67,81 m²</small></a></li>
+      <li><a href="#casa" data-ir="thiago"><img src="img/casas/mini-thiago.webp" width="240" height="150" alt=""><b>Thiago</b><small>69,81 m²</small></a></li>
+    </ul>
   </div>
 </section>
 
-<!-- NÚMEROS -->
-<div class="section-nums" role="region" aria-label="Números da EDR">
-  <div class="num-item reveal"><div class="num-n" data-target="116">116</div><div class="num-l">Projetos Entregues</div></div>
-  <div class="num-item reveal d1"><div class="num-n" data-target="25">25</div><div class="num-l">Casas Concluídas</div></div>
-  <div class="num-item reveal d2"><div class="num-n" data-target="5" data-suffix="+">5+</div><div class="num-l">Anos no Mercado</div></div>
-</div>
-
-<!-- MANIFESTO -->
-<section class="section-manifesto">
-  <blockquote class="manifesto-txt reveal">
-    Você sonha com a casa.<br>
-    A gente cuida de <em>todo o resto</em> —<br>
-    do projeto à entrega das chaves.
-  </blockquote>
-  <div class="manifesto-by reveal d1">EDR Engenharia · Jupi, PE</div>
-  <div class="manifesto-bg" aria-hidden="true">EDR</div>
-</section>
-
-<!-- SOBRE -->
-<section class="section-sobre" id="sobre">
-  <div class="sobre-fotos reveal">
-    <img class="sf-a" src="img/hero-casa.jpg" alt="Casa entregue pela EDR Engenharia — fachada residencial em Jupi-PE" loading="lazy" width="600" height="480">
-    <img class="sf-b" src="img/portfolio-cecilia.jpg" alt="Casa Cecília entregue pela EDR Engenharia em Jupi-PE" loading="lazy" width="400" height="320">
-  </div>
-  <div>
-    <p class="sobre-label reveal">Quem somos</p>
-    <h2 class="sobre-title reveal d1">Uma empresa de <em>gente real</em><br>construindo sonhos reais.</h2>
-    <p class="sobre-txt reveal d2">A EDR nasceu da vontade de fazer engenharia diferente — com presença, cuidado e a honestidade de quem trata cada obra como se fosse a da própria família. Somos um casal que une vida e trabalho pra entregar o que outros não entregam: <strong>tranquilidade de verdade</strong> durante toda a construção.</p>
-    <p class="sobre-txt reveal d2">Cada detalhe previsto antes de virar problema. Cada custo controlado antes de estourar. Cada prazo levado a sério porque sabemos o quanto você esperou por esse momento.</p>
-    <div class="sobre-nomes reveal d3">
-      <div class="nome-i"><h3 style="font-family:'Fraunces',serif;font-size:1rem;font-weight:400;margin-bottom:0.2rem">Elyda Renatyelle</h3><p>Engenheira Responsável</p></div>
-      <div class="nome-i"><h3 style="font-family:'Fraunces',serif;font-size:1rem;font-weight:400;margin-bottom:0.2rem">Duam Rodrigues</h3><p>Gestão &amp; Operações</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVIÇOS -->
-<section class="section-servicos" id="servicos">
-  <div class="sec-h">
-    <div class="reveal">
-      <p class="sec-label">O que fazemos</p>
-      <h2 class="sec-title">Serviços que cobrem<br><em>cada etapa</em></h2>
-    </div>
-    <p class="sec-sub reveal d2">Do projeto no papel à chave na sua mão — sem terceirizar o cuidado.</p>
-  </div>
-  <div class="servicos-grid">
-    <div class="s-card reveal"><div class="s-num" aria-hidden="true">01</div><h3 class="s-nome">Projeto Residencial</h3><p class="s-desc">Projeto completo e legal, pronto para aprovação na prefeitura e execução — sem surpresas na documentação.</p></div>
-    <div class="s-card reveal d1"><div class="s-num" aria-hidden="true">02</div><h3 class="s-nome">Gestão de Obras</h3><p class="s-desc">Presença técnica em campo para evitar erros, controlar qualidade e garantir que cada etapa siga o planejado.</p></div>
-    <div class="s-card reveal d2"><div class="s-num" aria-hidden="true">03</div><h3 class="s-nome">Controle de Custos</h3><p class="s-desc">Orçamento detalhado e atualizado. Você sabe exatamente onde está cada real da sua obra, sempre.</p></div>
-    <div class="s-card reveal"><div class="s-num" aria-hidden="true">04</div><h3 class="s-nome">Relatórios Técnicos</h3><p class="s-desc">Documentação clara para clientes, bancos e financiamentos — relatórios que aprovam e que você entende.</p></div>
-    <div class="s-card reveal d1"><div class="s-num" aria-hidden="true">05</div><h3 class="s-nome">Aprovações e ARTs</h3><p class="s-desc">Cuidamos de toda a burocracia técnica — ART, aprovações e documentos — para você não perder tempo.</p></div>
-    <div class="s-card reveal d2"><div class="s-num" aria-hidden="true">06</div><h3 class="s-nome">Consultoria Direta</h3><p class="s-desc">Acesso direto à engenheira responsável. Dúvidas respondidas de verdade, por quem conhece sua obra.</p></div>
-  </div>
-</section>
-
-<style>
-  :root {
-    --edr-green: #0a3d18; --edr-green2: #5cb870;
-    --edr-black: #080808; --edr-card: #161b16;
-    --edr-border: rgba(255,255,255,0.07);
-    --edr-text: #e8e8e2; --edr-muted: #a7aaa2;
-    --edr-accent: #5cb870;
-  }
-  .edr-portfolio { background: var(--edr-black); padding: 90px 0 100px; font-family: 'Barlow', sans-serif; overflow: hidden; }
-  .edr-portfolio__inner { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
-  .edr-portfolio__label { display: inline-flex; align-items: center; gap: 8px; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--edr-green2); margin-bottom: 16px; }
-  .edr-portfolio__label::before { content: ''; display: block; width: 28px; height: 1px; background: var(--edr-green2); }
-  .edr-portfolio__title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(36px, 5vw, 58px); font-weight: 900; line-height: 1; color: var(--edr-text); text-transform: uppercase; margin: 0 0 14px; }
-  .edr-portfolio__title span { color: var(--edr-green2); }
-  .edr-portfolio__sub { font-size: 15px; font-weight: 300; color: var(--edr-muted); max-width: 480px; line-height: 1.6; }
-  .edr-portfolio__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
-  .edr-card--destaque { grid-column: span 2; }
-  .edr-card { background: var(--edr-card); border: 1px solid var(--edr-border); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .25s, transform .25s; }
-  .edr-card:hover { border-color: rgba(42,122,59,0.4); transform: translateY(-3px); }
-  .edr-card__img { position: relative; overflow: hidden; background: #0d120d; }
-  .edr-card--destaque .edr-card__img { height: 280px; }
-  .edr-card:not(.edr-card--destaque) .edr-card__img { height: 200px; }
-  .edr-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.88); transition: filter .3s, transform .4s; }
-  .edr-card:hover .edr-card__img img { filter: brightness(.95); transform: scale(1.03); }
-  .edr-card__img::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: linear-gradient(transparent, var(--edr-card)); pointer-events: none; }
-
-  .edr-card__badge { position: absolute; top: 12px; left: 12px; font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; background: rgba(10,61,24,.85); color: #a8d5b4; border: 1px solid rgba(42,122,59,.35); padding: 3px 8px; border-radius: 2px; z-index: 2; }
-  .edr-card__exec { position: absolute; top: 12px; right: 12px; font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; background: rgba(180,120,0,.8); color: #ffd87a; border: 1px solid rgba(255,200,80,.25); padding: 3px 8px; border-radius: 2px; }
-  .edr-card__body { padding: 22px 24px 24px; flex: 1; display: flex; flex-direction: column; }
-  .edr-card__code { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--edr-accent); margin-bottom: 4px; }
-  .edr-card__name { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 900; text-transform: uppercase; color: var(--edr-text); line-height: 1; margin-bottom: 14px; }
-  .edr-card--destaque .edr-card__name { font-size: 36px; }
-  .edr-card__specs { display: flex; gap: 20px; margin-bottom: 16px; }
-  .edr-spec__val { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: var(--edr-text); line-height: 1; }
-  .edr-spec__lbl { font-size: 10px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--edr-muted); }
-  .edr-card__footer { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--edr-border); margin-top: auto; }
-  .edr-card__status--ok { color: #5cb870; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-  .edr-card__status--exec { color: #e0a843; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-  .edr-card__cta { display: inline-flex; align-items: center; min-height: 44px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #a8d5b4; text-decoration: none; }
-  .edr-card__planta { min-height: 44px; background: none; border: 1px solid rgba(168,213,180,0.45); color: #a8d5b4; font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; border-radius: 2px; cursor: pointer; transition: all .2s; }
-  .edr-card__planta:hover { background: rgba(42,122,59,0.15); border-color: rgba(42,122,59,0.5); }
-  .edr-card__cta:hover { color: #5cb870; }
-  .edr-card__tour { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-bottom: 16px; padding: 10px 16px; background: var(--edr-green); color: #fff; border-radius: 2px; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: background .2s; }
-  .edr-card__tour:hover { background: #1a6b35; }
-  .flutua-recolhe :is(.float-wpp,.edr-chat-btn) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transition: opacity .2s, visibility 0s .2s; }
-  .edr-card__tour svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-  .edr-card__tour span { color: #cfe8d5; font-weight: 600; }
-  .edr-lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
-  .edr-lightbox.open { opacity: 1; visibility: visible; }
-  .edr-lightbox__close { position: absolute; top: 16px; right: 20px; width:48px; height:48px; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.35); border-radius:50%; color: #fff; font-size: 32px; cursor: pointer; z-index: 2; line-height: 1; }
-  .edr-lightbox__title { color: #e8e8e2; font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; }
-  .edr-lightbox__img { max-width: 92vw; max-height: 78vh; border-radius: 4px; object-fit: contain; }
-  .edr-portfolio__cta { margin-top: 52px; text-align: center; }
-  .edr-portfolio__cta p { font-size: 14px; font-weight: 300; color: var(--edr-muted); margin-bottom: 20px; }
-  .edr-btn { display: inline-flex; align-items: center; gap: 10px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--edr-green); padding: 14px 32px; border-radius: 2px; text-decoration: none; transition: background .2s; }
-  .edr-btn:hover { background: var(--edr-green2); }
-  @media (max-width: 900px) { .edr-portfolio__grid { grid-template-columns: 1fr 1fr; } .edr-card--destaque { grid-column: span 2; } }
-  @media (max-width: 580px) { .edr-portfolio__grid { grid-template-columns: 1fr; } .edr-card--destaque { grid-column: span 1; } .edr-card--destaque .edr-card__img { height: 220px; } }
-</style>
-
-<!-- PORTFÓLIO -->
-<section class="edr-portfolio" id="portfolio">
-  <div class="edr-portfolio__inner">
-    <div class="edr-portfolio__header">
-      <p class="edr-portfolio__label">Nossos Modelos</p>
-      <h2 class="edr-portfolio__title">Cada entrega é<br><span>um sonho realizado.</span></h2>
-      <p class="edr-portfolio__sub">Conheça nossos modelos de projeto — referências do nosso padrão construtivo em Jupi-PE.</p>
-    </div>
-    <div class="edr-portfolio__grid">
-
-      <!-- CECÍLIA -->
-      <div class="edr-card edr-card--destaque">
-        <div class="edr-card__img">
-          <img src="img/portfolio-cecilia.jpg" alt="Modelo Cecília — EDR 65, 64,85m², Jupi-PE" loading="lazy" onclick="abrirPlanta(this.src,'Modelo Cecília — EDR 65')" style="cursor:zoom-in;">
-          <span class="edr-card__badge">Projeto Modelo</span>
-        </div>
-        <div class="edr-card__body">
-          <div class="edr-card__code">EDR 65</div>
-          <div class="edr-card__name">Modelo Cecília</div>
-          <div class="edr-card__specs">
-            <div class="edr-spec"><div class="edr-spec__val">64,85<sup>m²</sup></div><div class="edr-spec__lbl">Área</div></div>
-            <div class="edr-spec"><div class="edr-spec__val">2</div><div class="edr-spec__lbl">Quartos</div></div>
-            <div class="edr-spec"><div class="edr-spec__val">1</div><div class="edr-spec__lbl">Banheiro</div></div>
-          </div>
-          <a href="passeio/#cecilia" class="edr-card__tour" aria-label="Entrar na casa Cecília em foto 360 graus"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg>Entrar na casa <span>· 360°</span></a>
-          <div class="edr-card__footer">
-            <span class="edr-card__status--ok">✓ Entregue</span>
-            <button class="edr-card__planta" onclick="abrirPlanta('img/planta-cecilia.jpg','Modelo Cecília — EDR 65')">Ver planta</button>
-            <a href="https://wa.me/5587981713987?text=Quero%20saber%20mais%20sobre%20o%20modelo%20Cecília%20(EDR%2065)." class="edr-card__cta" target="_blank" rel="noopener">Orçamento →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- AFONSO -->
-      <div class="edr-card">
-        <div class="edr-card__img">
-          <img src="img/portfolio-afonso.jpg" alt="Modelo Afonso — EDR 60, 60,20m², Jupi-PE" loading="lazy" onclick="abrirPlanta(this.src,'Modelo Afonso — EDR 60')" style="cursor:zoom-in;">
-          <span class="edr-card__badge">Projeto Modelo</span>
-        </div>
-        <div class="edr-card__body">
-          <div class="edr-card__code">EDR 60</div>
-          <div class="edr-card__name">Modelo Afonso</div>
-          <div class="edr-card__specs">
-            <div class="edr-spec"><div class="edr-spec__val">60,20<sup>m²</sup></div><div class="edr-spec__lbl">Área</div></div>
-            <div class="edr-spec"><div class="edr-spec__val">2</div><div class="edr-spec__lbl">Quartos</div></div>
-          </div>
-          <a href="passeio/#afonso" class="edr-card__tour" aria-label="Entrar na casa Afonso em foto 360 graus"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg>Entrar na casa <span>· 360°</span></a>
-          <div class="edr-card__footer">
-            <span class="edr-card__status--ok">✓ Entregue</span>
-            <button class="edr-card__planta" onclick="abrirPlanta('img/planta-afonso.jpg','Modelo Afonso — EDR 60')">Ver planta</button>
-            <a href="https://wa.me/5587981713987?text=Quero%20saber%20mais%20sobre%20o%20modelo%20Afonso%20(EDR%2060)." class="edr-card__cta" target="_blank" rel="noopener">Orçamento →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- THIAGO -->
-      <div class="edr-card">
-        <div class="edr-card__img">
-          <img src="img/portfolio-thiago.jpg" alt="Modelo Thiago — EDR 70, 69,81m², Jupi-PE" loading="lazy" onclick="abrirPlanta(this.src,'Modelo Thiago — EDR 70')" style="cursor:zoom-in;">
-          <span class="edr-card__badge">Projeto Modelo</span>
-        </div>
-        <div class="edr-card__body">
-          <div class="edr-card__code">EDR 70</div>
-          <div class="edr-card__name">Modelo Thiago</div>
-          <div class="edr-card__specs">
-            <div class="edr-spec"><div class="edr-spec__val">69,81<sup>m²</sup></div><div class="edr-spec__lbl">Área</div></div>
-            <div class="edr-spec"><div class="edr-spec__val">2</div><div class="edr-spec__lbl">Quartos</div></div>
-          </div>
-          <a href="passeio/#thiago" class="edr-card__tour" aria-label="Entrar na casa Thiago em foto 360 graus"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg>Entrar na casa <span>· 360°</span></a>
-          <div class="edr-card__footer">
-            <span class="edr-card__status--ok">✓ Entregue</span>
-            <button class="edr-card__planta" onclick="abrirPlanta('img/planta-thiago.jpg','Modelo Thiago — EDR 70')">Ver planta</button>
-            <a href="https://wa.me/5587981713987?text=Quero%20saber%20mais%20sobre%20o%20modelo%20Thiago%20(EDR%2070)." class="edr-card__cta" target="_blank" rel="noopener">Orçamento →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- LÍVIA -->
-      <div class="edr-card">
-        <div class="edr-card__img">
-          <img src="img/portfolio-livia.jpg" alt="Modelo Lívia — EDR 68, 67,81m², Jupi-PE" loading="lazy" onclick="abrirPlanta(this.src,'Modelo Lívia — EDR 68')" style="cursor:zoom-in;">
-          <span class="edr-card__badge">Projeto Modelo</span>
-        </div>
-        <div class="edr-card__body">
-          <div class="edr-card__code">EDR 68</div>
-          <div class="edr-card__name">Modelo Lívia</div>
-          <div class="edr-card__specs">
-            <div class="edr-spec"><div class="edr-spec__val">67,81<sup>m²</sup></div><div class="edr-spec__lbl">Área</div></div>
-            <div class="edr-spec"><div class="edr-spec__val">2</div><div class="edr-spec__lbl">Quartos</div></div>
-            <div class="edr-spec"><div class="edr-spec__val">1</div><div class="edr-spec__lbl">Escritório</div></div>
-          </div>
-          <a href="passeio/#livia" class="edr-card__tour" aria-label="Entrar na casa Lívia em foto 360 graus"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg>Entrar na casa <span>· 360°</span></a>
-          <div class="edr-card__footer">
-            <span class="edr-card__status--ok">✓ Entregue</span>
-            <button class="edr-card__planta" onclick="abrirPlanta('img/planta-livia.jpg','Modelo Lívia — EDR 68')">Ver planta</button>
-            <a href="https://wa.me/5587981713987?text=Quero%20saber%20mais%20sobre%20o%20modelo%20Lívia%20(EDR%2068)." class="edr-card__cta" target="_blank" rel="noopener">Orçamento →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- CLARA -->
-      <div class="edr-card">
-        <div class="edr-card__img">
-          <img src="img/portfolio-clara.jpg" alt="Modelo Clara — EDR 61, 60,97m², Jupi-PE" loading="lazy" onclick="abrirPlanta(this.src,'Modelo Clara — EDR 61')" style="cursor:zoom-in;">
-          <span class="edr-card__badge">Projeto Modelo</span>
-        </div>
-        <div class="edr-card__body">
-          <div class="edr-card__code">EDR 61</div>
-          <div class="edr-card__name">Modelo Clara</div>
-          <div class="edr-card__specs">
-            <div class="edr-spec"><div class="edr-spec__val">60,97<sup>m²</sup></div><div class="edr-spec__lbl">Área</div></div>
-            <div class="edr-spec"><div class="edr-spec__val">2</div><div class="edr-spec__lbl">Quartos</div></div>
-          </div>
-          <a href="passeio/#clara" class="edr-card__tour" aria-label="Entrar na casa Clara em foto 360 graus"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg>Entrar na casa <span>· 360°</span></a>
-          <div class="edr-card__footer">
-            <span class="edr-card__status--ok">✓ Entregue</span>
-            <button class="edr-card__planta" onclick="abrirPlanta('img/planta-clara.jpg','Modelo Clara — EDR 61')">Ver planta</button>
-            <a href="https://wa.me/5587981713987?text=Quero%20saber%20mais%20sobre%20o%20modelo%20Clara%20(EDR%2061)." class="edr-card__cta" target="_blank" rel="noopener">Orçamento →</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-    <div class="edr-portfolio__cta">
-      <p>Quer um projeto assim? A gente cuida de tudo — do projeto à entrega das chaves.</p>
-      <a href="https://wa.me/5587981713987?text=Olá!%20Quero%20conhecer%20os%20modelos%20EDR." class="edr-btn" target="_blank" rel="noopener">Falar com a EDR →</a>
-    </div>
-  </div>
-</section>
-
-
-<!-- DEPOIMENTOS -->
-<section class="section-depo" id="depoimentos">
-  <div class="reveal">
-    <p class="sec-label">O que nossos clientes dizem</p>
-    <h2 class="sec-title">Palavras de quem<br><em>viveu a experiência.</em></h2>
-  </div>
-  <div class="depo-grid">
-    <div class="depo-card reveal d1">
-      <span class="depo-aspas" aria-hidden="true">"</span>
-      <blockquote class="depo-txt">Vocês são muito competentes, planejam cada detalhe, tudo com muita responsabilidade e dedicação. Estamos muito felizes e realizados. Indico de olhos fechados.</blockquote>
-      <div class="depo-autor">
-        <div class="depo-dot" aria-hidden="true"></div>
+<!-- ================= 2. COMPARAR: as cinco plantas na mesma escala ================= -->
+<section class="bloco comparar" id="comparar" aria-labelledby="cmp-t">
+  <div class="wrap">
+    <div class="cmp-grade" id="casas">
+      <div class="cmp-tit">
         <div>
-          <div class="depo-nome">Marcos Vinícius</div>
-          <div class="depo-role">Casa 119m² · Jupi, PE</div>
+          <p class="rotulo">Comparar</p>
+          <h2 id="cmp-t">As cinco casas, <em>na mesma escala.</em></h2>
+          <p>As plantas estão com a mesma régua, da menor para a maior. Assim dá para ver de verdade quanto uma casa é maior que a outra. Toque numa casa para ver os detalhes.</p>
+          <p class="legv"><i aria-hidden="true"></i><span>Em destaque, os cômodos de dentro da casa. Mais claro: garagem e áreas de fora. A frente da casa fica <span class="so-pc">embaixo</span><span class="so-cel">à esquerda</span>.</span></p>
+          <div class="escala" aria-hidden="true">Escala gráfica<div class="barra-esc"><span>0</span><span>5 m</span></div></div>
+        </div>
+        <div class="quiz" id="quiz">
+          <p class="quiz-t">Duas perguntas rápidas</p>
+          <p class="quiz-s">Se quiser ajuda, a gente destaca a casa que combina com você.</p>
+          <fieldset>
+            <legend>Precisa de um escritório em casa?</legend>
+            <div class="opc"><button type="button" data-q="esc" data-v="sim" aria-pressed="false">Sim</button><button type="button" data-q="esc" data-v="nao" aria-pressed="false">Não</button></div>
+          </fieldset>
+          <fieldset>
+            <legend>Prefere a casa menor ou a maior?</legend>
+            <div class="opc"><button type="button" data-q="tam" data-v="menor" aria-pressed="false">A menor</button><button type="button" data-q="tam" data-v="maior" aria-pressed="false">A maior</button></div>
+          </fieldset>
+          <div class="quiz-res" id="quizRes" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="regua" id="regua">
+        <p class="r-tit"><b>Área de cada casa</b>a régua vai de 60 a 70 m²</p>
+        <div class="r-eixo" id="rEixo" aria-hidden="true"><div class="r-tk"></div></div>
+        <div class="r-esc" aria-hidden="true"><span>60 m²</span><span>65 m²</span><span>70 m²</span></div>
+        <p class="sr" id="rSr"></p>
+      </div>
+      <div class="lado-a-lado" id="lado" role="group" aria-label="Escolher uma casa para ver os detalhes"></div>
+      <ul class="lista" id="lista" aria-label="Escolher uma casa para ver os detalhes"></ul>
+      <p class="cmp-nota">Plantas, fachadas e fotos desta página são imagens do projeto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. DETALHE: uma casa de cada vez ================= -->
+<section class="bloco det" id="casa" aria-labelledby="det-t">
+  <div class="wrap">
+    <div class="bloco-cab">
+      <div>
+        <p class="rotulo">Uma por uma</p>
+        <h2 id="det-t">Cada casa <em>por fora, por dentro e na planta.</em></h2>
+      </div>
+      <p class="lead">Escolha um nome. Todas têm dois quartos e garagem; cada uma tem um jeito próprio de morar.</p>
+    </div>
+    <div class="det-nomes" role="tablist" aria-label="Casas" id="detNomes"></div>
+    <div class="det-painel" id="detPainel" role="tabpanel" tabindex="-1">
+      <div class="det-midia">
+        <div class="det-vistas" role="group" aria-label="O que ver">
+          <button type="button" data-vista="fachada" aria-pressed="true">Fachada</button>
+          <button type="button" data-vista="dentro" aria-pressed="false">Por dentro</button>
+          <button type="button" data-vista="planta" aria-pressed="false">Planta</button>
+        </div>
+        <figure>
+          <div class="det-quadro" id="detQuadro"><img id="detImg" src="img/casas/fachada-livia-1200.webp" width="1200" height="669" alt="Fachada da casa Lívia, imagem do projeto" loading="lazy"></div>
+          <figcaption class="det-leg"><span id="detLeg"></span><a class="link js-360" id="detLink" href="passeio/#livia-fachada">Abrir em 360°</a></figcaption>
+        </figure>
+        <div class="det-thumbs" id="detThumbs" hidden></div>
+      </div>
+      <div class="det-ficha">
+        <p class="det-cod" id="detCod"></p>
+        <h3 id="detTitulo"></h3>
+        <p class="det-frase" id="detFrase"></p>
+        <dl class="det-dados" id="detDados"></dl>
+        <div class="det-acoes">
+          <a class="btn btn-v js-360" id="det360" href="passeio/#livia"><svg class="ico" aria-hidden="true"><use href="#i-360"/></svg><span id="det360Txt">Entrar na casa em 360°</span></a>
+          <a class="btn btn-l" id="detWa" data-wa="casa" href="https://wa.me/5587981713987" target="_blank" rel="noopener"><svg class="ico ico-f" aria-hidden="true"><use href="#i-wpp"/></svg><span id="detWaTxt">Conversar sobre esta casa</span></a>
+        </div>
+        <p class="det-nota">As imagens são do projeto, não fotos de casa pronta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. FINANCIAMENTO: só coleta e manda ao WhatsApp ================= -->
+<section class="bloco financiar" id="financiar" aria-labelledby="fin-t">
+  <div class="wrap fin-grade">
+    <div>
+      <p class="rotulo">Financiamento</p>
+      <h2 id="fin-t">Para falar de financiamento, <em>comece por dois dados.</em></h2>
+      <p class="lead">Aqui não tem simulador nem valor de parcela. Cada caso depende da renda da família, do FGTS e da análise do banco, que é quem aprova o crédito.</p>
+      <p class="lead">Conte esses dois dados e a conversa continua no WhatsApp, com uma pessoa da EDR.</p>
+    </div>
+    <form class="fin-form" id="finForm" novalidate>
+      <label for="finRenda">Renda da família por mês, mais ou menos</label>
+      <div class="campo"><span aria-hidden="true">R$</span><input id="finRenda" name="renda" type="text" inputmode="numeric" autocomplete="off" aria-describedby="finAjuda"></div>
+      <p class="ajuda" id="finAjuda">Pode ser um valor aproximado. Se não souber, deixe em branco.</p>
+      <fieldset>
+        <legend>Tem FGTS?</legend>
+        <div class="opc opc-r">
+          <label><input type="radio" name="fgts" value="sim"><span>Sim</span></label>
+          <label><input type="radio" name="fgts" value="não"><span>Não</span></label>
+          <label><input type="radio" name="fgts" value="não sei"><span>Não sei</span></label>
+        </div>
+      </fieldset>
+      <p class="fin-casa" id="finCasa" hidden></p>
+      <button class="btn btn-v" type="submit"><svg class="ico ico-f" aria-hidden="true"><use href="#i-wpp"/></svg>Enviar pelo WhatsApp</button>
+      <p class="fin-priv">Nada fica gravado no site: as respostas vão só na mensagem que você mesmo envia.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= 5. QUEM SOMOS ================= -->
+<section class="bloco quem" id="quem" aria-labelledby="quem-t">
+  <div class="wrap">
+    <div class="quem-grade">
+      <figure class="quem-foto">
+        <img src="img/casas/casa-vinicius-700.webp" width="700" height="1254" loading="lazy" alt="Casa Vinícius, fachada com palmeira e garagem, obra entregue pela EDR em Jupi-PE">
+        <figcaption><b>Casa Vinícius</b> · 119&nbsp;m² · obra entregue pela EDR em Jupi</figcaption>
+      </figure>
+      <div class="quem-txt">
+        <p class="rotulo">Quem somos</p>
+        <h2 id="quem-t">Uma empresa de <em>gente real.</em></h2>
+        <p>A EDR nasceu da vontade de fazer engenharia diferente — com presença, cuidado e a honestidade de quem trata cada obra como se fosse a da própria família. Somos um casal que une vida e trabalho pra entregar o que outros não entregam: <strong>tranquilidade de verdade</strong> durante toda a construção.</p>
+        <p>Cada detalhe previsto antes de virar problema. Cada custo controlado antes de estourar. Cada prazo levado a sério porque sabemos o quanto você esperou por esse momento.</p>
+        <div class="socios">
+          <div><h3>Elyda Renatyelle</h3><p>Engenheira responsável</p></div>
+          <div><h3>Duam Rodrigues</h3><p>Gestão e operações</p></div>
+        </div>
+        <div class="numeros">
+          <div><b>116</b>projetos entregues</div>
+          <div><b>25</b>casas concluídas</div>
+          <div><b>5+</b>anos no mercado</div>
         </div>
       </div>
     </div>
-    <div class="depo-card reveal d2">
-      <span class="depo-aspas" aria-hidden="true">"</span>
-      <blockquote class="depo-txt">Quero expressar minha imensa gratidão a esses profissionais incríveis que transformaram minha casa com tanto capricho, dedicação e talento. Além do excelente trabalho que realizaram — cheio de ideias maravilhosas e bom gosto —, encontrei pessoas especiais, que quero levar para a vida. É raro encontrar profissionais que trabalham com tanto amor, cuidado e respeito como vocês. Cada detalhe da reforma reflete não só competência, mas também coração. Muito obrigada por tudo!</blockquote>
-      <div class="depo-autor">
-        <div class="depo-dot" aria-hidden="true"></div>
-        <div>
-          <div class="depo-nome">Alessandra Andrade</div>
-          <div class="depo-role">Reforma residencial · Jupi, PE</div>
-        </div>
+    <div class="depos">
+      <figure>
+        <blockquote><p>Vocês são muito competentes, planejam cada detalhe, tudo com muita responsabilidade e dedicação. Estamos muito felizes e realizados. Indico de olhos fechados.</p></blockquote>
+        <figcaption><b>Marcos Vinícius</b> · Casa 119&nbsp;m² · Jupi, PE</figcaption>
+      </figure>
+      <figure>
+        <blockquote><p>Quero expressar minha imensa gratidão a esses profissionais incríveis que transformaram minha casa com tanto capricho, dedicação e talento. Além do excelente trabalho que realizaram — cheio de ideias maravilhosas e bom gosto —, encontrei pessoas especiais, que quero levar para a vida. É raro encontrar profissionais que trabalham com tanto amor, cuidado e respeito como vocês. Cada detalhe da reforma reflete não só competência, mas também coração. Muito obrigada por tudo!</p></blockquote>
+        <figcaption><b>Alessandra Andrade</b> · Reforma residencial · Jupi, PE</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. SERVIÇOS ================= -->
+<section class="bloco servicos" id="servicos" aria-labelledby="serv-t">
+  <div class="wrap">
+    <div class="bloco-cab">
+      <div>
+        <p class="rotulo">O que fazemos</p>
+        <h2 id="serv-t">Do projeto <em>à entrega das chaves.</em></h2>
+      </div>
+      <p class="lead">Do projeto no papel à chave na sua mão — sem terceirizar o cuidado.</p>
+    </div>
+    <ol class="serv-lista">
+      <li><h3>Projeto residencial</h3><p>Projeto completo e legal, pronto para aprovação na prefeitura e execução — sem surpresas na documentação.</p></li>
+      <li><h3>Gestão de obras</h3><p>Presença técnica em campo para evitar erros, controlar qualidade e garantir que cada etapa siga o planejado.</p></li>
+      <li><h3>Controle de custos</h3><p>Orçamento detalhado e atualizado. Você sabe exatamente onde está cada real da sua obra, sempre.</p></li>
+      <li><h3>Relatórios técnicos</h3><p>Documentação clara para clientes, bancos e financiamentos — relatórios que aprovam e que você entende.</p></li>
+      <li><h3>Aprovações e ARTs</h3><p>Cuidamos de toda a burocracia técnica — ART, aprovações e documentos — para você não perder tempo.</p></li>
+      <li><h3>Consultoria direta</h3><p>Acesso direto à engenheira responsável. Dúvidas respondidas de verdade, por quem conhece sua obra.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 7. CONTATO ================= -->
+<section class="bloco contato escuro" id="contato" aria-labelledby="cont-t">
+  <div class="wrap cont-grade">
+    <div>
+      <p class="rotulo" style="color:var(--ouro-c)">Vamos conversar</p>
+      <h2 id="cont-t">Pronto para começar <em>a sua casa?</em></h2>
+      <p class="lead">Uma conversa no WhatsApp já é o primeiro passo. A gente entende sua situação e te diz exatamente como a EDR pode ajudar — sem enrolação.</p>
+      <div class="cont-acao">
+        <a class="btn btn-c" data-wa="geral" id="contWa" href="https://wa.me/5587981713987" target="_blank" rel="noopener"><svg class="ico ico-f" aria-hidden="true"><use href="#i-wpp"/></svg><span id="contWaTxt">Falar com a EDR no WhatsApp</span></a>
+        <a class="cont-tel" href="tel:+5587981713987">(87) 9 8171-3987</a>
       </div>
     </div>
+    <ul class="cont-pontos">
+      <li><b>Atendimento humano, sempre</b><span>Quando você precisar, Elyda ou Duam assumem o atendimento diretamente.</span></li>
+      <li><b>Orçamento gratuito</b><span>A primeira conversa não te obriga a nada. Nossa proposta fala por si só.</span></li>
+      <li><b>Resposta rápida</b><span>Respondemos no mesmo dia. Seu tempo vale tanto quanto o nosso.</span></li>
+    </ul>
   </div>
 </section>
-
-<!-- PROCESSO -->
-<section class="section-processo">
-  <div class="processo-header">
-    <p class="p-label reveal">Como trabalhamos</p>
-    <h2 class="p-title reveal d1">Do primeiro contato à<br><em>entrega das chaves</em></h2>
-  </div>
-  <div class="processo-grid">
-    <div class="p-step reveal"><div class="p-circle">1</div><h3 class="p-nome">Conversa inicial</h3><p class="p-desc">Entendemos seu sonho, seu terreno e sua realidade financeira — sem julgamentos, com escuta real.</p></div>
-    <div class="p-step reveal d1"><div class="p-circle">2</div><h3 class="p-nome">Projeto e planejamento</h3><p class="p-desc">Desenvolvemos o projeto técnico e cronograma completo, com cada detalhe já previsto e calculado.</p></div>
-    <div class="p-step reveal d2"><div class="p-circle">3</div><h3 class="p-nome">Execução acompanhada</h3><p class="p-desc">A obra acontece com presença técnica constante. Você recebe relatórios e é informado em cada etapa.</p></div>
-    <div class="p-step reveal d3"><div class="p-circle">4</div><h3 class="p-nome">Entrega e gratidão</h3><p class="p-desc">Finalizamos tudo com cuidado — chave na mão, sonho realizado, família feliz.</p></div>
-  </div>
-</section>
-
-<!-- MCMV -->
-<section class="section-mcmv" id="mcmv">
-
-  <!-- Cabeçalho -->
-  <div class="mcmv-header">
-    <span class="mcmv-tag reveal">Programa Federal</span>
-    <h2 class="mcmv-title reveal d1">Minha Casa Minha Vida —<br><em>sua casa pode custar menos do que você pensa.</em></h2>
-    <p class="mcmv-txt reveal d2">
-      A Caixa pode financiar a compra do terreno e a construção em uma única operação. A EDR organiza projeto e documentação para você entender entrada, parcela e próximos passos antes de começar.
-    </p>
-  </div>
-
-  <!-- Banner modalidade -->
-  <div class="mcmv-banner reveal d2">
-    <span class="mcmv-banner-badge">Como funciona</span>
-    <span>Na modalidade <strong>Aquisição de Terreno e Construção</strong>, terreno e obra podem entrar no mesmo financiamento. As condições, os encargos durante a obra e a liberação por etapas dependem da análise e do contrato com a Caixa.</span>
-  </div>
-
-  <!-- Faixas -->
-  <div class="mcmv-faixas">
-
-    <div class="mcmv-faixa reveal">
-      <div class="mcmv-faixa-num">Faixa 1</div>
-      <div class="mcmv-faixa-renda">Renda até R$ 3.200/mês</div>
-      <ul class="mcmv-faixa-list">
-        <li class="mcmv-faixa-dest">Possibilidade de subsídio, conforme análise</li>
-        <li class="mcmv-faixa-dest">FGTS pode reduzir a entrada</li>
-        <li>Taxas nominais a partir de <strong>4% ao ano</strong></li>
-        <li>Prazo de até <strong>35 anos</strong></li>
-      </ul>
-      <div class="mcmv-faixa-extra">
-        Entrada, desconto e parcela dependem do perfil e do imóvel.
-      </div>
-    </div>
-
-    <div class="mcmv-faixa mcmv-faixa--dest reveal d1">
-      <div class="mcmv-faixa-top">⭐ Mais procurada</div>
-      <div class="mcmv-faixa-num">Faixa 2</div>
-      <div class="mcmv-faixa-renda">Renda de R$ 3.200,01 até R$ 5.000/mês</div>
-      <ul class="mcmv-faixa-list">
-        <li class="mcmv-faixa-dest">Possibilidade de desconto, conforme análise</li>
-        <li class="mcmv-faixa-dest">FGTS pode reduzir a entrada</li>
-        <li>Taxa varia conforme renda, região e perfil</li>
-        <li>Prazo de até <strong>35 anos</strong></li>
-      </ul>
-      <div class="mcmv-faixa-extra">
-        A simulação confirma o valor real para sua família.
-      </div>
-    </div>
-
-    <div class="mcmv-faixa reveal d2">
-      <div class="mcmv-faixa-num">Faixa 3</div>
-      <div class="mcmv-faixa-renda">Renda de R$ 5.000,01 até R$ 9.600/mês</div>
-      <ul class="mcmv-faixa-list">
-        <li class="mcmv-faixa-dest">FGTS pode reduzir a entrada</li>
-        <li>Taxas nominais entre <strong>7,66% e 8,16% a.a.</strong></li>
-        <li>Valor aprovado depende da análise de crédito</li>
-        <li>Prazo de até <strong>35 anos</strong></li>
-      </ul>
-    </div>
-
-    <div class="mcmv-faixa reveal d3">
-      <div class="mcmv-faixa-top mcmv-faixa-top--new">✦ Nova</div>
-      <div class="mcmv-faixa-num">Faixa 4</div>
-      <div class="mcmv-faixa-renda">Renda de R$ 9.600,01 até R$ 13.000/mês</div>
-      <ul class="mcmv-faixa-list">
-        <li class="mcmv-faixa-dest">Linha Classe Média</li>
-        <li>Taxa nominal de <strong>10% a.a.</strong></li>
-        <li>Imóveis de até <strong>R$ 600 mil</strong></li>
-        <li>Prazo de até <strong>35 anos</strong></li>
-      </ul>
-    </div>
-
-  </div>
-
-  <!-- Vantagem Nordeste -->
-  <div class="mcmv-nordeste reveal">
-    <span class="mcmv-nordeste-icon">📍</span>
-    <p><strong>Vantagem de morar no Nordeste:</strong> o programa prevê taxas menores para Norte e Nordeste em diferentes perfis. A menor taxa nominal parte de <strong>4% ao ano</strong>; a taxa final depende da renda, do vínculo com o FGTS e da análise da Caixa.</p>
-  </div>
-
-  <!-- Como a EDR ajuda -->
-  <div class="mcmv-como-header reveal">
-    <p class="mcmv-como-label">Como a EDR te ajuda</p>
-    <h3 class="mcmv-como-title">Do zero à <em>aprovação</em>, a gente cuida de tudo</h3>
-  </div>
-  <div class="mcmv-items">
-    <div class="mcmv-item reveal"><div class="mcmv-n">1</div><div class="mcmv-it"><h3 style="font-size:0.8rem;font-weight:500;margin-bottom:0.2rem">Análise gratuita</h3><p>Verificamos em qual faixa você se encaixa e qual é o melhor caminho pro seu perfil.</p></div></div>
-    <div class="mcmv-item reveal d1"><div class="mcmv-n">2</div><div class="mcmv-it"><h3 style="font-size:0.8rem;font-weight:500;margin-bottom:0.2rem">Projeto aprovado pela Caixa</h3><p>Elaboramos o projeto nos padrões exigidos pela Caixa Econômica Federal.</p></div></div>
-    <div class="mcmv-item reveal d2"><div class="mcmv-n">3</div><div class="mcmv-it"><h3 style="font-size:0.8rem;font-weight:500;margin-bottom:0.2rem">Documentação completa</h3><p>ART, aprovações e burocracia técnica por nossa conta — você só assina onde precisa.</p></div></div>
-    <div class="mcmv-item reveal d3"><div class="mcmv-n">4</div><div class="mcmv-it"><h3 style="font-size:0.8rem;font-weight:500;margin-bottom:0.2rem">Obra até a entrega</h3><p>Do início à limpeza final. Relatórios em cada fase, sem surpresas.</p></div></div>
-  </div>
-
-  <!-- FAQ -->
-  <div class="mcmv-como-header reveal">
-    <p class="mcmv-como-label">Dúvidas frequentes</p>
-    <h3 class="mcmv-como-title">O que nossos clientes <em>mais perguntam</em></h3>
-  </div>
-  <div class="mcmv-faq">
-    <details class="faq-item reveal">
-      <summary>Consigo financiar sem dar entrada?</summary>
-      <p>O valor da entrada depende da renda, do imóvel, do FGTS disponível e da análise de crédito. Em alguns perfis, descontos do programa e o uso do FGTS podem reduzir esse valor. <strong>A simulação é gratuita e mostra o cenário real antes de qualquer compromisso.</strong></p>
-    </details>
-    <details class="faq-item reveal d1">
-      <summary>Não tenho terreno. Posso construir mesmo assim?</summary>
-      <p><strong>Sim.</strong> Na modalidade de aquisição de terreno e construção, o terreno pode fazer parte da mesma operação. A aprovação depende do terreno, do projeto e da análise da Caixa. A EDR orienta a busca, a documentação e a parte técnica.</p>
-    </details>
-    <details class="faq-item reveal d2">
-      <summary>Quanto tempo demora do início ao fim?</summary>
-      <p>Projeto, aprovações, análise bancária e obra variam conforme terreno, documentação e porte da casa. Como referência, o processo completo costuma levar vários meses. Antes de começar, a EDR apresenta as etapas e um cronograma compatível com o seu caso.</p>
-    </details>
-    <details class="faq-item reveal d3">
-      <summary>Posso usar o FGTS?</summary>
-      <p>Em muitos casos, sim. O FGTS pode ajudar na entrada ou na amortização, desde que você cumpra as regras vigentes. Na simulação, a EDR orienta a conferência do saldo e das condições com a Caixa.</p>
-    </details>
-  </div>
-
-  <!-- CTA -->
-  <div class="mcmv-cta reveal">
-    <p class="mcmv-cta-txt">Descubra agora se você tem direito — é gratuito e sem compromisso.</p>
-    <a href="https://wa.me/5587981713987?text=Olá!%20Quero%20saber%20se%20tenho%20direito%20ao%20Minha%20Casa%20Minha%20Vida.%20Podem%20me%20ajudar?" class="btn-v" target="_blank" rel="noopener">
-      <svg width="15" height="15" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-      Quero saber se tenho direito
-    </a>
-    <p class="mcmv-disclaimer">Faixas e taxas consultadas em agosto de 2026. As condições podem mudar e dependem da análise da Caixa. Confira também a <a href="https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/mcmv-fgts" target="_blank" rel="noopener">página oficial do Minha Casa Minha Vida</a>.</p>
-  </div>
-
-</section>
-
-<!-- CTA -->
-<section class="section-cta">
-  <div class="cta-c">
-    <p class="cta-label reveal">Vamos conversar</p>
-    <h2 class="cta-title reveal d1">Pronto para <em>realizar</em><br>esse sonho?</h2>
-    <p class="cta-sub reveal d2">Uma conversa no WhatsApp já é o primeiro passo. A gente entende sua situação e te diz exatamente como a EDR pode ajudar — sem enrolação.</p>
-    <a href="https://wa.me/5587981713987?text=Olá!%20Vim%20pelo%20site%20da%20EDR%20e%20quero%20conversar%20sobre%20meu%20projeto." class="cta-wpp reveal d3" target="_blank" rel="noopener" aria-label="Falar com a EDR no WhatsApp">
-      <svg width="17" height="17" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-      Falar com a EDR no WhatsApp
-    </a>
-    <span class="cta-tel">(87) 9 8171-3987</span>
-  </div>
-  <div class="cta-cards">
-    <div class="cta-card reveal">
-      <div class="cta-card-ic" aria-hidden="true"><svg width="20" height="20"><use href="#icon-heart"/></svg></div>
-      <div><h3 style="font-size:0.8rem;font-weight:500;color:var(--areia);margin-bottom:0.25rem">Atendimento humano, sempre</h3><p>Quando você precisar, Elyda ou Duam assumem o atendimento diretamente.</p></div>
-    </div>
-    <div class="cta-card reveal d1">
-      <div class="cta-card-ic" aria-hidden="true"><svg width="20" height="20"><use href="#icon-check"/></svg></div>
-      <div><h3 style="font-size:0.8rem;font-weight:500;color:var(--areia);margin-bottom:0.25rem">Orçamento gratuito</h3><p>A primeira conversa não te obriga a nada. Nossa proposta fala por si só.</p></div>
-    </div>
-    <div class="cta-card reveal d2">
-      <div class="cta-card-ic" aria-hidden="true"><svg width="20" height="20"><use href="#icon-clock"/></svg></div>
-      <div><h3 style="font-size:0.8rem;font-weight:500;color:var(--areia);margin-bottom:0.25rem">Resposta rápida</h3><p>Respondemos no mesmo dia. Seu tempo vale tanto quanto o nosso.</p></div>
-    </div>
-  </div>
-</section>
-
 </main>
 
-<!-- FOOTER -->
-<footer role="contentinfo">
-  <div class="footer-top">
-    <div>
-      <img class="f-logo" src="img/logo-edr-branco.svg" alt="Logo EDR Engenharia" loading="lazy">
-      <p class="f-tag">"Construir uma casa é dar forma ao lugar onde sua família vai se sentir segura, acolhida e em paz."</p>
-      <address class="f-end" style="font-style:normal">
-        Rua Gerson Ferreira de Almeida<br>Jupi — PE, 55395-000
-      </address>
+<footer class="rodape escuro">
+  <div class="wrap">
+    <div class="rod-grade">
+      <div>
+        <img src="img/logo-edr-branco.svg" alt="EDR Engenharia" width="52" height="52" loading="lazy">
+        <p class="rod-frase">“Construir uma casa é dar forma ao lugar onde sua família vai se sentir segura, acolhida e em paz.”</p>
+        <address>Rua Gerson Ferreira de Almeida<br>Jupi — PE, 55395-000</address>
+      </div>
+      <div>
+        <p class="rod-h">Casas</p>
+        <ul><li><a href="#comparar">Comparar as cinco</a></li><li><a href="#casa">Uma por uma</a></li><li><a href="passeio/">Passeio 360°</a></li></ul>
+      </div>
+      <div>
+        <p class="rod-h">Empresa</p>
+        <ul><li><a href="#quem">Quem somos</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#financiar">Financiamento</a></li></ul>
+      </div>
+      <div>
+        <p class="rod-h">Contato</p>
+        <ul><li><a data-wa="geral" href="https://wa.me/5587981713987" target="_blank" rel="noopener">(87) 9 8171-3987</a></li><li><a href="https://instagram.com/elydaedr" target="_blank" rel="noopener">@elydaedr</a></li></ul>
+      </div>
     </div>
-    <div class="f-col">
-      <h5>Serviços</h5>
-      <a href="#servicos">Projeto Residencial</a>
-      <a href="#servicos">Gestão de Obras</a>
-      <a href="#servicos">Relatórios Técnicos</a>
-      <a href="#mcmv">MCMV</a>
+    <div class="rod-base">
+      <span>© 2026 EDR Engenharia. Todos os direitos reservados.</span>
+      <span><b>E</b>lyda · <b>D</b>uam · <b>R</b>odrigues</span>
     </div>
-    <div class="f-col">
-      <h5>Empresa</h5>
-      <a href="#sobre">Sobre a EDR</a>
-      <a href="#portfolio">Portfólio</a>
-      <a href="#depoimentos">Depoimentos</a>
-    </div>
-    <div class="f-col">
-      <h5>Contato</h5>
-      <a href="https://wa.me/5587981713987" target="_blank" rel="noopener">(87) 9 8171-3987</a>
-      <a href="https://instagram.com/elydaedr" target="_blank" rel="noopener">@elydaedr</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span class="f-copy">© 2026 EDR Engenharia. Todos os direitos reservados.</span>
-    <span class="f-edr"><b>E</b>lyda · <b>D</b>uam · <b>R</b>odrigues</span>
   </div>
 </footer>
 
-<!-- FLOAT WHATSAPP -->
-<a href="https://wa.me/5587981713987?text=Olá!%20Vim%20pelo%20site%20da%20EDR." class="float-wpp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-  <svg width="16" height="16" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-  Falar no WhatsApp
-</a>
-
-<!-- NOSCRIPT FALLBACK -->
-<noscript>
-  <style>.reveal{opacity:1;transform:none;}.mobile-menu{display:none;}</style>
-</noscript>
-
-<script src="js/main.js" defer></script>
-<script src="js/chat-edr.js" defer></script>
-<script>
-// Botoes flutuantes (WhatsApp e chat) somem enquanto um "Entrar na casa" passa por baixo deles, para o toque nao abrir o atendimento por engano
-(function(){var raiz=document.documentElement,fila=0;function cruza(a,b){return a.left<b.right+8&&b.left<a.right+8&&a.top<b.bottom+8&&b.top<a.bottom+8}
-function confere(){fila=0;var f=[].slice.call(document.querySelectorAll('.float-wpp,.edr-chat-btn')).map(function(e){return e.getBoundingClientRect()}).filter(function(r){return r.width}),bate=false;
-document.querySelectorAll('.edr-card__tour,.hero-badge').forEach(function(t){var r=t.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)f.forEach(function(q){if(cruza(r,q))bate=true})});raiz.classList.toggle('flutua-recolhe',bate)}
-function pede(){if(!fila)fila=requestAnimationFrame(confere)}addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);addEventListener('load',pede)})();
-</script>
-
-<!-- LIGHTBOX PLANTAS -->
-<div class="edr-lightbox" id="lightbox-planta" onclick="if(event.target===this)fecharPlanta()">
-  <button class="edr-lightbox__close" onclick="fecharPlanta()" aria-label="Fechar planta">&times;</button>
-  <div class="edr-lightbox__title" id="lightbox-titulo"></div>
-  <img class="edr-lightbox__img" id="lightbox-img" src="" alt="">
+<!-- Barra fixa do celular: casa escolhida, Entrar e WhatsApp -->
+<div class="barra" id="barra" role="region" aria-label="Atalhos da casa" inert>
+  <span class="barra-casa"><small id="bRot">EDR 68 · 67,81 m²</small><b id="bNome">Casa Lívia</b></span>
+  <a class="barra-entrar js-360" id="bEntrar" href="passeio/#livia-varanda" data-casa="livia" aria-label="Entrar na casa Lívia em 360°"><svg class="ico" aria-hidden="true"><use href="#i-360"/></svg><span>Entrar</span></a>
+  <a class="barra-wpp" id="bWpp" data-wa="casa" href="https://wa.me/5587981713987" target="_blank" rel="noopener" aria-label="Conversar com a EDR no WhatsApp"><svg class="ico ico-f" aria-hidden="true"><use href="#i-wpp"/></svg><span>WhatsApp</span></a>
 </div>
+
 <script>
-function abrirPlanta(src, titulo) {
-  document.getElementById('lightbox-img').src = src;
-  document.getElementById('lightbox-img').alt = titulo;
-  document.getElementById('lightbox-titulo').textContent = titulo;
-  document.getElementById('lightbox-planta').classList.add('open');
-  document.body.style.overflow = 'hidden';
+(function(){'use strict';
+var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rolar(el){if(el)el.scrollIntoView({behavior:calmo?'auto':'smooth',block:'start'})}
+var P='passeio/', IA='img/casas/', WA='https://wa.me/5587981713987?text=';
+var cel=matchMedia('(max-width:860px)'), pc=matchMedia('(min-width:960px)');
+
+/* Dados reais: nomes, códigos, m² e cômodos das prévias A/B/C e dos casa.json do passeio.
+   Sem banheiros, lote, preço ou prazo (não confirmados). */
+var CASAS={
+ afonso:{nome:'Afonso',cod:'EDR 60',m2:'60,20',n:60.20,q:'2 quartos',qq:'2',curto:'A mais compacta',dest:'A menor área das cinco',
+  frase:'A mais compacta das cinco: dois quartos, sala, jantar e cozinha, com jardim lateral e quintal.',fw:1200,fh:670,pl:[1800,573],
+  dentro:[{a:'sala',n:'Sala, jantar e cozinha'},{a:'jantar',n:'Jantar e cozinha'},{a:'quarto2',n:'Quarto 2'},{a:'quintal',n:'Quintal'}]},
+ clara:{nome:'Clara',cod:'EDR 61',m2:'60,97',n:60.97,q:'2 quartos',qq:'2',curto:'Jardim lateral',dest:'Jardim lateral e quintal',
+  frase:'Dois quartos, sala, jantar e cozinha, com jardim lateral e quintal.',fw:1200,fh:669,pl:[1800,529],
+  dentro:[{a:'sala',n:'Sala'},{a:'jantar',n:'Jantar e cozinha'},{a:'quarto1',n:'Quarto 1'},{a:'quintal',n:'Quintal'}]},
+ cecilia:{nome:'Cecília',cod:'EDR 65',m2:'64,85',n:64.85,q:'2 quartos',qq:'2',curto:'Jardim de inverno',dest:'Jardim de inverno',
+  frase:'Dois quartos, sala, jantar e cozinha, com jardim de inverno e quintal.',fw:1200,fh:669,pl:[1800,658],
+  dentro:[{a:'sala',n:'Sala e jantar'},{a:'hall',n:'Jardim de inverno'},{a:'quarto2',n:'Quarto 2'},{a:'cozinha',n:'Cozinha'}]},
+ livia:{nome:'Lívia',cod:'EDR 68',m2:'67,81',n:67.81,q:'2 quartos + escritório',qq:'2 + escritório',curto:'Escritório e pergolado',dest:'Escritório na frente e pergolado',
+  frase:'Dois quartos e um escritório na frente da casa, com varanda sob pergolado de madeira e jardim.',fw:1200,fh:669,pl:[1800,535],
+  dentro:[{a:'varanda',n:'Varanda com pergolado',img:{src:'img/casas/livia-varanda-1024.webp',set:'img/casas/livia-varanda-800.webp 800w, img/casas/livia-varanda-1024.webp 1024w',th:'img/casas/livia-varanda-240.webp',w:1024,h:640}},
+          {a:'escritorio',n:'Escritório'},{a:'jardim',n:'Jardim interno'},{a:'quarto2',n:'Quarto 2'}]},
+ thiago:{nome:'Thiago',cod:'EDR 70',m2:'69,81',n:69.81,q:'2 quartos',qq:'2',curto:'Com depósito',dest:'A maior e a única com depósito',
+  frase:'A maior das cinco: dois quartos, um depósito e quintal.',fw:1200,fh:800,pl:[1800,596],
+  dentro:[{a:'sala',f:'sala2',n:'Sala'},{a:'deposito',n:'Depósito'},{a:'quarto1',n:'Quarto 1'},{a:'quintal',n:'Quintal'}]}
+};
+var ORDEM=['afonso','clara','cecilia','livia','thiago'];
+/* Cômodos de dentro (casa.json → comodos com d:1), em % da planta horizontal [x1,y1,x2,y2] (da prévia B) */
+var DENTRO={"cecilia":[[33.26,9.88,76.11,50.7],[48.01,50.7,61.36,66.89],[48.01,66.89,52.69,73.93],[33.26,52.82,47.31,90.12],[62.06,52.82,76.11,90.12],[53.4,69.01,61.36,90.12]],"afonso":[[22.95,47.18,37.49,90.14],[37.49,30.99,49.35,90.14],[49.35,75.35,70.38,90.14],[50.02,30.99,56.29,73.24],[56.96,30.99,70.38,73.24],[71.05,47.18,84.47,90.14]],"thiago":[[33.91,9.44,46.44,74.93],[46.44,49.3,46.98,74.93],[46.98,9.44,55.93,74.93],[40.18,74.93,55.93,90.56],[55.93,76.48,83.94,90.56],[56.47,46.76,63.18,74.93],[63.71,36.76,69.98,74.93],[70.51,36.76,83.94,74.93],[84.47,36.76,97.0,90.56]],"livia":[[49.22,9.44,83.62,50.84],[61.83,50.84,69.66,69.58],[35.26,52.53,54.94,90.56],[55.48,52.53,61.3,90.56],[70.2,52.53,83.62,90.56],[84.16,38.17,97.05,90.56]],"clara":[[31.32,9.86,48.77,90.14],[48.77,9.86,54.14,33.8],[48.77,76.05,69.8,90.14],[49.44,35.92,62.86,73.94],[63.53,35.92,69.8,73.94],[70.47,35.92,83.0,90.14]]};
+
+/* ---------- estado da jornada (guardado só nesta aba) ---------- */
+var est={atual:null,det:'livia',vista:'fachada',foto:0,viu:{},quiz:{}};
+try{var s=JSON.parse(sessionStorage.getItem('edr-d')||'null');if(s&&CASAS[s.det]){est.atual=CASAS[s.atual]?s.atual:null;est.det=s.det;est.viu=s.viu||{}}}catch(e){}
+function salva(){try{sessionStorage.setItem('edr-d',JSON.stringify({atual:est.atual,det:est.det,viu:est.viu}))}catch(e){}}
+function marca(c,o){if(!CASAS[c])return;(est.viu[c]=est.viu[c]||{})[o]=1;salva()}
+
+/* ---------- WhatsApp com o contexto da jornada ---------- */
+function viuTxt(c){var v=est.viu[c]||{},l=[];if(v.passeio)l.push('entrei no passeio 360°');if(v.dentro)l.push('vi as fotos por dentro');if(v.planta)l.push('olhei a planta');
+  if(!l.length)return'';return ' Já '+(l.length>1?l.slice(0,-1).join(', ')+' e '+l[l.length-1]:l[0])+'.'}
+/* o botão da ficha fala da casa aberta na ficha; os demais, da casa escolhida */
+function casaDo(a){return a&&a.id==='detWa'?est.det:est.atual}
+function msg(c){
+  if(!c)return 'Olá! Vim pelo site da EDR e quero conversar sobre a minha casa.';
+  var C=CASAS[c];return 'Olá! Vi a casa '+C.nome+' ('+C.cod+', '+C.m2+' m²) no site da EDR e quero saber mais.'+viuTxt(c)}
+function atualizaWA(){$$('[data-wa]').forEach(function(a){a.href=WA+encodeURIComponent(msg(casaDo(a)))});atualizaBarra()}
+document.addEventListener('click',function(e){var a=e.target.closest('a[data-wa]');if(a)a.href=WA+encodeURIComponent(msg(casaDo(a)))},true);
+/* todo link para o passeio registra que a pessoa entrou */
+document.addEventListener('click',function(e){var a=e.target.closest('a.js-360');if(a&&a.dataset.casa)marca(a.dataset.casa,'passeio')},true);
+
+var padrao='livia';
+function atualizaBarra(){var c=est.atual,g=c||padrao,C=CASAS[g];
+  if(!C){$('#bRot').textContent='5 casas · 60 a 70 m²';$('#bNome').textContent='Escolha a sua casa';var e0=$('#bEntrar');e0.href=P;delete e0.dataset.casa;e0.setAttribute('aria-label','Entrar no passeio 360° das casas');
+    $('#bWpp').setAttribute('aria-label','Conversar com a EDR no WhatsApp');$('#contWaTxt').textContent='Falar com a EDR no WhatsApp';$('#finCasa').hidden=true;return}
+  $('#bRot').textContent=C.cod+' · '+C.m2+' m²';
+  $('#bNome').textContent='Casa '+C.nome;
+  var e=$('#bEntrar');e.href=P+(c?'#'+c:'#livia-varanda');e.dataset.casa=g;e.setAttribute('aria-label','Entrar na casa '+C.nome+' em 360°');
+  $('#bWpp').setAttribute('aria-label',c?'Conversar sobre a casa '+C.nome+' no WhatsApp':'Conversar com a EDR no WhatsApp');
+  $('#contWaTxt').textContent=c?'Conversar sobre a casa '+C.nome:'Falar com a EDR no WhatsApp';
+  var fc=$('#finCasa');if(c){fc.hidden=false;fc.innerHTML='A mensagem vai citar a casa que você escolheu: <b>'+C.nome+' ('+C.cod+', '+C.m2+' m²)</b>.'}else fc.hidden=true}
+function setCasa(c){if(!CASAS[c])return;est.atual=c;salva();
+  $$('[data-casa-r]').forEach(function(m){m.classList.toggle('sel',m.dataset.casaR===c)});
+  $$('#lado .col,#lista .faixa').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.casa===c)});
+  atualizaWA()}
+
+/* ---------- menu ---------- */
+var nav=$('#nav'),menu=$('#navMenu');
+function fechaMenu(foco){menu.setAttribute('aria-expanded','false');nav.classList.remove('aberto');if(foco)menu.focus()}
+menu.addEventListener('click',function(){var ab=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',ab);nav.classList.toggle('aberto',ab)});
+$$('#navLinks a').forEach(function(a){a.addEventListener('click',function(){fechaMenu(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('aberto'))fechaMenu(true)});
+addEventListener('scroll',function(){nav.classList.toggle('rolou',scrollY>8)},{passive:true});
+
+/* ---------- 1. visor 360° no topo ---------- */
+var visor=$('#visor'),tela=$('#visorTela'),ctrl=$('#visorCtrl'),play=$('#visorPlay'),cheia=$('#visorTelaCheia'),aviso=$('#visorAviso');
+play.addEventListener('click',function(e){
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.button===1)return; // abre o passeio em outra aba, como link normal
+  e.preventDefault();
+  var f=document.createElement('iframe');
+  f.src=P+'#livia-varanda';f.title='Passeio 360° da casa Lívia';
+  f.setAttribute('allow','fullscreen; accelerometer; gyroscope');f.setAttribute('allowfullscreen','');
+  liga(f);tela.appendChild(f);visor.classList.add('ativo');$('#topo').classList.add('ativo');document.body.classList.add('passeio-on');ctrl.hidden=false;
+  trava();
+  marca('livia','passeio');setCasa('livia');escolhe('livia',false);
+  aviso.textContent='Passeio da casa Lívia aberto. Para sair, use o botão Fechar o passeio.';
+  if(cel.matches&&innerHeight>500)requestAnimationFrame(function(){rolar(ctrl)});
+  else if(innerHeight<=500)requestAnimationFrame(function(){scrollTo(0,$('#topo').getBoundingClientRect().top+scrollY)});
+  f.focus({preventScroll:true});
+});
+/* "Tela cheia" leva ao cômodo em que a pessoa está dentro do passeio */
+cheia.addEventListener('click',function(){var f=$('iframe',tela);try{var h=f&&f.contentWindow.location.hash;if(h)cheia.href=P+h}catch(e){}});
+var ronda=null,ultimo='';
+/* casa em que a pessoa está dentro do passeio. Só age quando o endereço do passeio MUDA,
+   para não desfazer uma casa escolhida no resto da página com o passeio aberto */
+function segue(f){try{var h=f.contentWindow.location.hash;if(!h||h===ultimo)return;ultimo=h;
+  var m=/^#([a-z]+)/.exec(h);if(m&&CASAS[m[1]]){marca(m[1],'passeio');if(m[1]!==est.atual){setCasa(m[1]);escolhe(m[1],false)}}}catch(e){}}
+/* liga o quadro assim que o passeio começa a existir (sem esperar as imagens):
+   links que saem do passeio fecham o passeio, e se o quadro sair do passeio por outro caminho ele fecha na hora */
+function vigia(f){try{var w=f.contentWindow;if(!w||w.__edr)return;
+  if(!/\/passeio\//.test(w.location.pathname)){if(w.location.href!=='about:blank')fecha();return}
+  w.__edr=1;
+  w.addEventListener('pagehide',function(){setTimeout(function(){if(f.isConnected)fecha()},0)});
+  w.document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.getAttribute('href'),w.location.href)}catch(x){return}
+    if(u.origin===location.origin&&!/\/passeio\//.test(u.pathname)){e.preventDefault();e.stopPropagation();fecha()}},true)}catch(e){}}
+function liga(f){ultimo=f.getAttribute('src').replace(/^[^#]*/,'');
+  f.addEventListener('load',function(){vigia(f);segue(f)});
+  clearInterval(ronda);ronda=setInterval(function(){vigia(f);segue(f)},250)}
+function fecha(){
+  var f=$('iframe',tela),fixo=curto.matches;clearInterval(ronda);if(f){segue(f);f.remove()}
+  visor.classList.remove('ativo');$('#topo').classList.remove('ativo');document.body.classList.remove('passeio-on');ctrl.hidden=true;aviso.textContent='Passeio fechado.';
+  trava();play.focus({preventScroll:true});
+  if(fixo)volta(false);else if(cel.matches&&innerHeight>500)rolar($('#topo'));
 }
-function fecharPlanta() {
-  document.getElementById('lightbox-planta').classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharPlanta(); });
+$('#visorFechar').addEventListener('click',fecha);
+/* celular deitado com o passeio aberto: o passeio cobre a tela, então o resto da página sai do alcance do teclado */
+var curto=matchMedia('(max-height:500px) and (orientation:landscape) and (max-width:1000px)');
+function trava(){var on=visor.classList.contains('ativo')&&curto.matches;
+  $$('#conteudo > section:not(#topo), .rodape, #nav, .pular').forEach(function(el){if(on)el.setAttribute('inert','');else el.removeAttribute('inert')});
+  $('#topo .h-txt')&&($('#topo .h-txt').inert=on);if(!on)barraOn()}
+/* lugar de leitura: o trecho da página logo abaixo do menu. Com o passeio deitado na tela toda a página fica parada,
+   então o lugar guardado é o de antes de deitar; ao fechar ou ficar em pé de novo a pessoa volta para ele */
+var ancora=null,segura=0;
+function fixo(){return document.body.classList.contains('passeio-on')&&curto.matches}
+function topoNav(){return nav.getBoundingClientRect().bottom>0?nav.getBoundingClientRect().bottom:0}
+function guarda(){if(fixo()||Date.now()<segura)return;var y=topoNav(),el=null;
+  if($('#topo').getBoundingClientRect().bottom>y+40){ancora={noTopo:true};return}
+  $$('main h2,main h3,main p,main li,main img,main label,main button,.rodape p,.rodape li').some(function(e){var b=e.getBoundingClientRect();if(b.height&&b.top>=y-1&&b.top<innerHeight){el=e;return true}});
+  if(el){var sec=el.closest('section,footer')||el;ancora={el:el,top:el.getBoundingClientRect().top-y,sec:sec,dSec:el.getBoundingClientRect().top-sec.getBoundingClientRect().top,noTopo:false}}}
+var guardaPedido=false;
+addEventListener('scroll',function(){if(guardaPedido)return;guardaPedido=true;requestAnimationFrame(function(){guardaPedido=false;guarda()})},{passive:true});
+/* depois de um giro ou de a barra do navegador aparecer/sumir, guarda de novo o lugar quando a tela assenta */
+var tGuarda=null;function seguraUm(){segura=Date.now()+700;clearTimeout(tGuarda);tGuarda=setTimeout(guarda,760)}
+addEventListener('resize',seguraUm,{passive:true});
+function volta(aberto){var a=ancora;seguraUm();
+  if(a&&!a.noTopo&&!a.el.isConnected&&a.sec.isConnected){var b=a.sec.getBoundingClientRect().top+a.dSec;scrollBy({top:b-topoNav()-Math.min(a.top,Math.max(0,innerHeight-topoNav()-120)),behavior:'instant'});return}
+  if(!a||a.noTopo||!a.el.isConnected){
+    if(aberto){if(cel.matches)ctrl.scrollIntoView({block:'start',behavior:'instant'})}
+    else scrollTo({top:Math.max(0,$('#topo').getBoundingClientRect().top+scrollY-topoNav()),behavior:'instant'});
+    return}
+  var alvo=Math.min(a.top,Math.max(0,innerHeight-topoNav()-120));scrollBy({top:a.el.getBoundingClientRect().top-topoNav()-alvo,behavior:'instant'})}
+/* girar o celular com o passeio aberto: deitado, o passeio ocupa a tela; em pé de novo, a pessoa volta ao lugar onde estava */
+function gira(){trava();if(!visor.classList.contains('ativo')||curto.matches)return;volta(true)}
+curto.addEventListener?curto.addEventListener('change',gira):curto.addListener(gira);
+/* miniaturas do topo levam ao detalhe da casa */
+$$('[data-ir]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();abreDetalhe(a.dataset.ir,'fachada')})});
+
+/* ---------- 2. comparar: plantas na mesma escala ---------- */
+var nv=0;
+function veu(c,vert){var id='v'+(++nv);
+  var tr=function(r){return vert?[r[1],100-r[2],r[3]-r[1],r[2]-r[0]]:[r[0],r[1],r[2]-r[0],r[3]-r[1]]};
+  var f=function(n){return n.toFixed(2)};
+  var holes=DENTRO[c].map(function(r){var t=tr(r);return '<rect x="'+f(t[0]-.25)+'" y="'+f(t[1]-.25)+'" width="'+f(t[2]+.5)+'" height="'+f(t[3]+.5)+'"/>'}).join('');
+  return '<svg class="veu" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><mask id="'+id+'" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><g fill="#000">'+holes+'</g></mask><rect width="100" height="100" fill="#ede7d9" fill-opacity=".72" mask="url(#'+id+')"/></svg>'}
+$('#lado').innerHTML=ORDEM.map(function(c){var C=CASAS[c],w=c==='cecilia'?466:445;return '<button type="button" class="col" data-casa="'+c+'" aria-pressed="false" aria-controls="casa">'+
+  '<span class="tag-comb">Combina com você</span>'+
+  '<span class="col-pl"><span class="pw"><img src="'+IA+'planta-'+c+'-v.webp" width="'+w+'" height="1400" alt="" loading="lazy">'+veu(c,true)+'</span></span>'+
+  '<span class="fach"><img src="'+IA+'fachada-'+c+'-480.webp" width="480" height="270" alt="" loading="lazy"></span>'+
+  '<span class="nm">'+C.nome+'</span><span class="m2">'+C.m2+' m² <span>· '+C.cod+'</span></span>'+
+  '<span class="am">'+C.q+'</span><span class="df">'+C.curto+'</span><span class="ver">Ver esta casa</span></button>'}).join('');
+$('#lista').innerHTML=ORDEM.map(function(c){var C=CASAS[c];return '<li><button type="button" class="faixa" data-casa="'+c+'" aria-pressed="false" aria-controls="casa">'+
+  '<span class="l1"><span><span class="nm">'+C.nome+'</span><span class="tag-comb">Combina com você</span></span><span class="m2">'+C.m2+' m²</span></span>'+
+  '<span class="pl-h'+(c==='cecilia'?' cec':'')+'"><span class="pw"><img src="'+P+c+'/planta_p.webp" width="1400" height="'+(c==='cecilia'?466:445)+'" alt="" loading="lazy">'+veu(c,false)+'</span></span>'+
+  '<span class="l3"><span>'+C.q+' · '+C.cod+'</span><i>'+C.curto+'</i></span></button></li>'}).join('');
+['#lado','#lista'].forEach(function(s){$(s).addEventListener('click',function(e){var b=e.target.closest('[data-casa]');if(b)abreDetalhe(b.dataset.casa)})});
+$('#rEixo').insertAdjacentHTML('beforeend',ORDEM.map(function(c,i){var C=CASAS[c],x=(C.n-60)*10,l=x<14?' esq':x>86?' dir':'';
+  return '<span class="r-m '+(i%2?'baixo':'cima')+l+'" data-casa-r="'+c+'" style="--x:'+x.toFixed(2)+'%"><i></i><span><b>'+C.nome+'</b>'+C.m2+' m²</span></span>'}).join(''));
+$('#rSr').textContent='Da menor para a maior: '+ORDEM.map(function(c){return CASAS[c].nome+', '+CASAS[c].m2+' m²'}).join('; ')+'.';
+function mede(){var im=$('#lado .col-pl'),li=$('#lista .pl-h'),m;
+  if(pc.matches&&im)m=im.getBoundingClientRect().width/7.1;else if(li)m=li.getBoundingClientRect().width/22.35;
+  if(m)$('#comparar').style.setProperty('--m',m.toFixed(2)+'px')}
+addEventListener('resize',mede);mede();
+
+/* duas perguntas leves */
+function quiz(){var q=est.quiz,res=$('#quizRes'),alvo=[],txt='';
+  $$('#quiz [data-q]').forEach(function(b){b.setAttribute('aria-pressed',q[b.dataset.q]===b.dataset.v)});
+  if(q.esc==='sim'){alvo=['livia'];txt='É a única das cinco com escritório'+(q.tam==='menor'?'. Não é a menor (67,81 m²), mas é a que tem o cômodo a mais.':', na frente da casa.')}
+  else if(q.tam==='menor'){alvo=['afonso'];txt='A menor das cinco: 60,20 m², dois quartos.'}
+  else if(q.tam==='maior'){alvo=['thiago'];txt='A maior das cinco: 69,81 m², e a única com depósito.'}
+  else if(q.esc==='nao'){alvo=['afonso','clara','cecilia','thiago'];txt=''}
+  $$('#lado .col,#lista .faixa').forEach(function(b){b.classList.toggle('combina',alvo.indexOf(b.dataset.casa)>-1)});
+  padrao=alvo.length>1&&alvo.indexOf('livia')<0?null:'livia';
+  if(alvo.length>1&&est.atual&&alvo.indexOf(est.atual)<0){est.atual=null;salva();$$('[data-casa-r]').forEach(function(m){m.classList.remove('sel')});$$('#lado .col,#lista .faixa').forEach(function(b){b.setAttribute('aria-pressed','false')})}
+  atualizaWA();
+  if(!alvo.length){res.innerHTML='';return}
+  if(alvo.length>1){res.innerHTML='<p>Sem escritório, quatro casas servem: Afonso, Clara, Cecília e Thiago. Responda a segunda pergunta para afinar.</p><div class="acoes"><button type="button" data-limpa>Limpar respostas</button></div>';return}
+  var c=alvo[0],C=CASAS[c];
+  res.innerHTML='<p>Combina com você: <b>Casa '+C.nome+'</b><br>'+txt+'</p><div class="acoes"><a class="link" href="#casa" data-ver="'+c+'">Ver a casa '+C.nome+'</a><a class="link js-360" data-casa="'+c+'" href="'+P+'#'+c+'">Entrar em 360°</a><button type="button" data-limpa>Limpar</button></div>';
+  setCasa(c);escolhe(c,false)}
+$('#quiz').addEventListener('click',function(e){var b=e.target.closest('[data-q]');
+  if(b){est.quiz[b.dataset.q]=est.quiz[b.dataset.q]===b.dataset.v?undefined:b.dataset.v;quiz();return}
+  var v=e.target.closest('[data-ver]');if(v){e.preventDefault();abreDetalhe(v.dataset.ver,'fachada');return}
+  if(e.target.closest('[data-limpa]')){est.quiz={};quiz();$('#quiz [data-q]').focus()}});
+
+/* ---------- 3. detalhe: uma casa de cada vez ---------- */
+var nomes=$('#detNomes'),painel=$('#detPainel'),quadro=$('#detQuadro'),img=$('#detImg'),thumbs=$('#detThumbs');
+nomes.innerHTML=ORDEM.map(function(c){var C=CASAS[c];return '<button type="button" role="tab" class="v-nome" id="tab-'+c+'" data-casa="'+c+'" aria-controls="detPainel" aria-selected="false" tabindex="-1"><b>'+C.nome+'</b><small>'+C.m2+' m²</small></button>'}).join('');
+nomes.addEventListener('click',function(e){var b=e.target.closest('[role=tab]');if(b)escolhe(b.dataset.casa,true)});
+nomes.addEventListener('keydown',function(e){var i=ORDEM.indexOf(est.det),n=null;
+  if(e.key==='ArrowRight')n=(i+1)%5;else if(e.key==='ArrowLeft')n=(i+4)%5;else if(e.key==='Home')n=0;else if(e.key==='End')n=4;
+  if(n===null)return;e.preventDefault();escolhe(ORDEM[n],true);$('#tab-'+ORDEM[n]).focus()});
+$('.det-vistas').addEventListener('click',function(e){var b=e.target.closest('[data-vista]');if(!b)return;est.vista=b.dataset.vista;est.foto=0;setCasa(est.det);desenha();
+  if(est.vista!=='fachada')marca(est.det,est.vista)});
+thumbs.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;var foco=thumbs.contains(document.activeElement);est.foto=+b.dataset.i;setCasa(est.det);desenha();
+  if(foco){var n=thumbs.querySelector('[data-i="'+est.foto+'"]');if(n)n.focus({preventScroll:true})}});
+
+function escolhe(c,usuario){if(!CASAS[c])return;var mudou=c!==est.det;est.det=c;est.foto=0;
+  if(usuario)setCasa(c);salva();
+  if(!mudou){desenha();return}
+  if(calmo){desenha();return}
+  painel.classList.add('troca');setTimeout(function(){desenha();painel.classList.remove('troca')},200)}
+function abreDetalhe(c,vista){if(vista)est.vista=vista;escolhe(c,true);rolar($('#casa'));
+  setTimeout(function(){var t=$('#tab-'+c);if(t)t.focus({preventScroll:true})},calmo?0:450)}
+
+function desenha(){var c=est.det,C=CASAS[c],v=est.vista,leg,link,lt;
+  $$('[role=tab]',nomes).forEach(function(t){var s=t.dataset.casa===c;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1});
+  painel.setAttribute('aria-labelledby','tab-'+c);
+  $$('.det-vistas button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.vista===v)});
+  quadro.classList.toggle('planta',v==='planta');quadro.scrollLeft=0;
+  quadro.removeAttribute('tabindex');quadro.removeAttribute('role');quadro.removeAttribute('aria-label');
+  img.removeAttribute('srcset');img.style.objectPosition='';
+  if(v==='fachada'){
+    img.src=IA+'fachada-'+c+'-1200.webp';img.srcset=IA+'fachada-'+c+'-800.webp 800w, '+IA+'fachada-'+c+'-1200.webp 1200w';img.sizes='(max-width:860px) 100vw, 60vw';
+    img.width=C.fw;img.height=C.fh;img.alt='Fachada da casa '+C.nome+', imagem do projeto';
+    leg='<em>Fachada</em> · Casa '+C.nome+' · <span class="projeto">imagem do projeto</span>';link=P+'#'+c+'-fachada';lt='Ver a fachada em 360°';thumbs.hidden=true}
+  else if(v==='dentro'){
+    var f=C.dentro[est.foto]||C.dentro[0],base=IA+c+'-'+(f.f||f.a);
+    if(f.img){img.src=f.img.src;img.srcset=f.img.set;img.width=f.img.w;img.height=f.img.h;img.style.objectPosition='50% 60%'}
+    else{img.src=base+'-1600.webp';img.srcset=base+'-800.webp 800w, '+base+'-1600.webp 1600w';img.width=1600;img.height=1000}
+    img.sizes='(max-width:860px) 100vw, 60vw';img.alt=f.n+' da casa '+C.nome+', imagem do projeto';
+    leg='<em>'+f.n+'</em> · Casa '+C.nome+' · <span class="projeto">imagem do projeto</span>';link=P+'#'+c+'-'+f.a;lt='Abrir este cômodo em 360°';
+    thumbs.hidden=false;
+    thumbs.innerHTML=C.dentro.map(function(d,i){var t=d.img?d.img.th:IA+c+'-'+(d.f||d.a)+'-240.webp';
+      return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===est.foto)+'"><img src="'+t+'" width="112" height="70" loading="lazy" alt=""><span>'+d.n+'</span></button>'}).join('')}
+  else{
+    img.src=IA+'planta-'+c+'-1800.webp';img.srcset=IA+'planta-'+c+'-1000.webp 1000w, '+IA+'planta-'+c+'-1800.webp 1800w';img.sizes='(max-width:860px) 820px, 60vw';
+    img.width=C.pl[0];img.height=C.pl[1];img.alt='Planta humanizada da casa '+C.nome+', vista de cima, com a rua à esquerda';
+    leg='<em>Planta</em> · Casa '+C.nome+' · rua à esquerda<span id="detArr" hidden> · arraste para os lados</span>';link=P+'#'+c+'-planta';lt='Abrir a planta interativa';thumbs.hidden=true;
+    if(img.complete)requestAnimationFrame(rolaPlanta);else img.addEventListener('load',rolaPlanta,{once:true})}
+  $('#detLeg').innerHTML=leg;var dl=$('#detLink');dl.href=link;dl.textContent=lt;dl.dataset.casa=c;
+  $('#detCod').textContent=C.cod+' · projeto modelo';
+  $('#detTitulo').innerHTML='Casa <em>'+C.nome+'</em>';
+  $('#detFrase').textContent=C.frase;
+  $('#detDados').innerHTML='<div><dt>Área</dt><dd>'+C.m2+' m²</dd></div><div><dt>Quartos</dt><dd>'+C.qq+'</dd></div><div><dt>Garagem</dt><dd>Sim</dd></div><div><dt>Destaque</dt><dd>'+C.dest+'</dd></div>';
+  var d3=$('#det360');d3.href=P+'#'+c;d3.dataset.casa=c;$('#det360Txt').textContent='Entrar na casa '+C.nome+' em 360°';
+  $('#detWaTxt').textContent='Conversar sobre a casa '+C.nome;
+  atualizaWA()}
+
+/* a planta só vira área de rolagem (e só pede para arrastar) quando não cabe no quadro */
+function rolaPlanta(){var ar=$('#detArr');if(est.vista!=='planta'||!ar)return;
+  var C=CASAS[est.det],rola=quadro.scrollWidth>quadro.clientWidth+1;ar.hidden=!rola;
+  if(rola){quadro.tabIndex=0;quadro.setAttribute('role','region');quadro.setAttribute('aria-label','Planta da casa '+C.nome+', role para os lados')}
+  else{quadro.removeAttribute('tabindex');quadro.removeAttribute('role');quadro.removeAttribute('aria-label')}}
+addEventListener('resize',rolaPlanta);
+
+/* link direto #casa-<id> */
+function doHash(){var m=/^#casa-(\w+)$/.exec(location.hash);if(m&&CASAS[m[1]]){est.vista='fachada';escolhe(m[1],true);setTimeout(function(){rolar($('#casa'))},50)}}
+addEventListener('hashchange',doHash);
+
+/* ---------- 4. financiamento → WhatsApp ---------- */
+$('#finForm').addEventListener('submit',function(e){e.preventDefault();
+  var r=$('#finRenda').value.trim(),c=est.atual,C=CASAS[c],t='Olá! Vim pelo site da EDR e quero conversar sobre financiamento.';
+  if(C)t+=' Gostei da casa '+C.nome+' ('+C.cod+', '+C.m2+' m²).'+viuTxt(c);
+  t+=' Renda da família por mês: '+(r?'R$ '+r:'ainda não sei')+'.';
+  var fg=$('#finForm input[name=fgts]:checked');t+=' FGTS: '+(fg?fg.value:'não informei')+'.';
+  var u=WA+encodeURIComponent(t),w=window.open(u,'_blank');if(w){try{w.opener=null}catch(x){}}else location.href=u});
+
+/* ---------- barra fixa do celular ---------- */
+var barra=$('#barra'),topoFora=false;
+function barraOn(){var on=cel.matches&&topoFora;barra.classList.toggle('on',on);if(on)barra.removeAttribute('inert');else barra.setAttribute('inert','')}
+if('IntersectionObserver' in window){new IntersectionObserver(function(en){topoFora=!en[0].isIntersecting;barraOn()},{threshold:0,rootMargin:'-40% 0px 0px 0px'}).observe($('#topo'))}
+cel.addEventListener&&cel.addEventListener('change',function(){barraOn();desenha()});
+pc.addEventListener&&pc.addEventListener('change',mede);
+
+/* início */
+desenha();
+if(est.atual)setCasa(est.atual);else atualizaWA();
+doHash();
+})();
 </script>
 </body>
 </html>
