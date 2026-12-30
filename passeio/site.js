@@ -7,6 +7,15 @@
    Carrega ANTES do giro.js: o ouvinte de hashchange daqui precisa rodar antes do dele. */
 (()=>{'use strict';
 const $=s=>document.querySelector(s),WPP='5587981713987';
+
+// medição no Google Analytics: casa, cômodo, planta e tempo no passeio (nada pessoal).
+// Dentro da página inicial usa o Analytics dela; aberto sozinho, carrega o próprio.
+const mede=(()=>{
+ try{if(parent!==self&&typeof parent.gtag==='function'){const pg=parent.gtag;return(n,p)=>{try{pg('event',n,Object.assign({modo:'no_topo',transport_type:'beacon'},p))}catch(_){}}}}catch(_){}
+ self.dataLayer=self.dataLayer||[];if(typeof self.gtag!=='function')self.gtag=function(){dataLayer.push(arguments)};
+ const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id=G-G59WQ0F641';document.head.appendChild(sc);
+ gtag('js',new Date());gtag('config','G-G59WQ0F641');
+ return(n,p)=>{try{gtag('event',n,Object.assign({modo:'pagina',transport_type:'beacon'},p))}catch(_){}}})();
 let passoPlanta=null; // a entrada atual do historico e a da planta? guarda o ambiente que ficou embaixo dela ('' se nao se sabe)
 
 addEventListener('hashchange',e=>{
@@ -29,6 +38,8 @@ try{if(!localStorage.getItem('edr-som-v2')){if(localStorage.getItem('edr-som')==
 const wpp=$('#wpp'),nome=$('#nome'),casaAberta=()=>nome.textContent.trim();
 const poeWpp=()=>{const n=casaAberta();wpp.href='https://wa.me/'+WPP+'?text='+encodeURIComponent(n?`Olá! Fiz o passeio 360° da casa ${n} no site da EDR e quero saber mais.`:'Olá! Vim pelo passeio 360° das casas EDR e quero saber mais.')};
 poeWpp();new MutationObserver(poeWpp).observe(nome,{childList:true,characterData:true,subtree:true});wpp.addEventListener('click',poeWpp);
+const casaId=()=>{const m=/^#([a-z]+)/.exec(location.hash);return m?m[1]:'nenhuma'};
+wpp.addEventListener('click',()=>mede('contato_whatsapp',{event_category:'conversao',event_label:'WhatsApp do passeio',casa:casaId(),local:'passeio'}));
 
 // o resto depende do motor, que carrega logo depois deste arquivo
 document.addEventListener('DOMContentLoaded',()=>{const G=self.GIRO;if(!G)return;
@@ -69,5 +80,18 @@ document.addEventListener('DOMContentLoaded',()=>{const G=self.GIRO;if(!G)return
   if(navigator.share){try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);avisa('Link copiado. Cole no WhatsApp para enviar.')}
   catch(_){open('https://wa.me/?text='+encodeURIComponent(d.text+' '+url),'_blank','noopener')}});
+ $('#enviar').addEventListener('click',()=>{const C=G.C;mede('passeio_compartilhar',{casa:C?C.id:'nenhuma'})});
+
+ // medição: casa e cômodo visitados, planta aberta e tempo em cada casa
+ let casaV='',pontoV='',tempo={};
+ const manda=()=>{for(const c in tempo)if(tempo[c]>=3)mede('passeio_tempo',{casa:c,segundos:tempo[c]});tempo={}};
+ const olha=()=>{const C=G.C,h=daCasa();if(!C||!h)return;const p=h.slice(C.id.length+2);
+  if(C.id!==casaV){if(casaV)manda();casaV=C.id;pontoV='';mede('passeio_casa',{casa:C.id,ponto:p})}
+  if(p&&p!==pontoV){pontoV=p;mede('passeio_comodo',{casa:C.id,comodo:p})}};
+ new MutationObserver(()=>setTimeout(olha,0)).observe(locais,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+ let plV=false;new MutationObserver(()=>{const ab=pas.classList.contains('naplanta');if(ab&&!plV&&G.C)mede('passeio_planta',{casa:G.C.id});plV=ab}).observe(pas,{attributes:true,attributeFilter:['class']});
+ setInterval(()=>{olha();if(casaV&&!pas.hidden&&document.visibilityState==='visible')tempo[casaV]=(tempo[casaV]||0)+1},1000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')manda()});
+ addEventListener('pagehide',manda);
 });
 })();
